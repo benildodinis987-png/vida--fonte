@@ -84,7 +84,7 @@
   <footer>VidaFonte · Saúde, nutrição e desenvolvimento infantil</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="/pwa.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(error => console.error("VidaFonte: erro ao activar instalação offline.", error)));</script>
   <script>
     (() => {
       const installUrl = "https://vida-fontesite.vercel.app/instalar.html";
