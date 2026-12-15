@@ -4,17 +4,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   const setText = (id, value) => { if (el(id)) el(id).textContent = value ?? "—"; };
   try {
     await window.vfReady;
-    const { data: { user }, error: authError } = await vf.client.auth.getUser();
+    if (!window.vf) throw new Error("O módulo Supabase não foi inicializado. Verifique o carregamento de vf-supabase.js.");
+    const { data: { user }, error: authError } = await window.vf.client.auth.getUser();
     if (authError || !user) {
       location.replace("login.html?return=" + encodeURIComponent("puto.html"));
       return;
     }
 
-    const [profile, children] = await Promise.all([vf.getProfile(), vf.listChildren()]);
+    const [profile, children] = await Promise.all([window.vf.getProfile(), window.vf.listChildren()]);
     const child = children.find(c => c.id === localStorage.getItem("vf_selected_child")) || children[0] || null;
     if (child) localStorage.setItem("vf_selected_child", child.id);
 
-    const measurements = child ? await vf.listMeasurements(child.id) : [];
+    const measurements = child ? await window.vf.listMeasurements(child.id) : [];
     const latest = measurements.length ? measurements[measurements.length - 1] : null;
     const childName = child?.full_name || "Nenhuma criança registada";
     const parts = childName.trim().split(/\s+/);
@@ -71,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       save.disabled = true;
       childMessage.textContent = "A guardar alterações...";
       try {
-        const updatedChild = await vf.updateChild(child.id, {
+        const updatedChild = await window.vf.updateChild(child.id, {
           full_name:name, date_of_birth:dob,
           sex:el("childSexInput").value,
           neighborhood:el("childNeighborhoodInput").value.trim() || null
@@ -117,7 +118,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       save.disabled = true;
       setText("perfilMensagem", "A guardar...");
       try {
-        const updated = await vf.updateProfile({ full_name: name, phone });
+        const updated = await window.vf.updateProfile({ full_name: name, phone });
         profile.full_name = updated.full_name;
         profile.phone = updated.phone;
         setText("responsavelNome", profile.full_name);
@@ -132,7 +133,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     el("btnLogout")?.addEventListener("click", async () => {
-      if (confirm("Pretende terminar a sessão?")) await vf.signOut();
+      if (confirm("Pretende terminar a sessão?")) await window.vf.signOut();
     });
     el("badgeHistorico")?.addEventListener("click", () => location.href = "Medir.html");
   } catch (error) {
