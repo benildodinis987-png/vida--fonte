@@ -977,6 +977,13 @@ if (chatForm) {
                 iniciarNovaSessaoChat();
             }
 
+            // Obter a conversa activa depois de garantir que existe.
+            const chatAtual = bancoDeChats[chatIdAtual];
+            if (!chatAtual || !Array.isArray(chatAtual.mensagens)) {
+                appendMessageVisual("Não foi possível iniciar esta conversa. Actualize a página e tente novamente.", "bot");
+                return;
+            }
+
             // Definir o título da primeira pergunta
             if (
                 chatAtual.mensagens.length === 1
@@ -1028,8 +1035,14 @@ if (chatForm) {
 
             try {
 
+                // Garantir que o cliente Supabase está pronto antes do envio.
+                if (!window.vf || !window.vf.client) {
+                    throw new Error("O serviço de chat ainda não está pronto. Actualize a página e tente novamente.");
+                }
+                if (window.vfReady) await window.vfReady;
+
                 const { data, error: functionError } =
-                    await vf.client.functions.invoke('benildo-chat', {
+                    await window.vf.client.functions.invoke('benildo-chat', {
                         body: {
                             messages: chatAtual.mensagens
                                 .filter(msg => msg.role !== 'system')
