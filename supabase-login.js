@@ -5,9 +5,11 @@ document.getElementById('btn-login').addEventListener('click', async () => {
   msg.textContent = '';
   try {
     await window.vfReady;
-    const { error } = await vf.client.auth.signInWithPassword({ email, password });
+    if (!window.vf) throw new Error('O sistema de autenticação não foi carregado. Actualize a página e tente novamente.');
+    if (!email || !password) throw new Error('Preencha o email e a senha.');
+    const { error } = await window.vf.client.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    const children = await vf.listChildren();
+    const children = await window.vf.listChildren();
     const requested = new URLSearchParams(location.search).get('return');
     const safeTarget = requested && requested.startsWith('/') && !requested.startsWith('//') ? requested : 'paginal.html';
     location.href = children.length ? safeTarget : 'adicionar-crianca.html';
