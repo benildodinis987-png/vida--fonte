@@ -54,3 +54,16 @@ body.vf-dyslexia,body.vf-dyslexia *{font-family:Arial,sans-serif!important;lette
  .vf-has-shared-menu .logo img{width:42px!important;height:42px!important}
  .vf-shared-menu-btn{padding:9px 10px;font-size:13px}
 }
+
+/* Partilha e QR Code no menu da página inicial */
+#vf-home-share-panel[hidden]{display:none!important}
+#vf-home-share-panel{position:fixed;inset:0;z-index:10020;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#vf-home-share-panel .vf-home-share-card{position:relative;width:min(420px,100%);max-height:90vh;overflow:auto;box-sizing:border-box;background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 15px 50px #0004;color:#173b2a}
+#vf-home-share-panel .vf-home-share-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:28px;color:#333}
+#vf-home-share-panel input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccd9d0;border-radius:8px}
+#vf-home-share-panel .vf-home-share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#vf-home-share-panel .vf-home-share-actions button{flex:1 1 120px;border:0;border-radius:9px;padding:11px;background:#176b42;color:#fff}
+#vf-home-qrcode{display:flex;justify-content:center;margin:14px auto;min-height:190px}
+#vf-home-qrcode img,#vf-home-qrcode canvas{max-width:100%;height:auto!important}
+#menu #vf-home-share{display:block;width:100%;padding:12px 14px;text-align:left;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#menu #vf-home-share:hover{background:#edf3f7}
