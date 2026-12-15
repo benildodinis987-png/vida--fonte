@@ -1,9 +1,10 @@
-const CACHE_NAME = "vidafonte-shell-v13";
+const CACHE_NAME = "vidafonte-shell-v14";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/paginal.html",
   "/sobree.html",
+  "/instalar.html",
   "/paaa.css",
   "/vf-global.css",
   "/vf-global.js",
@@ -13,7 +14,7 @@ const APP_SHELL = [
   "/pwa.js",
   "/icons/vidafonte.svg"
 ];
-const PUBLIC_NAVIGATIONS = new Set(["/", "/index.html", "/paginal.html", "/sobree.html"]);
+const PUBLIC_NAVIGATIONS = new Set(["/", "/index.html", "/paginal.html", "/sobree.html", "/instalar.html"]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -46,13 +47,11 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   // Código e páginas da aplicação nunca devem ficar presos numa cópia antiga.
-  // Isto evita que o navegador execute JavaScript incompatível com a versão actual.
-  if (/\\.(?:js|mjs|css|html)$/.test(url.pathname) || url.pathname === "/supabase-config.js") {
+  if (/\.(?:js|mjs|css|html)$/.test(url.pathname) || url.pathname === "/supabase-config.js") {
     event.respondWith(fetch(request, { cache: "no-store" }));
     return;
   }
 
-  // O catálogo editorial deve ser actualizado pela rede em cada visita.
   if (url.pathname === "/videos.json") {
     event.respondWith(
       fetch(request, { cache: "no-store" }).then(async (response) => {
@@ -67,8 +66,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Apenas páginas públicas e o ecrã principal genérico podem ser guardados.
-  // Perfis, administração, relatórios e outros dados pessoais nunca são colocados em cache.
   if (request.mode === "navigate") {
     if (!PUBLIC_NAVIGATIONS.has(url.pathname)) {
       event.respondWith(
