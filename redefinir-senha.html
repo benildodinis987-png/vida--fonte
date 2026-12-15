@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Definir nova senha | VidaFonte</title>
+  <link rel="stylesheet" href="log.css">
+  <link rel="stylesheet" href="vf-global.css">
+</head>
+<body>
+  <div class="tudo">
+    <div class="login-box">
+      <div class="logo"><img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="100" height="100" alt="VidaFonte"></div>
+      <h2>Definir nova senha</h2>
+      <p>Crie uma nova senha para a sua conta VidaFonte.</p>
+      <input type="password" id="nova-senha" class="input" placeholder="Nova senha (mínimo 8 caracteres)" autocomplete="new-password">
+      <input type="password" id="confirmar-nova-senha" class="input" placeholder="Confirmar nova senha" autocomplete="new-password">
+      <button type="button" class="btn" id="btn-guardar-senha">GUARDAR NOVA SENHA</button>
+      <p id="mensagem-nova-senha" role="status" aria-live="polite"></p>
+      <div class="links"><a href="login.html">Voltar ao login</a></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="vf-supabase.js"></script>
+  <script src="redefinir-senha.js"></script>
+  <script src="vf-global.js"></script>
+</body>
+</html>
