@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adicionar criança | VidaFonte</title><link rel="stylesheet" href="log.css">
+</head>
+<body><div class="tudo"><div class="login-box">
+<img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="90" height="90" alt="VidaFonte">
+<h2>REGISTAR CRIANÇA</h2>
+<p>Primeiro foi criada a conta do encarregado. Agora pode adicionar uma ou mais crianças.</p>
+<input id="nome-crianca" class="input" placeholder="Nome completo da criança" required>
+<label for="nascimento">Data de nascimento</label><input id="nascimento" type="date" class="input" required>
+<input id="bairro-crianca" class="input" placeholder="Bairro / localidade">
+<select id="sexo-crianca" class="input"><option value="not_specified">Não especificado</option><option value="male">Masculino</option><option value="female">Feminino</option></select>
+<button class="btn" id="guardar-crianca">GUARDAR CRIANÇA</button><p id="mensagem-crianca"></p>
+<a href="paginal.html">Voltar ao painel</a>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script>
+<script>
+document.getElementById('guardar-crianca').addEventListener('click', async () => {
+ const msg=document.getElementById('mensagem-crianca');
+ const name=document.getElementById('nome-crianca').value.trim(); const dob=document.getElementById('nascimento').value;
+ if(!name||!dob){msg.textContent='Preencha o nome e a data de nascimento.';return;}
+ const age=(Date.now()-new Date(dob).getTime())/(365.2425*86400000);
+ if(age<0||age>=10){msg.textContent='A VidaFonte destina-se a crianças com menos de 10 anos.';return;}
+ try { await vfReady; await vf.addChild({full_name:name,date_of_birth:dob,sex:document.getElementById('sexo-crianca').value,neighborhood:document.getElementById('bairro-crianca').value}); location.href='paginal.html'; }
+ catch(e){console.error(e);msg.textContent=e.message||'Erro ao guardar criança.';}
+});
+</script><link rel="stylesheet" href="vf-global.css"><script src="vf-global.js"></script>
+</body></html>
