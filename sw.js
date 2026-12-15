@@ -1,4 +1,4 @@
-const CACHE_NAME = "vidafonte-shell-v11";
+const CACHE_NAME = "vidafonte-shell-v12";
 const APP_SHELL = [
   "/",
   "/index.html",
