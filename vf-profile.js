@@ -1,6 +1,7 @@
-/* Perfil VidaFonte: autenticação e dados através do Supabase. */
+/* Perfil VidaFonte: dados da criança e do responsável através do Supabase. */
 document.addEventListener("DOMContentLoaded", async () => {
   const el = id => document.getElementById(id);
+  const setText = (id, value) => { if (el(id)) el(id).textContent = value ?? "—"; };
   try {
     await window.vfReady;
     const { data: { user }, error: authError } = await vf.client.auth.getUser();
@@ -8,47 +9,78 @@ document.addEventListener("DOMContentLoaded", async () => {
       location.replace("login.html?return=" + encodeURIComponent("puto.html"));
       return;
     }
+
     const [profile, children] = await Promise.all([vf.getProfile(), vf.listChildren()]);
     const child = children.find(c => c.id === localStorage.getItem("vf_selected_child")) || children[0] || null;
     if (child) localStorage.setItem("vf_selected_child", child.id);
 
     const measurements = child ? await vf.listMeasurements(child.id) : [];
     const latest = measurements.length ? measurements[measurements.length - 1] : null;
-    const fullName = child?.full_name || profile.full_name || user.email || "Utilizador";
-    const parts = fullName.trim().split(/\s+/);
-    if (el("nomeCompleto")) el("nomeCompleto").textContent = fullName;
-    if (el("sobrenome")) el("sobrenome").textContent = parts.length > 1 ? parts.slice(1).join(" ") : "—";
-    if (el("dataNascimento")) el("dataNascimento").textContent = child?.date_of_birth ? new Date(child.date_of_birth + "T00:00:00").toLocaleDateString("pt-PT") : "—";
-    if (el("telefone")) el("telefone").textContent = profile.phone || "—";
-    if (el("email")) el("email").textContent = user.email || "—";
-    if (el("peso")) el("peso").textContent = latest?.peso ? latest.peso + " kg" : "Sem medição";
-    if (el("altura")) el("altura").textContent = latest?.altura ? latest.altura + " cm" : "Sem medição";
-    if (el("avatar")) el("avatar").textContent = (fullName[0] || "V").toUpperCase();
+    const childName = child?.full_name || "Nenhuma criança registada";
+    const parts = childName.trim().split(/\s+/);
 
+    setText("nomeCompleto", childName);
+    setText("sobrenome", child ? (parts.length > 1 ? parts.slice(1).join(" ") : "—") : "—");
+    setText("dataNascimento", child?.date_of_birth ? new Date(child.date_of_birth + "T00:00:00").toLocaleDateString("pt-PT") : "—");
+    setText("telefone", profile.phone || "—");
+    setText("email", user.email || "—");
+    setText("peso", latest?.peso ? latest.peso + " kg" : "Sem medição");
+    setText("altura", latest?.altura ? latest.altura + " cm" : "Sem medição");
+    // Não mostrar a inicial do nome como se fosse uma fotografia.
+    if (el("avatar")) el("avatar").replaceChildren();
+
+    setText("responsavelNome", profile.full_name || "—");
+    setText("responsavelTelefone", profile.phone || "—");
+    setText("responsavelEmail", user.email || "—");
+
+    const form = el("formPerfil");
     const edit = el("btnEditar");
-    if (edit) edit.addEventListener("click", async () => {
-      const name = prompt("Nome do responsável:", profile.full_name || "");
-      if (name === null) return;
-      const phone = prompt("Telefone:", profile.phone || "");
-      if (phone === null) return;
-      try {
-        await vf.updateProfile({ full_name: name.trim(), phone: phone.trim() });
-        alert("Perfil atualizado.");
-        location.reload();
-      } catch (e) { alert("Não foi possível atualizar o perfil: " + (e.message || e)); }
+    if (edit && form) edit.addEventListener("click", () => {
+      el("perfilNome").value = profile.full_name || "";
+      el("perfilTelefone").value = profile.phone || "";
+      form.hidden = false;
+      edit.hidden = true;
+      el("perfilNome").focus();
     });
-    const logout = el("btnLogout");
-    if (logout) logout.addEventListener("click", async () => {
+    el("cancelarPerfil")?.addEventListener("click", () => {
+      form.hidden = true;
+      edit.hidden = false;
+      setText("perfilMensagem", "");
+    });
+    form?.addEventListener("submit", async event => {
+      event.preventDefault();
+      const save = el("guardarPerfil");
+      const name = el("perfilNome").value.trim();
+      const phone = el("perfilTelefone").value.trim();
+      if (!name) { setText("perfilMensagem", "Indique o nome completo."); return; }
+      save.disabled = true;
+      setText("perfilMensagem", "A guardar...");
+      try {
+        const updated = await vf.updateProfile({ full_name: name, phone });
+        profile.full_name = updated.full_name;
+        profile.phone = updated.phone;
+        setText("responsavelNome", profile.full_name);
+        setText("responsavelTelefone", profile.phone || "—");
+        setText("perfilMensagem", "Perfil actualizado com sucesso.");
+        form.hidden = true;
+        edit.hidden = false;
+      } catch (error) {
+        console.error("Erro ao actualizar perfil:", error);
+        setText("perfilMensagem", "Não foi possível guardar. Verifique a ligação e tente novamente.");
+      } finally { save.disabled = false; }
+    });
+
+    el("btnLogout")?.addEventListener("click", async () => {
       if (confirm("Pretende terminar a sessão?")) await vf.signOut();
     });
-    const history = el("badgeHistorico");
-    if (history) history.addEventListener("click", () => location.href = "Medir.html");
-  } catch (e) {
-    console.error("VidaFonte perfil:", e);
+    el("badgeHistorico")?.addEventListener("click", () => location.href = "Medir.html");
+  } catch (error) {
+    console.error("VidaFonte perfil:", error);
     const box = el("infoCard");
-    if (box) {
+    if (box && !el("profile-load-error")) {
       const msg = document.createElement("p");
-      msg.textContent = "Não foi possível carregar os dados do perfil. Verifique a ligação e tente novamente.";
+      msg.id = "profile-load-error";
+      msg.textContent = "Não foi possível carregar os dados. Verifique a ligação e tente novamente.";
       msg.setAttribute("role", "alert");
       box.appendChild(msg);
     }
