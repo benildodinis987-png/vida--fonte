@@ -130,3 +130,38 @@ h2 {
 .confirm:hover {
     background: #245c90;
 }
+
+/* Ajustes responsivos sem alterar o desenho original da página de compra */
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+.container{width:100%;max-width:900px}
+.details{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.input,select,button{max-width:100%}
+@media(max-width:768px){
+ body{padding:18px}
+ .container{padding:22px;width:100%;max-width:100%}
+ .details{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ header{gap:12px;flex-wrap:wrap}
+ .logo{min-width:0;flex:1 1 200px}
+ .logo img{width:64px!important;height:64px!important;object-fit:contain}
+ .top-info{flex:0 0 auto}
+ .Pagamento{flex-wrap:wrap}
+ .Pagamento button{flex:1 1 130px}
+}
+@media(max-width:520px){
+ body{padding:0}
+ .container{padding:16px 13px;border-radius:0;box-shadow:none}
+ header{align-items:center}
+ .logo{gap:8px}
+ .logo img{width:48px!important;height:48px!important}
+ .logo strong{font-size:17px}
+ .logo small{font-size:11px;line-height:1.25}
+ .top-voltar{margin-top:8px}
+ h1{font-size:22px;line-height:1.25;margin-top:20px}
+ h2{font-size:17px}
+ .details{grid-template-columns:1fr;gap:10px}
+ .Pagamento{flex-direction:column;gap:10px}
+ .Pagamento button{width:100%;min-height:44px}
+ .input{font-size:16px}
+ .confirm{padding:13px}
+}
