@@ -1,4 +1,4 @@
-const CACHE_NAME = "vidafonte-shell-v3";
+const CACHE_NAME = "vidafonte-shell-v4";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -42,6 +42,21 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  // O catálogo editorial deve ser actualizado pela rede em cada visita.
+  if (url.pathname === "/videos.json") {
+    event.respondWith(
+      fetch(request, { cache: "no-store" }).then(async (response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, copy);
+        }
+        return response;
+      }).catch(async () => (await caches.match(request)) || Response.error())
+    );
+    return;
+  }
 
   // Apenas páginas públicas e o ecrã principal genérico podem ser guardados.
   // Perfis, administração, relatórios e outros dados pessoais nunca são colocados em cache.
