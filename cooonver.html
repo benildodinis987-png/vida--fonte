@@ -26,6 +26,7 @@
 
     <div class="chat-container">
         <header class="chat-header">
+            <div class="chat-header-left">
             <div class="bot-info">
                 <div class="bot-avatar">
                     <img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="30" height="30">
@@ -34,6 +35,10 @@
                     <h2>Assistente Vida-Fonte</h2>
                     <span class="status">Online</span>
                 </div>
+            </div>
+            <button type="button" class="chat-back-btn" id="chatBackBtn" title="Voltar">
+                <span aria-hidden="true">←</span> Voltar
+            </button>
             </div>
 
             <!-- Botões Superiores do Lado Direito -->
@@ -79,9 +84,16 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="vf-supabase.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="cooonver - Copy (2).js"></script>
-<link rel="stylesheet" href="vf-global.css"><script src="vf-global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-auth-guard.js"></script>
+    <script src="cooonver - Copy (2).js"></script>
+    <script src="vf-auth-guard.js"></script>
+    <script>
+      document.getElementById("chatBackBtn").addEventListener("click", () => {
+        try {
+          if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back();
+          else location.href = "/paginal.html";
+        } catch (_) { location.href = "/paginal.html"; }
+      });
+    </script>
 </body>
 
 </html>
