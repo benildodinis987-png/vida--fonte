@@ -4,7 +4,7 @@
   const page = location.pathname.split("/").pop();
   const loginUrl = (target) => "login.html?return=" + encodeURIComponent(target || (location.pathname + location.search + location.hash));
   async function hasSession() {
-    try { await window.vfReady; const { data, error } = await vf.client.auth.getSession(); return !error && !!data.session; }
+    try { await window.vfReady; if (!window.vf) return false; const { data, error } = await window.vf.client.auth.getSession(); return !error && !!data.session; }
     catch (_) { return false; }
   }
   if (!publicPages.has(page)) {
