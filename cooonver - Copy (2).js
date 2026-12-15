@@ -16,15 +16,10 @@ const historyList = document.getElementById('historyList');
 
 
 // ==========================================
-// CONFIGURAÇÃO DA API
+// LIGAÇÃO SEGURA AO BACKEND SUPABASE
 // ==========================================
 
-// Cole aqui a sua NOVA chave da API.
-// Não publique esta chave num site público.
-const GROQ_API_KEY = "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";
-
-const API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "openai/gpt-oss-20b";
+// A chave da Groq fica apenas nos Secrets da Edge Function.
 
 
 // ==========================================
@@ -982,27 +977,6 @@ if (chatForm) {
                 iniciarNovaSessaoChat();
             }
 
-
-            // Verificar a chave
-            if (
-                !GROQ_API_KEY ||
-                GROQ_API_KEY ===
-                "COLOQUE_AQUI_A_SUA_CHAVE"
-            ) {
-
-                appendMessageVisual(
-                    "A chave da API ainda não foi configurada. Configure a chave para utilizar o assistente.",
-                    'bot'
-                );
-
-                return;
-            }
-
-
-            const chatAtual =
-                bancoDeChats[chatIdAtual];
-
-
             // Definir o título da primeira pergunta
             if (
                 chatAtual.mensagens.length === 1
@@ -1054,39 +1028,21 @@ if (chatForm) {
 
             try {
 
-                const response =
-                    await fetch(API_URL, {
-
-                        method: "POST",
-
-                        headers: {
-                            "Authorization":
-                                `Bearer ${GROQ_API_KEY}`,
-
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        body: JSON.stringify({
-
-                            model: MODEL,
-
-                            messages:
-                                chatAtual.mensagens,
-
-                            temperature: 0.4,
-
-                            max_tokens: 800
-
-                        })
-
+                const { data, error: functionError } =
+                    await vf.client.functions.invoke('benildo-chat', {
+                        body: {
+                            messages: chatAtual.mensagens
+                                .filter(msg => msg.role !== 'system')
+                                .map(msg => ({
+                                    role: msg.role,
+                                    content: msg.content
+                                }))
+                        }
                     });
 
-
-                // Ler a resposta
-                const data =
-                    await response.json()
-                    .catch(() => null);
+                if (functionError) {
+                    throw new Error(functionError.message || "Falha ao contactar o assistente.");
+                }
 
 
                 // Mostrar o erro verdadeiro
