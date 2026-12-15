@@ -22,29 +22,19 @@
                 </div>
             </div>
 
-            <div class="points">250 Pontos</div>
-
-            <div class="menu">
-                <div> 
-                    <a href="cooonver.html"><button class="btn5">Chat</button></a>
-                </div>
-            </div>
+            
         </div>
 
-        <div class="tabs" id="tabs">
-            <a href="Comprar.html"><img src="93634.png" width="30" height="30" alt="Comprar"></a>
-            <a href="paginal.html"><img src="casa.webp" width="30" height="30" alt="Início"></a>
-        </div>
 
         <div class="grid" id="grid">
 
             <!-- LEFT -->
             <div id="leftSection">
 
-                <div class="section-title" id="infoTitle">Informações do Bebé</div>
+                <div class="section-title" id="infoTitle">Dados da criança</div>
                 <div class="card" id="infoCard">
 
-                    <div class="avatar" id="avatar"></div>
+                    <div class="avatar" id="avatar" aria-label="Fotografia da criança"></div>
 
                     <input type="file" id="inputFoto" accept="image/*" style="display:none;">
 
@@ -87,8 +77,24 @@
 
                     </div>
 
-                    <button class="btn" id="btnEditar">Editar Perfil</button>
+                    
 
+                </div>
+
+                <div class="section-title" style="margin-top:20px;">Perfil do responsável</div>
+                <div class="card" id="responsavelCard">
+                    <div class="info-row"><span>Nome:</span><span id="responsavelNome">A carregar...</span></div>
+                    <div class="info-row"><span>Telefone:</span><span id="responsavelTelefone">—</span></div>
+                    <div class="info-row"><span>Email:</span><span id="responsavelEmail">—</span></div>
+                    <button class="btn" id="btnEditar" type="button">Ver / alterar perfil</button>
+                    <form id="formPerfil" hidden>
+                        <label for="perfilNome">Nome completo</label>
+                        <input id="perfilNome" name="full_name" type="text" required maxlength="120">
+                        <label for="perfilTelefone">Telefone</label>
+                        <input id="perfilTelefone" name="phone" type="tel" maxlength="30">
+                        <div class="profile-form-actions"><button class="btn" type="submit" id="guardarPerfil">Guardar alterações</button><button class="profile-cancel" type="button" id="cancelarPerfil">Cancelar</button></div>
+                        <p id="perfilMensagem" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
 
                 <div id="smsContainer" style="margin-top:15px; display:flex; align-items:center; gap:10px;">
