@@ -1,6 +1,6 @@
 /* Protege páginas e ações que exigem uma conta, sem alterar formulários ou menus. */
 (function () {
-  const publicPages = new Set(["", "index.html", "login.html", "login-vidafonte.html", "esqueceu.html"]);
+  const publicPages = new Set(["", "index.html", "paginal.html", "login.html", "login-vidafonte.html", "esqueceu.html"]);
   const page = location.pathname.split("/").pop();
   const loginUrl = (target) => "login.html?return=" + encodeURIComponent(target || (location.pathname + location.search + location.hash));
   async function hasSession() {
