@@ -33,13 +33,16 @@
     </div>
     <div class="vf-header-backrow"><button type="button" class="vf-nav-back">← Voltar</button></div>
   `;
-  document.body.prepend(shell);
+  // Coloca o cabeçalho dentro do contentor principal quando existir, como no layout original.
+  const mount = document.querySelector(".container") || document.body;
+  mount.prepend(shell);
 
-  // Remove os controlos antigos de voltar/perfil da página Comprar, pois agora são comuns.
-  if (current === "comprar.html") {
-    document.querySelector(".top-voltar")?.remove();
-    document.querySelector(".top-info")?.remove();
-  }
+  // Remove cabeçalhos antigos que repetem apenas a marca, preservando cabeçalhos funcionais (ex.: chat).
+  document.querySelectorAll("header").forEach(header => {
+    if (header.querySelector(".logo") || /VIDAFONTE/i.test(header.textContent)) header.remove();
+  });
+  document.querySelector(".top-voltar")?.remove();
+  document.querySelector(".top-info")?.remove();
 
   const share = document.createElement("section");
   share.id = "vf-share-panel";
