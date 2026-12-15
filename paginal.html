@@ -22,7 +22,7 @@
 
     <!-- ANUNCIO -->
     <div id="adOverlay">
-        <video id="adVideo" autoplay muted>
+        <video id="adVideo" autoplay muted preload="none">
             <source src="nut.mp4" type="video/mp4">
         </video>
         <button id="closeAd">✖</button>
@@ -114,7 +114,7 @@
             <div class="card-yt" onclick="irParaPlayer('hospital.mp4', 'Casos de Nutrição Infantil')">
 
                 <div class="thumbnail-container">
-                    <video muted preload="metadata">
+                    <video muted preload="none">
                         <source src="hospital.mp4" type="video/mp4">
                     </video>
                     <div class="play-overlay"></div>
@@ -134,7 +134,7 @@
             <div class="card-yt" onclick="irParaPlayer('nut.mp4', 'Como cuidar da tua família')">
 
                 <div class="thumbnail-container">
-                    <video muted preload="metadata">
+                    <video muted preload="none">
                         <source src="nut.mp4" type="video/mp4">
                     </video>
                     <div class="play-overlay"></div>
@@ -154,7 +154,7 @@
             <div class="card-yt" onclick="irParaPlayer('unicef.mp4', 'Alimentação Segura')">
 
                 <div class="thumbnail-container">
-                    <video muted preload="metadata">
+                    <video muted preload="none">
                         <source src="unicef.mp4" type="video/mp4">
                     </video>
                     <div class="play-overlay"></div>
@@ -184,9 +184,9 @@
 
     </div>
 
-    <script src="anuncio.js"></script><script src="escript.gb.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-auth-guard.js"></script>
+    <script src="anuncio.js" defer></script><script src="escript.gb.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script><script src="vf-supabase.js" defer></script><script src="vf-auth-guard.js" defer></script>
     <script>
     document.addEventListener("click", async function(event) {
       const link = event.target.closest("a[href]");
