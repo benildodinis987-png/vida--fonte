@@ -475,6 +475,7 @@
     <script>
       let vfVideos = [];
       let vfCurrent = null;
+      function toggleMenu() { const menu = document.getElementById("menu"); if (menu) menu.style.display = menu.style.display === "block" ? "none" : "block"; }
       const $ = id => document.getElementById(id);
       const allowedTopics = [
         "saude","saúde","nutricao","nutrição","alimentacao","alimentação","amamentacao","amamentação",
