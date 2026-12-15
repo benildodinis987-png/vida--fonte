@@ -1,0 +1,64 @@
+<meta name='viewport' content='width=device-width, initial-scale=1' />
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | VidaFonte</title>
+    <link rel="stylesheet" href="log.css">
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="login-box">
+
+            <div class="logo">
+                <img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif"
+                     width="100"
+                     height="100">
+            </div>
+
+            <h2>LOGIN</h2>
+
+            <input
+                type="email"
+                id="email-login"
+                placeholder="Email do encarregado de educação"
+                class="input"
+                autocomplete="email">
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+                class="input">
+
+            <button class="btn" id="btn-login">
+                ENTRAR
+            </button>
+
+            <!-- mensagem de erro -->
+            <p id="mensagem"></p>
+
+            <div class="links">
+                <a href="esqueceu.html">Esqueceu a senha?</a>
+                <a href="login-vidafonte.html">Não tem uma conta? Registre-se</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JS externo -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="vf-supabase.js"></script>
+    <script src="supabase-login.js"></script>
+
+<link rel="stylesheet" href="vf-global.css"><script src="vf-global.js"></script></body>
+
+</html>
