@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.textContent = 'A ENVIAR...';
     try {
       await window.vfReady;
-      const redirectTo = new URL('redefinir-senha.html', window.location.href).href;
+      const redirectTo = 'https://vida-fontesite.vercel.app/redefinir-senha.html';
       const { error } = await vf.client.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) throw error;
       message.textContent = 'Se existir uma conta associada a este email, receberá uma mensagem com o link para redefinir a senha. Verifique também a pasta de spam.';
