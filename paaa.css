@@ -504,3 +504,10 @@ body.fonte-dislexia {
         padding: 14px;
     }
 }
+
+.vf-video-card-link{display:block;color:inherit;text-decoration:none;height:100%}
+.vf-video-card-link:focus-visible{outline:3px solid #176b42;outline-offset:3px}
+.thumbnail-container img{width:100%;height:100%;object-fit:cover}
+.vf-local-thumb{height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#176b42,#7ac943);color:#fff;font-weight:800;letter-spacing:2px}
+.vf-video-more{text-align:center;margin:20px 0}
+.vf-video-more a{display:inline-block;padding:12px 18px;background:#176b42;color:#fff;text-decoration:none;border-radius:10px;font-weight:700}
