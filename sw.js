@@ -1,4 +1,4 @@
-const CACHE_NAME = "vidafonte-shell-v4";
+const CACHE_NAME = "vidafonte-shell-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "/sobree.html",
   "/paaa.css",
   "/vf-global.css",
+  "/vf-global.js",
   "/sobree.css",
   "/manifest.json",
   "/pwa.js",
