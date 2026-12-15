@@ -26,6 +26,6 @@ document.getElementById('guardar-crianca').addEventListener('click', async () =>
  try { await vfReady; await vf.addChild({full_name:name,date_of_birth:dob,sex:document.getElementById('sexo-crianca').value,neighborhood:document.getElementById('bairro-crianca').value}); location.href='paginal.html'; }
  catch(e){console.error(e);msg.textContent=e.message||'Erro ao guardar criança.';}
 });
-</script><link rel="stylesheet" href="vf-global.css"><script src="vf-global.js"></script>
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-auth-guard.js"></script>
 </body></html>
