@@ -7,9 +7,11 @@ const APP_SHELL = [
   "/paaa.css",
   "/vf-global.css",
   "/sobree.css",
-  "/manifest.json",\n  "/pwa.js",
+  "/manifest.json",
+  "/pwa.js",
   "/icons/vidafonte.svg"
 ];
+const PUBLIC_NAVIGATIONS = new Set(["/", "/index.html", "/paginal.html", "/sobree.html"]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -41,8 +43,18 @@ self.addEventListener("fetch", (event) => {
 
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Não guardar respostas da API, sessões ou dados pessoais. Apenas páginas e ficheiros estáticos.
+  // Apenas páginas públicas e o ecrã principal genérico podem ser guardados.
+  // Perfis, administração, relatórios e outros dados pessoais nunca são colocados em cache.
   if (request.mode === "navigate") {
+    if (!PUBLIC_NAVIGATIONS.has(url.pathname)) {
+      event.respondWith(
+        fetch(request).catch(async () =>
+          (await caches.match("/sobree.html")) || Response.error()
+        )
+      );
+      return;
+    }
+
     event.respondWith(
       fetch(request).then((response) => {
         if (response.ok) {
@@ -52,7 +64,7 @@ self.addEventListener("fetch", (event) => {
         return response;
       }).catch(async () => {
         const cached = await caches.match(request);
-        return cached || await caches.match("/paginal.html") || await caches.match("/sobree.html");
+        return cached || await caches.match("/sobree.html") || Response.error();
       })
     );
     return;
