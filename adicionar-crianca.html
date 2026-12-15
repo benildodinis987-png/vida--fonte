@@ -23,9 +23,9 @@ document.getElementById('guardar-crianca').addEventListener('click', async () =>
  if(!name||!dob){msg.textContent='Preencha o nome e a data de nascimento.';return;}
  const age=(Date.now()-new Date(dob).getTime())/(365.2425*86400000);
  if(age<0||age>=10){msg.textContent='A VidaFonte destina-se a crianças com menos de 10 anos.';return;}
- try { await vfReady; await vf.addChild({full_name:name,date_of_birth:dob,sex:document.getElementById('sexo-crianca').value,neighborhood:document.getElementById('bairro-crianca').value}); location.href='paginal.html'; }
+ try { await window.vfReady; if (!window.vf) throw new Error("O sistema de dados não foi carregado. Actualize a página."); await window.vf.addChild({full_name:name,date_of_birth:dob,sex:document.getElementById('sexo-crianca').value,neighborhood:document.getElementById('bairro-crianca').value}); location.href='paginal.html'; }
  catch(e){console.error(e);msg.textContent=e.message||'Erro ao guardar criança.';}
 });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-auth-guard.js"></script>
+<script src="vf-auth-guard.js"></script>
 </body></html>
