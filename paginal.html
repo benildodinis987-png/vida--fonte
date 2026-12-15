@@ -180,5 +180,14 @@
     <script src="anuncio.js"></script><script src="escript.gb.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-auth-guard.js"></script>
+    <script>
+    document.addEventListener("click", async function(event) {
+      const link = event.target.closest("a[href]");
+      if (!link || link.textContent.trim() !== "Sair da Conta") return;
+      event.preventDefault();
+      try { await vfReady; await vf.signOut(); }
+      catch (error) { console.error(error); location.href = "index.html"; }
+    });
+    </script>
 </body>
 </html>
