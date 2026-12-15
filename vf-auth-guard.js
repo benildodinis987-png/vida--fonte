@@ -1,0 +1,26 @@
+/* Protege páginas e ações que exigem uma conta, sem alterar formulários ou menus. */
+(function () {
+  const publicPages = new Set(["", "index.html", "login.html", "login-vidafonte.html", "esqueceu.html"]);
+  const page = location.pathname.split("/").pop();
+  const loginUrl = (target) => "login.html?return=" + encodeURIComponent(target || (location.pathname + location.search + location.hash));
+  async function hasSession() {
+    try { await window.vfReady; const { data, error } = await vf.client.auth.getSession(); return !error && !!data.session; }
+    catch (_) { return false; }
+  }
+  if (!publicPages.has(page)) {
+    hasSession().then(ok => { if (!ok) location.replace(loginUrl()); });
+  }
+  document.addEventListener("click", async function (event) {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+    const target = new URL(href, location.href);
+    if (target.origin !== location.origin) return;
+    const targetPage = target.pathname.split("/").pop();
+    if (publicPages.has(targetPage)) return;
+    event.preventDefault();
+    if (await hasSession()) location.href = target.href;
+    else location.href = loginUrl(target.pathname + target.search + target.hash);
+  }, true);
+})();
