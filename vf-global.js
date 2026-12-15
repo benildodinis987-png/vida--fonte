@@ -35,12 +35,34 @@
     + '<button type="button" class="vf-share-open">Partilhar / QR de instalação</button>'
     + '<button type="button" class="vf-logout">Sair da conta</button>';
 
-  let back = container.querySelector(":scope > .vf-original-back-row");
-  if (!back) {
-    back = document.createElement("div");
-    back.className = "vf-original-back-row";
-    back.innerHTML = '<button type="button" class="vf-original-back">← Voltar</button>';
-    header.insertAdjacentElement("afterend", back);
+  // Remove os antigos ícones/botões de voltar para não duplicar a mesma função.
+  document.querySelectorAll(".top-voltar, .back").forEach(el => el.remove());
+
+  // No chat, o botão Voltar fica dentro do cabeçalho do próprio chat.
+  // Nas restantes páginas, fica uma única linha de navegação abaixo do cabeçalho comum.
+  let backButton;
+  if (page === "cooonver.html") {
+    const actions = document.querySelector(".chat-header .header-actions");
+    if (actions) {
+      backButton = actions.querySelector(".vf-chat-back");
+      if (!backButton) {
+        backButton = document.createElement("button");
+        backButton.type = "button";
+        backButton.className = "header-btn vf-chat-back";
+        backButton.title = "Voltar";
+        backButton.textContent = "←";
+        actions.prepend(backButton);
+      }
+    }
+  } else {
+    let back = container.querySelector(":scope > .vf-original-back-row");
+    if (!back) {
+      back = document.createElement("div");
+      back.className = "vf-original-back-row";
+      back.innerHTML = '<button type="button" class="vf-original-back">← Voltar</button>';
+      header.insertAdjacentElement("afterend", back);
+    }
+    backButton = back.querySelector("button");
   }
 
   const menuButton=menuWrap.querySelector("button");
@@ -51,7 +73,7 @@
   document.addEventListener("pointerdown",e=>{if(!nav.hidden&&!menuWrap.contains(e.target))closeMenu();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();share.hidden=true;}});
 
-  back.querySelector("button").addEventListener("click",()=>{
+  backButton?.addEventListener("click",()=>{
     try { if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1) history.back(); else location.href="/paginal.html"; }
     catch(_){location.href="/paginal.html";}
   });
