@@ -116,7 +116,7 @@
         id: m.id, data: m.measured_at, peso: Number(m.weight_kg),
         altura: Number(m.height_cm), braco: m.arm_circumference_cm == null ? null : Number(m.arm_circumference_cm),
         cranio: m.head_circumference_cm == null ? null : Number(m.head_circumference_cm),
-        notes: m.notes
+        notes: m.notes, method: m.measurement_method || 'manual', cameraEstimate: m.camera_estimate_cm == null ? null : Number(m.camera_estimate_cm), referenceCm: m.camera_reference_cm == null ? null : Number(m.camera_reference_cm)
       }));
     },
     async uploadMeasurementPhoto(childId, blob) {
