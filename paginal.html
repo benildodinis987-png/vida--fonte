@@ -108,68 +108,11 @@
             Aprenda Mais
         </h2>
 
-        <div class="grid-videos">
-
-            <!-- Card 1 -->
-            <div class="card-yt" onclick="irParaPlayer('hospital.mp4', 'Casos de Nutrição Infantil')">
-
-                <div class="thumbnail-container">
-                    <video muted preload="none">
-                        <source src="hospital.mp4" type="video/mp4">
-                    </video>
-                    <div class="play-overlay"></div>
-                </div>
-
-                <div class="info-container">
-                    <div class="avatar-canal">VF</div>
-                    <div class="detalhes-video">
-                        <h3>Casos de Nutrição Infantil</h3>
-                        <p>Saúde Comunitária</p>
-                        <p class="meta-dados">10 mil visualizações • há 2 dias</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="card-yt" onclick="irParaPlayer('nut.mp4', 'Como cuidar da tua família')">
-
-                <div class="thumbnail-container">
-                    <video muted preload="none">
-                        <source src="nut.mp4" type="video/mp4">
-                    </video>
-                    <div class="play-overlay"></div>
-                </div>
-
-                <div class="info-container">
-                    <div class="avatar-canal">VF</div>
-                    <div class="detalhes-video">
-                        <h3>Como cuidar da tua família</h3>
-                        <p>Nutrição Prática</p>
-                        <p class="meta-dados">5.4 mil visualizações • há 1 semana</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="card-yt" onclick="irParaPlayer('unicef.mp4', 'Alimentação Segura')">
-
-                <div class="thumbnail-container">
-                    <video muted preload="none">
-                        <source src="unicef.mp4" type="video/mp4">
-                    </video>
-                    <div class="play-overlay"></div>
-                </div>
-
-                <div class="info-container">
-                    <div class="avatar-canal">VF</div>
-                    <div class="detalhes-video">
-                        <h3>Alimentação Segura</h3>
-                        <p>Infância Saudável</p>
-                        <p class="meta-dados">24 mil visualizações • há 1 mês</p>
-                    </div>
-                </div>
-            </div>
-
+        <div class="grid-videos" id="vf-home-videos" aria-live="polite">
+            <p>A carregar conteúdos educativos...</p>
+        </div>
+        <div class="vf-video-more">
+            <a href="viiii.html">Ver todos os conteúdos educativos</a>
         </div>
 
         <!-- Roda pe -->
@@ -196,5 +139,6 @@
       catch (error) { console.error(error); location.href = "index.html"; }
     });
     </script>
-    <script src="/pwa.js" defer></script>\n</body>
+    <script src="/pwa.js" defer></script>
+    <script src="/vf-videos-home.js" defer></script>\n</body>
 </html>
