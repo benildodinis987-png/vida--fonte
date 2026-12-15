@@ -14,7 +14,7 @@
     client,
     async requireUser() {
       const { data: { user }, error } = await client.auth.getUser();
-      if (error || !user) { location.href = 'index.html'; throw new Error('Sessão não iniciada.'); }
+      if (error || !user) { const back = location.pathname + location.search + location.hash; location.href = 'login.html?return=' + encodeURIComponent(back); throw new Error('Sessão não iniciada.'); }
       return user;
     },
     async currentChild() {
