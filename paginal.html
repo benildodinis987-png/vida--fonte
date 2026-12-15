@@ -139,7 +139,7 @@
       const link = event.target.closest("a[href]");
       if (!link || link.textContent.trim() !== "Sair da Conta") return;
       event.preventDefault();
-      try { await vfReady; await vf.signOut(); }
+      try { await window.vfReady; await window.vf.signOut(); }
       catch (error) { console.error(error); location.href = "index.html"; }
     });
     </script>
