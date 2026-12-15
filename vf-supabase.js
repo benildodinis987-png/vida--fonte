@@ -1,16 +1,44 @@
 /* VidaFonte - Supabase client and data access layer.
    Configure supabase-config.js before using this file. */
 (function () {
-  const cfg = window.VIDAFONTE_CONFIG || {};
-  if (!cfg.url || !cfg.anonKey || cfg.anonKey.includes('COLOQUE_')) {
-    console.warn('VidaFonte: configure URL e anon key em supabase-config.js.');
-    window.vfReady = Promise.reject(new Error('Supabase não configurado.'));
-    return;
-  }
-  const client = window.supabase.createClient(cfg.url, cfg.anonKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-  });
-  window.vf = {
+  window.vfReady = (async function () {
+    const cfg = window.VIDAFONTE_CONFIG || {};
+    if (!cfg.url || !cfg.anonKey || cfg.anonKey.includes('COLOQUE_')) {
+      throw new Error('Supabase não configurado. Verifique supabase-config.js.');
+    }
+
+    // Se o CDN principal falhar, tenta carregar a biblioteca por um segundo CDN.
+    async function ensureSupabaseLibrary() {
+      if (window.supabase && typeof window.supabase.createClient === 'function') return;
+      const sources = [
+        'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+        'https://unpkg.com/@supabase/supabase-js@2'
+      ];
+      let lastError;
+      for (const src of sources) {
+        try {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = true;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('Falha ao carregar ' + src));
+            document.head.appendChild(script);
+          });
+          if (window.supabase && typeof window.supabase.createClient === 'function') return;
+          throw new Error('A biblioteca foi carregada, mas createClient não está disponível.');
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw new Error('Não foi possível carregar a biblioteca de autenticação Supabase. Verifique a ligação à internet e tente novamente. ' + (lastError?.message || ''));
+    }
+
+    await ensureSupabaseLibrary();
+    const client = window.supabase.createClient(cfg.url, cfg.anonKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    window.vf = {
     client,
     async requireUser() {
       const { data: { user }, error } = await client.auth.getUser();
@@ -109,6 +137,7 @@
       return data;
     },
     async signOut() { await client.auth.signOut(); localStorage.removeItem('vf_selected_child'); location.href = 'index.html'; }
-  };
-  window.vfReady = Promise.resolve(client);
+    };
+    return client;
+  })();
 })();
