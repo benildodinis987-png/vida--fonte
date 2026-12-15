@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "VidaFonte",
+  "short_name": "VidaFonte",
+  "description": "Plataforma de educação nutricional e acompanhamento do crescimento infantil em Moçambique.",
+  "lang": "pt-MZ",
+  "start_url": "/paginal.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#176b42",
+  "categories": ["health", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/vidafonte.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
