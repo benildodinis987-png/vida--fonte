@@ -1,55 +1,44 @@
-<meta name='viewport' content='width=device-width, initial-scale=1' />
-
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>esqueceu</title>
-    <link rel="stylesheet" href="log.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar senha | VidaFonte</title>
+  <link rel="stylesheet" href="log.css">
+  <link rel="stylesheet" href="vf-global.css">
+  <style>
+    .recovery-note{font-size:13px;line-height:1.5;margin:12px 0;color:#555}
+    .method-option{display:block;text-align:left;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px}
+    .method-option input{margin-right:8px}
+    .method-option.disabled{opacity:.55;background:#f5f5f5}
+    #mensagem-recuperacao{margin-top:12px;line-height:1.5}
+  </style>
 </head>
-
 <body>
-    <div class="tudo">
-        <div class="login-box">
-            <div class="logo">
-
-                <img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="100" height="100">
-
-
-            </div>
-            <h2>Recuperar senha</h2>
-            <input type="text" id="nome" placeholder=" Nome" class="input">
-            <input type="email" id="data-nascimento" placeholder="G-mail ou Telefone" class="input">
-
-            <select id="gener" class="input">
-        <option value="">Onde quer Receber o codigo de confirmacao</option>
-        <option value="1">Telefone</option>
-        <option value="2">G-mail</option>
-      </select>
-
-            <input type="text" id="telefone" placeholder="Número de Telefone" class="input">
-
-            <input type="text" id="bar" placeholder=" Codigo que recebeu" class="input">
-
-
-
-
-
-
-
-
-            <input type="password" id="senha" placeholder="Digite a Senha" class="input">
-            <input type="password" id="confirmar-senha" placeholder="Confirmar Senha" class="input">
-            <a href="index.html"><button class="btn" onclick="registrar()">Recuperar</button></a>
-            <div class="links">
-                Já tem uma conta? <a href="index.html"> voltar</a>
-            </div>
-        </div>
+  <div class="tudo">
+    <div class="login-box">
+      <div class="logo">
+        <img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="100" height="100" alt="VidaFonte">
+      </div>
+      <h2>Recuperar senha</h2>
+      <p class="recovery-note">Informe o email associado à sua conta. Enviaremos um link seguro para criar uma nova senha.</p>
+      <input type="email" id="email-recuperacao" placeholder="Email do encarregado" class="input" autocomplete="email" required>
+      <div class="method-option">
+        <label><input type="radio" name="metodo-recuperacao" value="email" checked> Receber link por email</label>
+      </div>
+      <div class="method-option disabled">
+        <label><input type="radio" name="metodo-recuperacao" value="sms" disabled> Receber código por SMS</label>
+        <p class="recovery-note">SMS temporariamente indisponível. Será ativado quando o serviço Twilio estiver configurado. O envio poderá ter custos.</p>
+      </div>
+      <button type="button" class="btn" id="btn-recuperar">ENVIAR LINK DE RECUPERAÇÃO</button>
+      <p id="mensagem-recuperacao" role="status" aria-live="polite"></p>
+      <div class="links">Já tem uma conta? <a href="login.html">Voltar ao login</a></div>
     </div>
-    <script src="tresp.js"></script>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="vf-supabase.js"></script>
+  <script src="recuperar-senha.js"></script>
+  <script src="vf-global.js"></script>
 </body>
-
-
 </html>
