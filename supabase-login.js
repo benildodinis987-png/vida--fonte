@@ -8,6 +8,8 @@ document.getElementById('btn-login').addEventListener('click', async () => {
     const { error } = await vf.client.auth.signInWithPassword({ email, password });
     if (error) throw error;
     const children = await vf.listChildren();
-    location.href = children.length ? 'paginal.html' : 'adicionar-crianca.html';
+    const requested = new URLSearchParams(location.search).get('return');
+    const safeTarget = requested && requested.startsWith('/') && !requested.startsWith('//') ? requested : 'paginal.html';
+    location.href = children.length ? safeTarget : 'adicionar-crianca.html';
   } catch (e) { console.error(e); msg.textContent = e.message || 'Falha no login.'; }
 });
