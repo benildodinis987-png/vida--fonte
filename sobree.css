@@ -343,3 +343,68 @@ p {
         font-size: 2rem;
     }
 }
+
+/* Ajustes de responsividade para a página pública Sobre */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px;
+        margin: 0 auto;
+    }
+
+    .header {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid,
+    .pilares-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .autor-box {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .meta-info span {
+        display: block;
+        margin: 6px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    .container {
+        border-radius: 0;
+        padding: 14px;
+    }
+
+    .sobre-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .menu-btn {
+        width: auto;
+        padding: 10px 12px;
+    }
+}
