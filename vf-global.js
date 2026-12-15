@@ -101,6 +101,8 @@
   });
   if (current === "comprar.html") {
     const oldBack = document.querySelector(".top-voltar");
+    const oldProfile = document.querySelector(".top-info");
     if (oldBack) oldBack.remove();
+    if (oldProfile) oldProfile.remove();
   }
 })();
