@@ -1044,36 +1044,6 @@ if (chatForm) {
                     throw new Error(functionError.message || "Falha ao contactar o assistente.");
                 }
 
-
-                // Mostrar o erro verdadeiro
-                if (!response.ok) {
-
-                    console.error(
-                        "Erro da API:",
-                        response.status,
-                        data
-                    );
-
-                    let mensagemErro =
-                        `Erro da API (${response.status}).`;
-
-                    if (
-                        data &&
-                        data.error &&
-                        data.error.message
-                    ) {
-
-                        mensagemErro +=
-                            " " +
-                            data.error.message;
-                    }
-
-                    throw new Error(
-                        mensagemErro
-                    );
-                }
-
-
                 // Obter a resposta
                 const respostaIA =
                     data?.choices?.[0]?.message?.content;
