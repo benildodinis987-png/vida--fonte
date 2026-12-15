@@ -46,7 +46,18 @@
       if (error) throw error;
       return (data || []).map(x => x.child).filter(Boolean);
     },
-    async updateChild(childId, patch) {\n      await this.requireUser();\n      const allowed = {}; ["full_name","date_of_birth","sex","neighborhood"].forEach(k => { if (patch[k] !== undefined) allowed[k] = patch[k]; });\n      const { data, error } = await client.from("children").update(allowed).eq("id", childId).select("*").single();\n      if (error) throw error; return data;\n    },\n    async getProfile() {
+    async updateChild(childId, patch) {
+      await this.requireUser();
+      const allowed = {};
+      ["full_name", "date_of_birth", "sex", "neighborhood"].forEach(k => {
+        if (patch[k] !== undefined) allowed[k] = patch[k];
+      });
+      const { data, error } = await client.from("children")
+        .update(allowed).eq("id", childId).select("*").single();
+      if (error) throw error;
+      return data;
+    },
+    async getProfile() {
       const user = await this.requireUser();
       const { data, error } = await client.from('profiles').select('*').eq('id', user.id).single();
       if (error) throw error; return { ...data, email: user.email };
