@@ -1,0 +1,79 @@
+[
+  {
+    "id": "vf-nutri-local",
+    "title": "Conteúdo educativo VidaFonte",
+    "channel": "VidaFonte",
+    "category": "Saúde e nutrição infantil",
+    "format": "Vídeo educativo",
+    "description": "Conteúdo disponibilizado pela VidaFonte para apoiar a educação em saúde e nutrição infantil.",
+    "tags": [
+      "saúde",
+      "saude",
+      "nutrição",
+      "nutricao",
+      "infância",
+      "infancia",
+      "crianças",
+      "criancas",
+      "educação infantil",
+      "educacao infantil"
+    ],
+    "type": "local",
+    "src": "/nut.mp4",
+    "download": true,
+    "featured": true
+  },
+  {
+    "id": "unicef-feed-6-12",
+    "title": "Como alimentar o bebé dos 6 aos 12 meses",
+    "channel": "UNICEF",
+    "category": "Nutrição infantil",
+    "format": "Aula educativa",
+    "description": "Orientações sobre alimentação complementar, amamentação e nutrição durante o primeiro ano de vida.",
+    "tags": [
+      "bebé",
+      "bebe",
+      "alimentação complementar",
+      "amamentação",
+      "amamentacao",
+      "nutrição",
+      "nutricao",
+      "saúde infantil",
+      "saude infantil",
+      "aula",
+      "educação infantil",
+      "educacao infantil"
+    ],
+    "type": "youtube",
+    "youtubeId": "zZk9yQrWdAg",
+    "download": false,
+    "featured": true,
+    "source": "https://www.youtube.com/watch?v=zZk9yQrWdAg"
+  },
+  {
+    "id": "unicef-feed-1-2",
+    "title": "Como alimentar a criança dos 1 aos 2 anos",
+    "channel": "UNICEF",
+    "category": "Nutrição infantil",
+    "format": "Aula educativa",
+    "description": "Conteúdo sobre alimentação variada e nutrição de crianças entre 1 e 2 anos.",
+    "tags": [
+      "criança",
+      "crianca",
+      "alimentação",
+      "alimentacao",
+      "nutrição",
+      "nutricao",
+      "saúde infantil",
+      "saude infantil",
+      "aula",
+      "educação infantil",
+      "educacao infantil"
+    ],
+    "type": "youtube",
+    "youtubeId": "_gINrLqDTZQ",
+    "download": false,
+    "featured": true,
+    "source": "https://www.youtube.com/watch?v=_gINrLqDTZQ"
+  }
+]
