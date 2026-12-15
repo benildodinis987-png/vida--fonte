@@ -1,6 +1,6 @@
 (() => {
   const page = location.pathname.split("/").pop().toLowerCase();
-  if (page === "paginal.html" || page === "index.html" || document.getElementById("vf-shared-menu")) return;
+  if (["paginal.html","index.html","login.html","login-vidafonte.html","esqueceu.html","redefinir-senha.html"].includes(page) || document.getElementById("vf-shared-menu")) return;
 
   const logo = "conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif";
   const links = [
