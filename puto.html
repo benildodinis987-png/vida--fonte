@@ -34,7 +34,20 @@
                 <div class="section-title" id="infoTitle">Dados da criança</div>
                 <div class="card" id="infoCard">
 
-                    <div class="avatar" id="avatar" aria-label="Fotografia da criança"></div>
+                    <button class="avatar" id="avatar" type="button" aria-label="Abrir perfil da criança" title="Ver ou adicionar perfil da criança"></button>
+                    <p class="avatar-hint">Toque na fotografia para ver ou adicionar uma criança</p>
+                    <section id="childProfilePanel" class="child-profile-panel" hidden aria-labelledby="childProfileTitle">
+                      <div class="child-profile-heading"><strong id="childProfileTitle">Perfil da criança</strong><button type="button" id="fecharChildProfile" aria-label="Fechar">×</button></div>
+                      <p id="childProfileMessage" role="status"></p>
+                      <form id="childProfileForm">
+                        <label for="childNameInput">Nome completo</label><input id="childNameInput" required maxlength="120">
+                        <label for="childDobInput">Data de nascimento</label><input id="childDobInput" type="date" required>
+                        <label for="childSexInput">Sexo</label><select id="childSexInput"><option value="not_specified">Não especificado</option><option value="male">Masculino</option><option value="female">Feminino</option></select>
+                        <label for="childNeighborhoodInput">Bairro / localidade</label><input id="childNeighborhoodInput" maxlength="120">
+                        <div class="profile-form-actions"><button class="btn" id="saveChildProfile" type="submit">Guardar alterações</button><button class="profile-cancel" id="cancelChildProfile" type="button">Fechar</button></div>
+                      </form>
+                      <button class="child-add-another" id="addAnotherChild" type="button">Adicionar outra criança</button>
+                    </section>
 
                     <input type="file" id="inputFoto" accept="image/*" style="display:none;">
 
