@@ -75,5 +75,53 @@
     "download": false,
     "featured": true,
     "source": "https://www.youtube.com/watch?v=_gINrLqDTZQ"
+  },
+  {
+    "id": "unicef-handwashing",
+    "title": "Como lavar correctamente as mãos",
+    "channel": "UNICEF",
+    "category": "Higiene e prevenção de doenças",
+    "format": "Demonstração educativa",
+    "description": "Demonstração educativa para crianças sobre a lavagem correcta das mãos e prevenção de doenças.",
+    "tags": [
+      "higiene",
+      "lavagem das mãos",
+      "saúde infantil",
+      "saude infantil",
+      "prevenção",
+      "prevencao",
+      "educação infantil",
+      "educacao infantil"
+    ],
+    "type": "youtube",
+    "youtubeId": "w-65J-wrPwo",
+    "download": false,
+    "featured": true,
+    "source": "https://www.youtube.com/watch?v=w-65J-wrPwo"
+  },
+  {
+    "id": "wiggles-handwashing-song",
+    "title": "Canção infantil: lavar as mãos",
+    "channel": "The Wiggles e UNICEF Australia",
+    "category": "Música educativa e higiene",
+    "format": "Canção educativa infantil",
+    "description": "Canção infantil sobre a lavagem das mãos e hábitos de higiene para proteger a saúde.",
+    "tags": [
+      "higiene",
+      "lavagem das mãos",
+      "música educativa",
+      "musica educativa",
+      "canção infantil",
+      "cancao infantil",
+      "saúde infantil",
+      "saude infantil",
+      "educação infantil",
+      "educacao infantil"
+    ],
+    "type": "youtube",
+    "youtubeId": "X1yJbVkTHwg",
+    "download": false,
+    "featured": true,
+    "source": "https://www.youtube.com/watch?v=X1yJbVkTHwg"
   }
 ]
