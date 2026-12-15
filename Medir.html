@@ -1,119 +1,55 @@
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Medir Criança</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="medi.css"><link rel="stylesheet" href="vf-global.css">
-    <link rel="stylesheet" href="vf-global.css">
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- jsPDF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16834a"><title>Medição e crescimento | VidaFonte</title>
+<link rel="stylesheet" href="medi.css"><link rel="stylesheet" href="vf-global.css">
+<style>
+.measure-note{font-size:13px;color:#53615a;line-height:1.5}.method-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.method-options label{padding:12px;border:1px solid #d5e2d9;border-radius:10px;background:#f8fbf9;cursor:pointer}.field-label{display:block;font-size:14px;font-weight:600;margin-top:10px}.field-label input{display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #d5dcd8;border-radius:9px;font-size:16px}.camera-box{padding:12px;background:#f2f8f4;border-radius:12px;margin:12px 0}.camera-box video,.camera-box canvas{width:100%;max-height:360px;object-fit:contain;background:#17251d;border-radius:8px;touch-action:manipulation}.secondary{padding:10px 14px;border:1px solid #16834a;background:white;color:#126b3d;border-radius:9px;margin:5px 4px 5px 0}.assessment{padding:14px;border-radius:12px;background:#f3f7f4;line-height:1.5}.assessment.warning{background:#fff4df}.assessment.danger{background:#ffeded}.history-item{padding:12px 0;border-bottom:1px solid #e5eae6}.muted{color:#68766d;font-size:13px}@media(max-width:480px){.method-options{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
-
-    <div class="container">
-        <header>
-            <div class="logo">
-                <img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="100" height="100" alt="Logo">
-                <div>
-                    <strong>VIDAFONTE</strong><br>
-                    <small>Crescer saudavel e um direito de toda crianca</small>
-                </div>
-            </div>
-
-            <div class="top-info">
-                <a href="puto.html"> 
-                    <span> <img src="perfil.jpeg" height="40" width="40" alt="Perfil"> </span>
-                </a>
-            </div>
-
-        </header>
-
-        <div class="top-voltar">
-            <a href="paginal.html"> 
-                <img src="93634.png" height="30" width="30" alt="Voltar">
-            </a>
-        </div>
-
-        <div class="grid">
-
-            <!-- COLUNA ESQUERDA -->
-            <div>
-
-                <div class="section-title">Registo de Medições</div>
-
-                <div class="card">
-
-                    <input id="data" class="input" type="date" placeholder="Data">
-                    <input id="peso" class="input" type="number" placeholder="Peso (kg)">
-                    <input id="altura" class="input" type="number" placeholder="Altura (cm)">
-                    <input id="braco" class="input" type="number" placeholder="Perímetro do braço (cm)">
-                    <input id="cranio" class="input" type="number" placeholder="Perímetro do cranio (cm)"><div id="vf-camera-panel"><h3>Estimativa de altura com a câmara</h3><p>A câmara não mede a altura sozinha. Fotografe a criança junto de uma referência vertical conhecida e confirme o resultado com fita métrica.</p><button type="button" id="vf-start-camera">Abrir câmara</button><button type="button" id="vf-capture" disabled>Capturar imagem</button><video id="vf-camera-video" playsinline autoplay muted hidden></video><canvas id="vf-camera-canvas" hidden></canvas><p>Toque na imagem em quatro pontos: topo da cabeça, pés, topo da referência e base da referência.</p><label>Comprimento real da referência (cm) <input id="vf-reference-cm" type="number" min="1" step="0.1" value="29.7"></label><p id="vf-camera-points">Pontos seleccionados: 0/4</p><button type="button" id="vf-estimate" disabled>Calcular estimativa</button><p id="vf-camera-result" role="status"></p></div>
-                    
-                    <button class="btn-green" onclick="registrarMedicao()">
-                        Registar Medição
-                    </button>
-                </div>
-
-                <p></p>
-
-            </div>
-
-            <!-- COLUNA DIREITA -->
-            <div>
-
-                <div class="card">
-                    <b>Evolução: Peso e Idade da Criança</b>
-                    <div id="grafico">
-                        <canvas id="meuGrafico"></canvas>
-                    </div>
-                </div>
-
-                <div class="small-grid">
-
-                    <div class="card center">
-                        <div class="icon">✔</div>
-                        <b>Status de Saúde</b>
-                        <p id="status">
-                            Boa! O Benildo está na faixa de peso ideal.
-                        </p>
-                    </div>
-
-                    <div class="card center">
-                        <div class="icon">💡</div>
-                        <b>Dicas Importantes</b>
-                        <p id="dicas">
-                            Cresce bem quando consome dieta rica em vegetais.
-                        </p>
-                    </div>
-
-                </div>
-
-                <button class="download" onclick="baixarPDF()">
-                    Descarregar Relatório PDF
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Scripts originais e integração com a base de dados -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script src="vf-supabase.js"></script>
-    <script src="testann.js"></script>
-    <script src="vf-measurements.js"></script>
-    <script src="vf-camera.js"></script>
-    <script src="vf-auth-guard.js"></script>
-    <script src="/vf-global.js" defer></script>
-</body>
-
-</html>
+<div class="container">
+<header><div class="logo"><img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" alt="VidaFonte"><div><strong>VIDAFONTE</strong><br><small>Crescer saudável é um direito de toda criança</small></div></div><div class="top-info"><a href="puto.html"><img src="perfil.jpeg" alt="Perfil"></a></div></header>
+<div class="top-voltar"><a href="paginal.html"><img src="93634.png" alt="Voltar"></a></div>
+<div class="grid">
+<section>
+<div class="section-title">Registo de medições</div>
+<div class="card">
+<p id="child-name"><strong>A carregar perfil da criança...</strong></p>
+<label class="field-label">Data da medição<input id="data" type="date" required></label>
+<label class="field-label">Peso (kg)<input id="peso" type="number" min="0.5" max="100" step="0.01" inputmode="decimal" required></label>
+<div class="field-label">Como pretende medir a altura?</div>
+<div class="method-options">
+<label><input type="radio" name="height-method" value="manual" checked> Preencher manualmente</label>
+<label><input type="radio" name="height-method" value="camera"> Usar câmara (estimativa)</label>
+</div>
+<div id="manual-height"><label class="field-label">Altura / comprimento (cm)<input id="altura" type="number" min="30" max="220" step="0.1" inputmode="decimal" required></label></div>
+<div id="vf-camera-panel" class="camera-box" hidden>
+<strong>Estimativa visual por referência</strong>
+<p class="measure-note">A câmara não mede a altura clinicamente. A criança e a referência devem estar no mesmo plano, na vertical e sem inclinação. O resultado é apenas uma estimativa e deve ser confirmado com fita ou infantómetro.</p>
+<label class="field-label">Comprimento conhecido da referência (cm)<input id="vf-reference-cm" type="number" min="1" step="0.1" value="29.7"></label>
+<button type="button" class="secondary" id="vf-start-camera">Abrir câmara</button><button type="button" class="secondary" id="vf-capture" disabled>Capturar</button>
+<video id="vf-camera-video" playsinline autoplay muted hidden></video><canvas id="vf-camera-canvas" hidden></canvas>
+<p id="vf-camera-points" class="muted">Pontos: 0/4. Toque na imagem em: topo da cabeça, pés, topo da referência e base da referência.</p>
+<button type="button" class="secondary" id="vf-estimate" disabled>Calcular estimativa</button><p id="vf-camera-result" role="status"></p>
+</div>
+<label class="field-label">Perímetro do braço (cm), se disponível<input id="braco" type="number" min="5" max="40" step="0.1" inputmode="decimal"></label>
+<label class="field-label">Perímetro da cabeça (cm), se disponível<input id="cranio" type="number" min="20" max="70" step="0.1" inputmode="decimal"></label>
+<p class="measure-note">Confirme as unidades e os valores antes de guardar. Não use estimativas da câmara para decisões clínicas.</p>
+<button class="btn-green" id="save-measurement" type="button">Guardar medição</button>
+<p id="measurement-message" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section>
+<div class="card"><b>Evolução do peso e da altura</b><div id="grafico"><p class="muted">Ainda sem medições registadas.</p></div></div>
+<div class="card" style="margin-top:14px"><b>Avaliação automática</b><div id="assessment" class="assessment"><p>Registe uma medição para obter a avaliação.</p></div></div>
+<div class="card" style="margin-top:14px"><b>Histórico de medições</b><div id="historico"><p class="muted">A carregar...</p></div></div>
+<button class="download" id="download-report" type="button">Descarregar relatório PDF</button>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="vf-supabase.js"></script>
+<script src="vf-measurements.js"></script><script src="vf-camera.js"></script><script src="vf-auth-guard.js"></script><script src="/vf-global.js" defer></script>
+</body></html>
