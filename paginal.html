@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VIDAFONTE</title>
     <link rel="stylesheet" href="paaa.css">
+    <link rel="stylesheet" href="vf-global.css">
 </head>
 
 <body>
@@ -49,6 +50,16 @@
             </div>
 
         </div>
+
+        <section id="vf-parent-tools" aria-label="Painel dos pais">
+          <strong>Painel dos pais</strong>
+          <p>Seleccione a criança cujos dados pretende consultar.</p>
+          <select id="vf-child-select" aria-label="Seleccionar criança"><option>A carregar crianças...</option></select>
+          <a href="adicionar-crianca.html">+ Adicionar criança</a>
+          <a href="Medir.html">Registar medição</a>
+          <a id="vf-admin-link" href="admin.html" hidden>Painel do administrador</a>
+          <p id="vf-parent-status" role="status"></p>
+        </section>
 
         <!-- para baner BANNER -->
         <div class="banner">
@@ -174,8 +185,16 @@
 
     </div>
 
-    <script src="anuncio.js"></script>
-    <script src="escript.gb.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-global.js"></script>
+    <section id="vf-parent-tools" aria-label="Painel dos pais"><strong>Painel dos pais</strong><p>Seleccione a criança cujos dados pretende consultar.</p><select id="vf-child-select" aria-label="Seleccionar criança"><option>A carregar crianças...</option></select><a href="adicionar-crianca.html">+ Adicionar criança</a><a href="Medir.html">Registar medição</a><a id="vf-admin-link" href="admin.html" hidden>Painel do administrador</a><p id="vf-parent-status" role="status"></p></section>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script>
+    (async()=>{const status=document.getElementById('vf-parent-status');try{await vfReady;const user=await vf.requireUser();const children=await vf.listChildren();const sel=document.getElementById('vf-child-select');sel.innerHTML='';children.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.full_name;sel.append(o)});const active=await vf.currentChild();if(active)sel.value=active.id;sel.addEventListener('change',()=>localStorage.setItem('vf_selected_child',sel.value));const profile=await vf.getProfile();if(profile.role==='admin')document.getElementById('vf-admin-link').hidden=false;status.textContent=children.length?'Dados sincronizados.':'Registe a primeira criança.';}catch(e){status.textContent=e.message;}})();
+    </script>
+    <script src="anuncio.js"></script><script src="escript.gb.js"></script>
+    <script>
+    (async()=>{const select=document.getElementById('vf-child-select'),status=document.getElementById('vf-parent-status');try{await vfReady;const profile=await vf.getProfile();if(profile.role==='admin')document.getElementById('vf-admin-link').hidden=false;const children=await vf.listChildren();select.innerHTML='';if(!children.length){select.innerHTML='<option value="">Nenhuma criança registada</option>';status.textContent='Adicione a primeira criança para começar.';return;}const current=localStorage.getItem('vf_selected_child');children.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.full_name;select.append(o)});select.value=children.some(c=>c.id===current)?current:children[0].id;localStorage.setItem('vf_selected_child',select.value);status.textContent=children.length+' criança(s) associada(s) a esta conta.';select.addEventListener('change',()=>localStorage.setItem('vf_selected_child',select.value));}catch(e){status.textContent='Não foi possível carregar a conta: '+e.message;}})();
+    </script>
 
 </body>
 </html>
