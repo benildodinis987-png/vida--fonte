@@ -27,17 +27,17 @@
       return child;
     },
     async addChild(child) {
-      const user = await this.requireUser();
-      const { data, error } = await client.from('children').insert({
-        full_name: child.full_name,
-        date_of_birth: child.date_of_birth,
-        sex: child.sex,
-        neighborhood: child.neighborhood || null,
-        phone_contact: child.phone_contact || null
-      }).select().single();
+      await this.requireUser();
+      const { data, error } = await client.rpc('register_child_for_current_user', {
+        p_full_name: child.full_name,
+        p_date_of_birth: child.date_of_birth,
+        p_sex: child.sex,
+        p_neighborhood: child.neighborhood || null
+      });
       if (error) throw error;
-      localStorage.setItem('vf_selected_child', data.id);
-      return data;
+      const childId = data;
+      localStorage.setItem('vf_selected_child', childId);
+      return { id: childId, ...child };
     },
     async listChildren() {
       const user = await this.requireUser();
