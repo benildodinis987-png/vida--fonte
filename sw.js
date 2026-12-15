@@ -1,4 +1,4 @@
-const CACHE_NAME = "vidafonte-shell-v12";
+const CACHE_NAME = "vidafonte-shell-v13";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -44,6 +44,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  // Código e páginas da aplicação nunca devem ficar presos numa cópia antiga.
+  // Isto evita que o navegador execute JavaScript incompatível com a versão actual.
+  if (/\\.(?:js|mjs|css|html)$/.test(url.pathname) || url.pathname === "/supabase-config.js") {
+    event.respondWith(fetch(request, { cache: "no-store" }));
+    return;
+  }
 
   // O catálogo editorial deve ser actualizado pela rede em cada visita.
   if (url.pathname === "/videos.json") {
