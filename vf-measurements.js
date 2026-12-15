@@ -55,7 +55,7 @@
     await window.vf.addMeasurement(child.id,base);
     measurements=await window.vf.listMeasurements(child.id);render();
     message("Medição guardada com sucesso na conta da criança.");
-    if(result.level&&"Notification"in window&&Notification.permission==="granted")new Notification("VidaFonte: atenção à saúde infantil",{body:result.title+". "+result.detail});
+    if(result.level&&"Notification"in window){try{let permission=Notification.permission;if(permission==="default")permission=await Notification.requestPermission();if(permission==="granted")new Notification("VidaFonte: atenção à saúde infantil",{body:result.title+". "+result.detail});}catch(notificationError){console.warn("Notificação indisponível:",notificationError);}}
     ["peso","altura","braco","cranio"].forEach(id=>$(id).value="");
     window.vfCameraMeasurement=null;
    }catch(e){console.error("VidaFonte medição:",e);message("Não foi possível guardar: "+(e.message||"verifique a ligação e as permissões da base de dados."),true);}
