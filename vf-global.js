@@ -1,142 +1,85 @@
 (() => {
-  const current = location.pathname.split("/").pop().toLowerCase();
-  if (current === "paginal.html" || current === "index.html") return;
-  if (document.getElementById("vf-global-toolbar")) return;
+  const page = location.pathname.split("/").pop().toLowerCase();
+  if (page === "paginal.html" || page === "index.html" || document.getElementById("vf-shared-menu")) return;
 
-  const appUrl = location.origin + "/paginal.html";
-  const logoUrl = "/conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif";
+  const logo = "conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif";
+  const links = [
+    ["Início","paginal.html"],["Assistente IA","cooonver.html"],["Perfil","puto.html"],
+    ["Comprar senha","Comprar.html"],["Medir criança","Medir.html"],["Aprender","aprender.html"],
+    ["Definições","difinicoes.html"],["Acessibilidade","acessibilidade.html"],
+    ["Feedback","feedback.html"],["Denúncia","Denuncia.html"],["Sobre","sobree.html"]
+  ];
 
-  const shell = document.createElement("div");
-  shell.id = "vf-global-toolbar";
-  shell.innerHTML = `
-    <div class="vf-header-main">
-      <a class="vf-header-brand" href="/paginal.html" aria-label="VidaFonte, página inicial">
-        <img src="${logoUrl}" alt="Logótipo VidaFonte">
-        <span><strong>VIDAFONTE</strong><small>A vida e a fonte de tudo que alimenta</small></span>
-      </a>
-      <button type="button" class="vf-nav-menu" aria-expanded="false" aria-controls="vf-nav-dropdown">☰ Menu</button>
-      <nav class="vf-nav-dropdown" id="vf-nav-dropdown" aria-label="Menu principal" hidden>
-        <a href="/paginal.html">Início</a>
-        <a href="/cooonver.html">Assistente IA</a>
-        <a href="/puto.html">Perfil</a>
-        <a href="/Comprar.html">Comprar senha</a>
-        <a href="/Medir.html">Medir criança</a>
-        <a href="/aprender.html">Aprender (Quiz)</a>
-        <a href="/difinicoes.html">Definições</a>
-        <a href="/acessibilidade.html">Acessibilidade</a>
-        <a href="/feedback.html">Feedback</a>
-        <a href="/Denuncia.html">Denúncia</a>
-        <a href="/sobree.html">Sobre a VidaFonte</a>
-        <button type="button" class="vf-share-open">Partilhar / QR de instalação</button>
-        <button type="button" class="vf-logout">Sair da conta</button>
-      </nav>
-    </div>
-    <div class="vf-header-backrow"><button type="button" class="vf-nav-back">← Voltar</button></div>
-  `;
-  // Coloca o cabeçalho dentro do contentor principal quando existir, como no layout original.
-  const mount = document.querySelector(".container") || document.body;
-  mount.prepend(shell);
+  let header = document.querySelector(".container > .header, .container > header, body > header, #container > .header");
+  const container = document.querySelector(".container, #container") || document.body;
 
-  // Remove cabeçalhos antigos que repetem apenas a marca, preservando cabeçalhos funcionais (ex.: chat).
-  document.querySelectorAll("header").forEach(header => {
-    if (header.querySelector(".logo") || /VIDAFONTE/i.test(header.textContent)) header.remove();
+  // Só cria a estrutura original de marca quando a página ainda não tem cabeçalho.
+  if (!header) {
+    header = document.createElement("div");
+    header.className = "header vf-created-original-header";
+    header.innerHTML = '<div class="logo"><img src="'+logo+'" alt="VidaFonte"><div><strong>VIDAFONTE</strong><br><small>A vida e a fonte de tudo que alimenta</small></div></div>';
+    container.prepend(header);
+  }
+
+  // Preserva o cabeçalho existente. Apenas acrescenta o menu e o botão voltar no mesmo conjunto.
+  let menuWrap = header.querySelector(".vf-shared-menu-wrap");
+  if (!menuWrap) {
+    menuWrap = document.createElement("div");
+    menuWrap.className = "vf-shared-menu-wrap";
+    menuWrap.innerHTML = '<button type="button" class="vf-shared-menu-btn" aria-expanded="false" aria-controls="vf-shared-menu">☰ Menu</button><nav id="vf-shared-menu" class="vf-shared-menu" hidden aria-label="Menu VidaFonte"></nav>';
+    header.appendChild(menuWrap);
+  }
+  const nav = menuWrap.querySelector("nav");
+  nav.innerHTML = links.map(([label,url])=>'<a href="/'+url+'">'+label+'</a>').join("")
+    + '<button type="button" class="vf-share-open">Partilhar / QR de instalação</button>'
+    + '<button type="button" class="vf-logout">Sair da conta</button>';
+
+  let back = container.querySelector(":scope > .vf-original-back-row");
+  if (!back) {
+    back = document.createElement("div");
+    back.className = "vf-original-back-row";
+    back.innerHTML = '<button type="button" class="vf-original-back">← Voltar</button>';
+    header.insertAdjacentElement("afterend", back);
+  }
+
+  const menuButton=menuWrap.querySelector("button");
+  const closeMenu=()=>{nav.hidden=true;menuButton.setAttribute("aria-expanded","false");};
+  menuButton.addEventListener("click",()=>{
+    const opening=nav.hidden; nav.hidden=!opening; menuButton.setAttribute("aria-expanded",String(opening));
   });
-  document.querySelector(".top-voltar")?.remove();
-  document.querySelector(".top-info")?.remove();
+  document.addEventListener("pointerdown",e=>{if(!nav.hidden&&!menuWrap.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();share.hidden=true;}});
 
-  const share = document.createElement("section");
-  share.id = "vf-share-panel";
-  share.hidden = true;
-  share.innerHTML = `
-    <div class="vf-share-card" role="dialog" aria-modal="true" aria-labelledby="vf-share-title">
-      <button type="button" class="vf-share-close" aria-label="Fechar">×</button>
-      <h2 id="vf-share-title">Partilhar VidaFonte</h2>
-      <p>Partilhe a plataforma com familiares, cuidadores e amigos.</p>
-      <input id="vf-share-url" readonly>
-      <div class="vf-share-actions">
-        <button type="button" id="vf-copy-link">Copiar ligação</button>
-        <button type="button" id="vf-native-share">Partilhar</button>
-      </div>
-      <h3>QR Code para abrir e instalar</h3>
-      <div id="vf-qrcode" aria-label="QR Code da VidaFonte"></div>
-      <small>Leia o código, abra a VidaFonte no Chrome e escolha «Instalar app» ou «Adicionar ao ecrã inicial».</small>
-    </div>`;
+  back.querySelector("button").addEventListener("click",()=>{
+    try { if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1) history.back(); else location.href="/paginal.html"; }
+    catch(_){location.href="/paginal.html";}
+  });
+
+  const share=document.createElement("section");
+  share.id="vf-share-panel"; share.hidden=true;
+  share.innerHTML='<div class="vf-share-card" role="dialog" aria-modal="true" aria-labelledby="vf-share-title"><button type="button" class="vf-share-close" aria-label="Fechar">×</button><h2 id="vf-share-title">Partilhar VidaFonte</h2><p>Partilhe a plataforma com familiares, cuidadores e amigos.</p><input id="vf-share-url" readonly><div class="vf-share-actions"><button type="button" id="vf-copy-link">Copiar ligação</button><button type="button" id="vf-native-share">Partilhar</button></div><h3>QR Code para abrir e instalar</h3><div id="vf-qrcode"></div><small>Leia o código, abra a VidaFonte e escolha «Instalar app» ou «Adicionar ao ecrã inicial».</small></div>';
   document.body.appendChild(share);
-  share.querySelector("#vf-share-url").value = appUrl;
-
-  const menuButton = shell.querySelector(".vf-nav-menu");
-  const dropdown = shell.querySelector(".vf-nav-dropdown");
-  const closeMenu = () => {
-    dropdown.hidden = true;
-    menuButton.setAttribute("aria-expanded", "false");
+  const appUrl=location.origin+"/paginal.html";
+  share.querySelector("#vf-share-url").value=appUrl;
+  const openShare=()=>{
+    closeMenu();share.hidden=false;
+    const target=share.querySelector("#vf-qrcode");
+    if(target.childElementCount)return;
+    const draw=()=>{if(window.QRCode&&!target.childElementCount)new QRCode(target,{text:appUrl,width:190,height:190,correctLevel:QRCode.CorrectLevel.M});};
+    if(window.QRCode)draw();else{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=draw;s.onerror=()=>target.textContent="QR indisponível. Partilhe a ligação.";document.head.appendChild(s);}
   };
-  menuButton.addEventListener("click", () => {
-    const open = dropdown.hidden;
-    dropdown.hidden = !open;
-    menuButton.setAttribute("aria-expanded", String(open));
+  menuWrap.querySelector(".vf-share-open").addEventListener("click",openShare);
+  share.querySelector(".vf-share-close").addEventListener("click",()=>share.hidden=true);
+  share.addEventListener("click",e=>{if(e.target===share)share.hidden=true;});
+  share.querySelector("#vf-copy-link").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(appUrl);alert("Ligação copiada.");}
+    catch(_){const input=share.querySelector("#vf-share-url");input.select();document.execCommand("copy");alert("Ligação copiada.");}
   });
-  document.addEventListener("pointerdown", event => {
-    if (!dropdown.hidden && !shell.contains(event.target)) closeMenu();
+  share.querySelector("#vf-native-share").addEventListener("click",async()=>{
+    if(navigator.share){try{await navigator.share({title:"VidaFonte",text:"Conheça a VidaFonte.",url:appUrl});}catch(e){if(e.name!=="AbortError")alert("Não foi possível abrir a partilha.");}}
+    else{try{await navigator.clipboard.writeText(appUrl);alert("Ligação copiada.");}catch(_){alert(appUrl);}}
   });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-      share.hidden = true;
-    }
-  });
-
-  shell.querySelector(".vf-nav-back").addEventListener("click", () => {
-    try {
-      if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back();
-      else location.href = "/paginal.html";
-    } catch (_) { location.href = "/paginal.html"; }
-  });
-
-  const openShare = () => {
-    closeMenu();
-    share.hidden = false;
-    if (document.getElementById("vf-qrcode").childElementCount) return;
-    const renderQr = () => {
-      if (window.QRCode && !document.getElementById("vf-qrcode").childElementCount) {
-        new QRCode(document.getElementById("vf-qrcode"), { text: appUrl, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M });
-      }
-    };
-    if (window.QRCode) renderQr();
-    else {
-      const script = document.createElement("script");
-      script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
-      script.onload = renderQr;
-      script.onerror = () => { document.getElementById("vf-qrcode").textContent = "Não foi possível carregar o QR Code. Use a ligação para partilhar."; };
-      document.head.appendChild(script);
-    }
-  };
-  shell.querySelector(".vf-share-open").addEventListener("click", openShare);
-  share.querySelector(".vf-share-close").addEventListener("click", () => share.hidden = true);
-  share.addEventListener("click", event => { if (event.target === share) share.hidden = true; });
-
-  share.querySelector("#vf-copy-link").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(appUrl);
-      alert("Ligação copiada.");
-    } catch (_) {
-      const input = share.querySelector("#vf-share-url");
-      input.select();
-      document.execCommand("copy");
-      alert("Ligação copiada.");
-    }
-  });
-  share.querySelector("#vf-native-share").addEventListener("click", async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: "VidaFonte", text: "Conheça a VidaFonte, plataforma de saúde preventiva e acompanhamento infantil.", url: appUrl }); }
-      catch (error) { if (error.name !== "AbortError") alert("Não foi possível abrir a partilha."); }
-    } else {
-      try { await navigator.clipboard.writeText(appUrl); alert("Ligação copiada para partilhar."); }
-      catch (_) { alert(appUrl); }
-    }
-  });
-
-  shell.querySelector(".vf-logout").addEventListener("click", async () => {
-    try { await window.vfReady; await window.vf.signOut(); }
-    catch (_) { location.href = "/login.html"; }
+  menuWrap.querySelector(".vf-logout").addEventListener("click",async()=>{
+    try{await window.vfReady;await window.vf.signOut();}catch(_){location.href="/login.html";}
   });
 })();
