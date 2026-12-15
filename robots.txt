@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /puto.html
+Disallow: /paginal.html
+Disallow: /login.html
+Disallow: /redefinir-senha.html
+
+Sitemap: https://vida-fontesite.vercel.app/sitemap.xml
