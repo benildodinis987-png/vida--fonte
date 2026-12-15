@@ -7,7 +7,7 @@ const APP_SHELL = [
   "/paaa.css",
   "/vf-global.css",
   "/sobree.css",
-  "/manifest.json",
+  "/manifest.json",\n  "/pwa.js",
   "/icons/vidafonte.svg"
 ];
 
