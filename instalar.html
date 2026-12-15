@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b42">
+  <meta name="description" content="Instale a aplicação VidaFonte no seu telemóvel para acompanhar a saúde, nutrição e crescimento infantil.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/vidafonte.svg" type="image/svg+xml">
+  <title>Instalar VidaFonte</title>
+  <style>
+    :root{color-scheme:light;--green:#176b42;--green-dark:#105332;--mint:#eef8f1;--ink:#183328;--muted:#607268}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f3faf5 0%,#fff 52%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);display:flex;flex-direction:column}
+    header{padding:18px 20px;display:flex;justify-content:center;align-items:center}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;color:var(--green-dark)}
+    .brand img{width:46px;height:46px;object-fit:contain}
+    main{width:min(920px,100%);margin:0 auto;padding:18px 18px 36px;flex:1}
+    .hero{text-align:center;margin:14px auto 28px;max-width:650px}
+    .eyebrow{display:inline-block;background:#dff1e5;color:var(--green-dark);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+    h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:16px 0 12px;color:#153d29}
+    .intro{font-size:16px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:580px}
+    .layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+    .card{background:#fff;border:1px solid #dfebe2;border-radius:22px;padding:24px;box-shadow:0 10px 30px #173b2a0b}
+    .card h2{font-size:19px;margin:0 0 9px;color:#19432e}
+    .card p{color:var(--muted);line-height:1.55;margin:0 0 16px;font-size:14px}
+    #qrcode{width:220px;height:220px;margin:18px auto;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px;border:1px solid #e4ece6;border-radius:16px}
+    #qrcode img,#qrcode canvas{max-width:100%;height:auto!important}
+    .qr-fallback{font-size:13px;text-align:center;color:var(--muted);padding:16px}
+    .url{font-size:12px;overflow-wrap:anywhere;text-align:center;background:#f5f8f6;padding:10px;border-radius:9px;color:#456052}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    button,.button{appearance:none;border:0;border-radius:12px;padding:13px 17px;background:var(--green);color:white;font-weight:750;font-size:14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;flex:1}
+    button:hover,.button:hover{background:var(--green-dark)}
+    button.secondary{background:#eaf3ed;color:var(--green-dark)}
+    button.secondary:hover{background:#dcece1}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .status{margin-top:13px;padding:12px 14px;border-radius:11px;background:var(--mint);color:#24583a;font-size:13px;line-height:1.5}
+    .steps{display:grid;gap:13px;margin-top:16px}
+    .step{display:flex;gap:12px;align-items:flex-start}
+    .num{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#e4f2e8;color:var(--green-dark);font-weight:800;display:grid;place-items:center}
+    .step strong{display:block;font-size:14px;margin-bottom:3px}
+    .step span{font-size:13px;color:var(--muted);line-height:1.45}
+    footer{text-align:center;padding:18px;color:#7a8b81;font-size:12px}
+    @media(max-width:700px){.layout{grid-template-columns:1fr}.card{padding:20px}.hero{margin-top:8px}#qrcode{width:205px;height:205px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/icons/vidafonte.svg" alt=""><span>VidaFonte</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Aplicação VidaFonte</span>
+      <h1>A VidaFonte no seu telemóvel</h1>
+      <p class="intro">Instale a plataforma para ter acesso mais rápido à educação nutricional e ao acompanhamento da saúde e do crescimento infantil.</p>
+    </section>
+
+    <section class="layout">
+      <article class="card">
+        <h2>Instalar no dispositivo</h2>
+        <p id="deviceIntro">Estamos a identificar o seu dispositivo para apresentar a forma de instalação adequada.</p>
+        <button id="installButton" type="button" hidden>Instalar VidaFonte</button>
+        <div id="installStatus" class="status" role="status" aria-live="polite">A preparar a instalação…</div>
+        <div id="manualSteps" class="steps" hidden></div>
+        <div class="actions">
+          <a class="button" href="/paginal.html">Abrir VidaFonte</a>
+          <button class="secondary" id="shareButton" type="button">Partilhar página</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Instalar através de QR Code</h2>
+        <p>Leia este código com a câmara de outro telemóvel. A página de instalação será aberta nesse dispositivo.</p>
+        <div id="qrcode" aria-label="QR Code para abrir a página de instalação"><div class="qr-fallback">A gerar QR Code…</div></div>
+        <div class="url" id="installUrl">https://vida-fontesite.vercel.app/instalar.html</div>
+        <div class="actions">
+          <button id="copyButton" type="button">Copiar ligação</button>
+          <button class="secondary" id="printButton" type="button">Imprimir QR</button>
+        </div>
+        <div id="qrStatus" class="status" role="status" aria-live="polite">O QR Code abre esta página. A instalação ainda exige confirmação no dispositivo.</div>
+      </article>
+    </section>
+  </main>
+  <footer>VidaFonte · Saúde, nutrição e desenvolvimento infantil</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="/pwa.js"></script>
+  <script>
+    (() => {
+      const installUrl = "https://vida-fontesite.vercel.app/instalar.html";
+      const installButton = document.getElementById("installButton");
+      const status = document.getElementById("installStatus");
+      const steps = document.getElementById("manualSteps");
+      const intro = document.getElementById("deviceIntro");
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      let deferredPrompt = null;
+
+      function showSteps(items) {
+        steps.hidden = false;
+        steps.innerHTML = items.map((item, index) =>
+          '<div class="step"><div class="num">' + (index + 1) + '</div><div><strong>' + item[0] + '</strong><span>' + item[1] + '</span></div></div>'
+        ).join("");
+      }
+
+      if (isStandalone) {
+        intro.textContent = "A VidaFonte já está instalada neste dispositivo.";
+        status.textContent = "A aplicação já está instalada. Pode abrir a VidaFonte directamente pelo ícone no ecrã inicial.";
+      } else if (isIOS) {
+        intro.textContent = "No iPhone ou iPad, a instalação é feita pelo menu de partilha do Safari.";
+        status.textContent = "No iPhone, a instalação não é automática. Siga os passos abaixo.";
+        showSteps([
+          ["Abra no Safari", "Se abriu esta página noutro navegador, utilize a opção para abrir no Safari."],
+          ["Toque em Partilhar", "É o ícone de partilha na barra do Safari."],
+          ["Escolha Adicionar ao ecrã principal", "Confirme em Adicionar. O ícone VidaFonte ficará no ecrã inicial."]
+        ]);
+      } else if (isAndroid) {
+        intro.textContent = "Neste Android, pode instalar a VidaFonte quando o navegador disponibilizar a opção.";
+        status.textContent = "Se o botão de instalação aparecer, toque nele e confirme a instalação.";
+        showSteps([
+          ["Use Chrome ou um navegador compatível", "Abra esta página no navegador actualizado."],
+          ["Confirme a instalação", "Quando surgir a janela do sistema, escolha Instalar ou Adicionar."]
+        ]);
+      } else {
+        intro.textContent = "Pode instalar a VidaFonte num dispositivo compatível ou abrir a plataforma no navegador.";
+        status.textContent = "No computador, procure o ícone Instalar na barra de endereço do Chrome ou Edge, se estiver disponível.";
+        showSteps([
+          ["Abra num dispositivo móvel", "Leia o QR Code com a câmara do telemóvel."],
+          ["Confirme a instalação", "Siga a indicação apresentada pelo navegador."]
+        ]);
+      }
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        installButton.hidden = false;
+        status.textContent = "A instalação está disponível neste dispositivo. Toque no botão e confirme.";
+      });
+
+      installButton.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        status.textContent = choice.outcome === "accepted"
+          ? "Pedido de instalação aceite pelo dispositivo."
+          : "A instalação foi cancelada. Pode tentar novamente mais tarde.";
+        deferredPrompt = null;
+        installButton.hidden = true;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        status.textContent = "VidaFonte instalada com sucesso neste dispositivo.";
+        installButton.hidden = true;
+        deferredPrompt = null;
+      });
+
+      document.getElementById("copyButton").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(installUrl);
+          document.getElementById("qrStatus").textContent = "Ligação copiada.";
+        } catch (_) {
+          document.getElementById("qrStatus").textContent = "Copie esta ligação: " + installUrl;
+        }
+      });
+
+      document.getElementById("shareButton").addEventListener("click", async () => {
+        if (navigator.share) {
+          try { await navigator.share({ title: "Instalar VidaFonte", text: "Instale a plataforma VidaFonte.", url: installUrl }); }
+          catch (_) {}
+        } else {
+          try {
+            await navigator.clipboard.writeText(installUrl);
+            status.textContent = "Ligação copiada. Pode partilhá-la por WhatsApp ou SMS.";
+          } catch (_) {
+            status.textContent = "Partilhe esta ligação: " + installUrl;
+          }
+        }
+      });
+
+      document.getElementById("printButton").addEventListener("click", () => window.print());
+
+      const qrContainer = document.getElementById("qrcode");
+      if (window.QRCode) {
+        qrContainer.innerHTML = "";
+        new QRCode(qrContainer, { text: installUrl, width: 190, height: 190, colorDark: "#123b28", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+      } else {
+        qrContainer.innerHTML = '<div class="qr-fallback">Não foi possível carregar o gerador de QR Code. Utilize a ligação apresentada abaixo.</div>';
+      }
+    })();
+  </script>
+  <style>
+    @media print {
+      body{background:#fff}
+      header,.hero,.layout .card:first-child,footer,.actions{display:none!important}
+      main{padding:0;margin:0}
+      .layout{display:block}
+      .layout .card{border:0;box-shadow:none}
+      .layout .card h2,.layout .card p,.url{display:block;text-align:center}
+      #qrcode{margin:20px auto;width:240px;height:240px}
+      #qrcode img{width:220px!important;height:220px!important}
+      #qrStatus{display:none}
+    }
+  </style>
+</body>
+</html>
