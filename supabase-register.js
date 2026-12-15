@@ -11,7 +11,8 @@ async function registrarResponsavel() {
   }
   try {
     await window.vfReady;
-    const { data, error } = await vf.client.auth.signUp({
+    if (!window.vf) throw new Error('O sistema de registo não foi carregado. Actualize a página e tente novamente.');
+    const { data, error } = await window.vf.client.auth.signUp({
       email, password: senha,
       options: { data: { full_name: nome, phone: telefone } }
     });
