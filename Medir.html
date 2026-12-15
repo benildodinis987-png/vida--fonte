@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <title>Medir Criança</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="medi.css">
+    <link rel="stylesheet" href="medi.css"><link rel="stylesheet" href="vf-global.css">
+    <link rel="stylesheet" href="vf-global.css">
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -53,8 +54,17 @@
                     <input id="peso" class="input" type="number" placeholder="Peso (kg)">
                     <input id="altura" class="input" type="number" placeholder="Altura (cm)">
                     <input id="braco" class="input" type="number" placeholder="Perímetro do braço (cm)">
-                    <input id="cranio" class="input" type="number" placeholder="Perímetro do cranio (cm)">
-
+                    <input id="cranio" class="input" type="number" placeholder="Perímetro do cranio (cm)"><div id="vf-camera-panel"><h3>Estimativa de altura com a câmara</h3><p>A câmara não mede a altura sozinha. Fotografe a criança junto de uma referência vertical conhecida e confirme o resultado com fita métrica.</p><button type="button" id="vf-start-camera">Abrir câmara</button><button type="button" id="vf-capture" disabled>Capturar imagem</button><video id="vf-camera-video" playsinline autoplay muted hidden></video><canvas id="vf-camera-canvas" hidden></canvas><p>Toque na imagem em quatro pontos: topo da cabeça, pés, topo da referência e base da referência.</p><label>Comprimento real da referência (cm) <input id="vf-reference-cm" type="number" min="1" step="0.1" value="29.7"></label><p id="vf-camera-points">Pontos seleccionados: 0/4</p><button type="button" id="vf-estimate" disabled>Calcular estimativa</button><p id="vf-camera-result" role="status"></p></div>
+                    <div id="vf-camera-panel">
+                      <h3>Estimativa de altura com a câmara</h3>
+                      <p class="vf-note">A câmara não mede a altura sozinha. Para estimar, fotografe a criança de corpo inteiro ao lado de uma referência vertical de comprimento conhecido, no mesmo plano (por exemplo, uma folha A4 na vertical: 29,7 cm). A perspectiva pode causar erro. Confirme sempre com fita métrica.</p>
+                      <button type="button" id="vf-start-camera">Abrir câmara</button><button type="button" id="vf-capture" disabled>Capturar imagem</button>
+                      <video id="vf-camera-video" playsinline autoplay muted hidden></video><canvas id="vf-camera-canvas" hidden></canvas>
+                      <p>Depois da captura, toque na imagem em quatro pontos, por esta ordem: topo da cabeça, pés, topo da referência, base da referência.</p>
+                      <label>Comprimento real da referência (cm) <input id="vf-reference-cm" type="number" min="1" step="0.1" value="29.7"></label>
+                      <p id="vf-camera-points">Pontos seleccionados: 0/4</p><button type="button" id="vf-estimate" disabled>Calcular estimativa</button>
+                      <p id="vf-camera-result" role="status"></p>
+                    </div>
                     <button class="btn-green" onclick="registrarMedicao()">
                         Registar Medição
                     </button>
@@ -105,7 +115,11 @@
     </div>
 
     <!-- Script JS -->
-    <script src="testann.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="vf-supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="testann.js"></script><script src="vf-measurements.js"></script><script src="vf-global.js"></script><script src="vf-camera.js"></script>
+    <script src="vf-measurements.js"></script><script src="vf-global.js"></script><script src="vf-camera.js"></script>
 
 </body>
 
