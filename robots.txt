@@ -1,9 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /institucional.html
 Disallow: /puto.html
-Disallow: /paginal.html
 Disallow: /login.html
+Disallow: /login-vidafonte.html
 Disallow: /redefinir-senha.html
 
 Sitemap: https://vida-fontesite.vercel.app/sitemap.xml
