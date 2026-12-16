@@ -17,7 +17,11 @@
     if (msg) msg.textContent = "Não foi possível recuperar a sessão offline. Ligue a internet e abra a VidaFonte para preparar este dispositivo.";
   }
 })();
-
+const query = new URLSearchParams(location.search);
+if (query.get("conta") === "criada") {
+  const msg = document.getElementById("mensagem");
+  if (msg) msg.textContent = "Conta criada. Se recebeu um email de confirmação, confirme-o e depois entre para registar a criança.";
+}
 document.getElementById('btn-login').addEventListener('click', async () => {
   const email = document.getElementById('email-login').value.trim();
   const password = document.getElementById('senha').value;
@@ -31,7 +35,10 @@ document.getElementById('btn-login').addEventListener('click', async () => {
     if (error) throw error;
     const children = await window.vf.listChildren();
     const requested = new URLSearchParams(location.search).get('return');
-    const safeTarget = requested && requested.startsWith('/') && !requested.startsWith('//') ? requested : 'paginal.html';
+    const safeTarget = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : 'paginal.html';
     location.href = children.length ? safeTarget : 'adicionar-crianca.html';
-  } catch (e) { console.error(e); msg.textContent = e.message || 'Falha no login.'; if(window.vfSetFieldError){ const target=/email/i.test(e.message||'')?document.getElementById('email-login'):document.getElementById('senha'); window.vfSetFieldError(target, /invalid login credentials/i.test(e.message||'')?'Email ou senha incorrectos. Verifique os dados e tente novamente.':(e.message||'Não foi possível entrar.')); }}
+  } catch (e) {
+    console.error(e);
+    msg.textContent = /invalid login credentials/i.test(e.message || '') ? 'Email ou senha incorrectos. Verifique os dados e tente novamente.' : (e.message || 'Falha no login.');
+  }
 });
