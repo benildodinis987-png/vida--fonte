@@ -57,7 +57,7 @@ as $$
 declare result jsonb;
 begin
  if auth.uid() is null or not public.institutional_check_access() then raise exception 'Acesso institucional não autorizado'; end if;
- if p_start is null or p_end is null or p_end < p_start or p_end > current_date then raise exception 'Período inválido'; end if;
+ if p_start is null or p_end is null or p_end < p_start then raise exception 'Período inválido'; end if;
  with eligible as (
    select c.id,c.date_of_birth,c.neighborhood
    from public.children c
@@ -111,7 +111,7 @@ as $$
 declare rid uuid; iname text;
 begin
  if auth.uid() is null or not public.institutional_check_access() then raise exception 'Acesso institucional não autorizado'; end if;
- if p_period_type not in ('monthly','annual') or p_period_start is null or p_period_end is null or p_period_end<p_period_start or p_period_end>current_date then raise exception 'Período inválido'; end if;
+ if p_period_type not in ('monthly','annual') or p_period_start is null or p_period_end is null or p_period_end<p_period_start then raise exception 'Período inválido'; end if;
  if p_report_data is null or jsonb_typeof(p_report_data)<>'object' then raise exception 'Relatório inválido'; end if;
  select institution_name into iname from public.institutional_access where user_id=auth.uid() and active=true;
  insert into public.institutional_reports(owner_user_id,institution_name,period_type,period_start,period_end,report_data)
