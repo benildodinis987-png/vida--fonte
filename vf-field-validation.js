@@ -1,17 +1,17 @@
 (() => {
   const phonePrefixes = ["88","86","87","82","83","85","84"];
   const fields = [...document.querySelectorAll("input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), select, textarea")];
-  const normalizePhone = value => value.replace(/\\D/g, "");
+  const normalizePhone = value => value.replace(/\D/g, "");
   const messageFor = field => {
     const value = (field.value || "").trim();
     if (field.disabled) return "";
-    if (["nome-responsavel","nome-crianca"].includes(field.id) && value && value.split(/\\s+/).filter(Boolean).length < 2) return "Introduza o nome completo, com pelo menos dois nomes (por exemplo: Ana Maria).";
+    if (["nome-responsavel","nome-crianca"].includes(field.id) && value && value.split(/\s+/).filter(Boolean).length < 2) return "Introduza o nome completo, com pelo menos dois nomes (por exemplo: Ana Maria).";
     if (field.id === "confirmar-senha") return value && value !== document.getElementById("senha")?.value ? "As senhas não coincidem. Digite novamente a mesma senha." : "";
     if (field.id === "confirmar-nova-senha") return value && value !== document.getElementById("nova-senha")?.value ? "As senhas não coincidem. Repita a nova senha." : "";
-    if (field.type === "email" && value && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) return "Email inválido. Use um endereço no formato nome@exemplo.com.";
+    if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Email inválido. Use um endereço no formato nome@exemplo.com.";
     if (field.type === "tel" && value) {
       const phone = normalizePhone(value);
-      if (!/^\\d{9}$/.test(phone)) return "Número inválido. Introduza exactamente 9 dígitos, sem indicativo do país.";
+      if (!/^\d{9}$/.test(phone)) return "Número inválido. Introduza exactamente 9 dígitos, sem indicativo do país.";
       if (!phonePrefixes.includes(phone.slice(0,2))) return "Prefixo não aceite. O número deve começar por 88, 86, 87, 82, 83, 85 ou 84.";
     }
     if (field.type === "password" && field.minLength > 0 && value.length && value.length < field.minLength) return "Senha demasiado curta. Introduza pelo menos " + field.minLength + " caracteres.";
@@ -42,5 +42,5 @@
     fields.forEach(field=>{field.dataset.vfTouched="1";paint(field,true);});
   },true));
   window.vfValidateField = field => paint(field,true);
-  window.vfPhoneIsValid = value => {const p=normalizePhone(value||"");return /^\\d{9}$/.test(p)&&phonePrefixes.includes(p.slice(0,2));};
+  window.vfPhoneIsValid = value => {const p=normalizePhone(value||"");return /^\d{9}$/.test(p)&&phonePrefixes.includes(p.slice(0,2));};
 })();
