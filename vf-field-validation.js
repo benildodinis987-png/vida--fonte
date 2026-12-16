@@ -5,6 +5,7 @@
   const messageFor = field => {
     const value = (field.value || "").trim();
     if (field.disabled) return "";
+    if (["nome-responsavel","nome-crianca"].includes(field.id) && value && value.split(/\\s+/).filter(Boolean).length < 2) return "Introduza o nome completo, com pelo menos dois nomes (por exemplo: Ana Maria).";
     if (field.id === "confirmar-senha") return value && value !== document.getElementById("senha")?.value ? "As senhas não coincidem. Digite novamente a mesma senha." : "";
     if (field.id === "confirmar-nova-senha") return value && value !== document.getElementById("nova-senha")?.value ? "As senhas não coincidem. Repita a nova senha." : "";
     if (field.type === "email" && value && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) return "Email inválido. Use um endereço no formato nome@exemplo.com.";
