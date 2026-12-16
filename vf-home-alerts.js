@@ -14,7 +14,8 @@
   try{
    await window.vfReady;await window.vf.requireUser();const child=await window.vf.currentChild();
    if(!child){box.replaceChildren(E("strong","","Sem criança seleccionada."));return}
-   const firstName=(child.full_name||child.name||"a criança").trim().split(/\s+/)[0];
+   const firstName=(child.full_name||child.name||"Criança").trim().split(/\s+/)[0];
+   const footerName=document.getElementById("vf-child-firstname");if(footerName)footerName.textContent="Cuide de "+firstName+" todos os dias.";
    const items=[],measurements=await window.vf.listMeasurements(child.id);
    measurements.slice(-20).forEach(m=>items.push({date:m.data,kind:"success",title:"Nova medição de "+firstName+" registada",detail:"Peso: "+(m.peso??"—")+" kg · Altura/comprimento: "+(m.altura??"—")+" cm."}));
    for(let i=1;i<measurements.length;i++){
