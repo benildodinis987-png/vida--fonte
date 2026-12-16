@@ -17,6 +17,7 @@
    if(!child){box.innerHTML=original;return}
    const items=[];
    const measurements=await window.vf.listMeasurements(child.id);
+   measurements.slice(-20).forEach(m=>items.push({date:m.data,kind:"success",title:"Nova medição registada",detail:"Peso: "+(m.peso??"—")+" kg · Altura/comprimento: "+(m.altura??"—")+" cm."}));
    for(let i=1;i<measurements.length;i++){
     const cur=measurements[i],prev=measurements[i-1],n=parse(cur.notes);
     const labels=[["peso","peso","kg",2],["altura","altura/comprimento","cm",1],["braco","perímetro braquial","cm",1],["cranio","perímetro da cabeça","cm",1]];
