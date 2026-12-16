@@ -1,0 +1,7475 @@
+[
+  {
+    "id": "MZ1101",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Alto Molocue",
+      "en": "Alto Molocue",
+      "slug": "alto-molocue-mz1101"
+    },
+    "code": {
+      "id": "MZ1101",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.703",
+      "lon": "37.681"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0101",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ancuabe",
+      "en": "Ancuabe",
+      "slug": "ancuabe-mz0101"
+    },
+    "code": {
+      "id": "MZ0101",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.944",
+      "lon": "39.744"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0701",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Angoche",
+      "en": "Angoche",
+      "slug": "angoche-mz0701"
+    },
+    "code": {
+      "id": "MZ0701",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.095",
+      "lon": "39.757"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1001",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Angonia",
+      "en": "Angonia",
+      "slug": "angonia-mz1001"
+    },
+    "code": {
+      "id": "MZ1001",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.769",
+      "lon": "34.144"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0102",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Balama",
+      "en": "Balama",
+      "slug": "balama-mz0102"
+    },
+    "code": {
+      "id": "MZ0102",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.54",
+      "lon": "38.365"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0401",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Barue",
+      "en": "Barue",
+      "slug": "barue-mz0401"
+    },
+    "code": {
+      "id": "MZ0401",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.955",
+      "lon": "33.179"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0201",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Bilene",
+      "en": "Bilene",
+      "slug": "bilene-mz0201"
+    },
+    "code": {
+      "id": "MZ0201",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.072",
+      "lon": "33.136"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0501",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Boane",
+      "en": "Boane",
+      "slug": "boane-mz0501"
+    },
+    "code": {
+      "id": "MZ0501",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-26.029",
+      "lon": "32.385"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0901",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Buzi",
+      "en": "Buzi",
+      "slug": "buzi-mz0901"
+    },
+    "code": {
+      "id": "MZ0901",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-20.074",
+      "lon": "34.358"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1002",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cahora Bassa",
+      "en": "Cahora Bassa",
+      "slug": "cahora-bassa-mz1002"
+    },
+    "code": {
+      "id": "MZ1002",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.08",
+      "lon": "32.442"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0902",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Caia",
+      "en": "Caia",
+      "slug": "caia-mz0902"
+    },
+    "code": {
+      "id": "MZ0902",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.801",
+      "lon": "35.091"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1003",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Changara",
+      "en": "Changara",
+      "slug": "changara-mz1003"
+    },
+    "code": {
+      "id": "MZ1003",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.661",
+      "lon": "33.05"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0903",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chemba",
+      "en": "Chemba",
+      "slug": "chemba-mz0903"
+    },
+    "code": {
+      "id": "MZ0903",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.226",
+      "lon": "34.652"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0904",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cheringoma",
+      "en": "Cheringoma",
+      "slug": "cheringoma-mz0904"
+    },
+    "code": {
+      "id": "MZ0904",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.488",
+      "lon": "35.051"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0905",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chibabava",
+      "en": "Chibabava",
+      "slug": "chibabava-mz0905"
+    },
+    "code": {
+      "id": "MZ0905",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-20.299",
+      "lon": "33.777"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0202",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chibuto",
+      "en": "Chibuto",
+      "slug": "chibuto-mz0202"
+    },
+    "code": {
+      "id": "MZ0202",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 6
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.266",
+      "lon": "33.549"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0203",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chicualacuala",
+      "en": "Chicualacuala",
+      "slug": "chicualacuala-mz0203"
+    },
+    "code": {
+      "id": "MZ0203",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.729",
+      "lon": "31.649"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1004",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chifunde",
+      "en": "Chifunde",
+      "slug": "chifunde-mz1004"
+    },
+    "code": {
+      "id": "MZ1004",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.712",
+      "lon": "32.831"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0204",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chigubo",
+      "en": "Chigubo",
+      "slug": "chigubo-mz0204"
+    },
+    "code": {
+      "id": "MZ0204",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.965",
+      "lon": "33.433"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0801",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chimbonila",
+      "en": "Chimbonila",
+      "slug": "chimbonila-mz0801"
+    },
+    "code": {
+      "id": "MZ0801",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.423",
+      "lon": "35.339"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1102",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chinde",
+      "en": "Chinde",
+      "slug": "chinde-mz1102"
+    },
+    "code": {
+      "id": "MZ1102",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.468",
+      "lon": "36.446"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0103",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chiure",
+      "en": "Chiure",
+      "slug": "chiure-mz0103"
+    },
+    "code": {
+      "id": "MZ0103",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 6
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.546",
+      "lon": "39.662"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1005",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chiuta",
+      "en": "Chiuta",
+      "slug": "chiuta-mz1005"
+    },
+    "code": {
+      "id": "MZ1005",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.51",
+      "lon": "33.44"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0205",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chokwe",
+      "en": "Chokwe",
+      "slug": "chokwe-mz0205"
+    },
+    "code": {
+      "id": "MZ0205",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.487",
+      "lon": "32.86"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0206",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Chongoene",
+      "en": "Chongoene",
+      "slug": "chongoene-mz0206"
+    },
+    "code": {
+      "id": "MZ0206",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.885",
+      "lon": "33.862"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0906",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade Da Beira",
+      "en": "Cidade Da Beira",
+      "slug": "cidade-da-beira-mz0906"
+    },
+    "code": {
+      "id": "MZ0906",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.735",
+      "lon": "34.904"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0502",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade Da Matola",
+      "en": "Cidade Da Matola",
+      "slug": "cidade-da-matola-mz0502"
+    },
+    "code": {
+      "id": "MZ0502",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.844",
+      "lon": "32.487"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0402",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Chimoio",
+      "en": "Cidade De Chimoio",
+      "slug": "cidade-de-chimoio-mz0402"
+    },
+    "code": {
+      "id": "MZ0402",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.134",
+      "lon": "33.456"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0301",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Inhambane",
+      "en": "Cidade De Inhambane",
+      "slug": "cidade-de-inhambane-mz0301"
+    },
+    "code": {
+      "id": "MZ0301",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.874",
+      "lon": "35.515"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0802",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Lichinga",
+      "en": "Cidade De Lichinga",
+      "slug": "cidade-de-lichinga-mz0802"
+    },
+    "code": {
+      "id": "MZ0802",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.306",
+      "lon": "35.264"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0601",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Maputo",
+      "en": "Cidade De Maputo",
+      "slug": "cidade-de-maputo-mz0601"
+    },
+    "code": {
+      "id": "MZ0601",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ06",
+      "level": 1,
+      "name": {
+        "local": "Maputo City",
+        "en": "Maputo City",
+        "slug": "maputo-city-mz06"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ06",
+        "level": 1,
+        "name": {
+          "local": "Maputo City",
+          "en": "Maputo City",
+          "slug": "maputo-city-mz06"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-26.031",
+      "lon": "32.55"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0702",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Nampula",
+      "en": "Cidade De Nampula",
+      "slug": "cidade-de-nampula-mz0702"
+    },
+    "code": {
+      "id": "MZ0702",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.115",
+      "lon": "39.26"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0104",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Pemba",
+      "en": "Cidade De Pemba",
+      "slug": "cidade-de-pemba-mz0104"
+    },
+    "code": {
+      "id": "MZ0104",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.031",
+      "lon": "40.54"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1103",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Quelimane",
+      "en": "Cidade De Quelimane",
+      "slug": "cidade-de-quelimane-mz1103"
+    },
+    "code": {
+      "id": "MZ1103",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.867",
+      "lon": "36.897"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1006",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Tete",
+      "en": "Cidade De Tete",
+      "slug": "cidade-de-tete-mz1006"
+    },
+    "code": {
+      "id": "MZ1006",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.158",
+      "lon": "33.58"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0207",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cidade De Xai-Xai",
+      "en": "Cidade De Xai-Xai",
+      "slug": "cidade-de-xai-xai-mz0207"
+    },
+    "code": {
+      "id": "MZ0207",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.05",
+      "lon": "33.662"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0803",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Cuamba",
+      "en": "Cuamba",
+      "slug": "cuamba-mz0803"
+    },
+    "code": {
+      "id": "MZ0803",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.749",
+      "lon": "36.597"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1104",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Derre",
+      "en": "Derre",
+      "slug": "derre-mz1104"
+    },
+    "code": {
+      "id": "MZ1104",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.057",
+      "lon": "36.123"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1007",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Doa",
+      "en": "Doa",
+      "slug": "doa-mz1007"
+    },
+    "code": {
+      "id": "MZ1007",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.606",
+      "lon": "34.445"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0907",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Dondo",
+      "en": "Dondo",
+      "slug": "dondo-mz0907"
+    },
+    "code": {
+      "id": "MZ0907",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.439",
+      "lon": "34.809"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0703",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Erati",
+      "en": "Erati",
+      "slug": "erati-mz0703"
+    },
+    "code": {
+      "id": "MZ0703",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.887",
+      "lon": "39.696"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0302",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Funhalouro",
+      "en": "Funhalouro",
+      "slug": "funhalouro-mz0302"
+    },
+    "code": {
+      "id": "MZ0302",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.935",
+      "lon": "34.266"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1105",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Gile",
+      "en": "Gile",
+      "slug": "gile-mz1105"
+    },
+    "code": {
+      "id": "MZ1105",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.881",
+      "lon": "38.416"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0403",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Gondola",
+      "en": "Gondola",
+      "slug": "gondola-mz0403"
+    },
+    "code": {
+      "id": "MZ0403",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.191",
+      "lon": "33.776"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0908",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Gorongosa",
+      "en": "Gorongosa",
+      "slug": "gorongosa-mz0908"
+    },
+    "code": {
+      "id": "MZ0908",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.644",
+      "lon": "34.186"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0303",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Govuro",
+      "en": "Govuro",
+      "slug": "govuro-mz0303"
+    },
+    "code": {
+      "id": "MZ0303",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-21.318",
+      "lon": "34.571"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0208",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Guija",
+      "en": "Guija",
+      "slug": "guija-mz0208"
+    },
+    "code": {
+      "id": "MZ0208",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.142",
+      "lon": "33.071"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0404",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Guro",
+      "en": "Guro",
+      "slug": "guro-mz0404"
+    },
+    "code": {
+      "id": "MZ0404",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.954",
+      "lon": "33.526"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1106",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Gurue",
+      "en": "Gurue",
+      "slug": "gurue-mz1106"
+    },
+    "code": {
+      "id": "MZ1106",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.454",
+      "lon": "36.941"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0304",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Homoine",
+      "en": "Homoine",
+      "slug": "homoine-mz0304"
+    },
+    "code": {
+      "id": "MZ0304",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.914",
+      "lon": "35.095"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0105",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ibo",
+      "en": "Ibo",
+      "slug": "ibo-mz0105"
+    },
+    "code": {
+      "id": "MZ0105",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.367",
+      "lon": "40.582"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1107",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ile",
+      "en": "Ile",
+      "slug": "ile-mz1107"
+    },
+    "code": {
+      "id": "MZ1107",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.981",
+      "lon": "37.349"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0704",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ilha De Moçambique",
+      "en": "Ilha De Moçambique",
+      "slug": "ilha-de-moambique-mz0704"
+    },
+    "code": {
+      "id": "MZ0704",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.056",
+      "lon": "40.627"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0804",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ilha Licom",
+      "en": "Ilha Licom",
+      "slug": "ilha-licom-mz0804"
+    },
+    "code": {
+      "id": "MZ0804",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.072",
+      "lon": "34.728"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0805",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ilha Risunodo",
+      "en": "Ilha Risunodo",
+      "slug": "ilha-risunodo-mz0805"
+    },
+    "code": {
+      "id": "MZ0805",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.033",
+      "lon": "34.619"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0305",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Inharrime",
+      "en": "Inharrime",
+      "slug": "inharrime-mz0305"
+    },
+    "code": {
+      "id": "MZ0305",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.408",
+      "lon": "34.717"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0306",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Inhassoro",
+      "en": "Inhassoro",
+      "slug": "inhassoro-mz0306"
+    },
+    "code": {
+      "id": "MZ0306",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-21.718",
+      "lon": "34.843"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1108",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Inhassunge",
+      "en": "Inhassunge",
+      "slug": "inhassunge-mz1108"
+    },
+    "code": {
+      "id": "MZ1108",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.07",
+      "lon": "36.821"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0307",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Jangamo",
+      "en": "Jangamo",
+      "slug": "jangamo-mz0307"
+    },
+    "code": {
+      "id": "MZ0307",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.158",
+      "lon": "35.279"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0806",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Lago",
+      "en": "Lago",
+      "slug": "lago-mz0806"
+    },
+    "code": {
+      "id": "MZ0806",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.338",
+      "lon": "34.932"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0807",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Lago Niassa",
+      "en": "Lago Niassa",
+      "slug": "lago-niassa-mz0807"
+    },
+    "code": {
+      "id": "MZ0807",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.529",
+      "lon": "34.585"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0705",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Lalaua",
+      "en": "Lalaua",
+      "slug": "lalaua-mz0705"
+    },
+    "code": {
+      "id": "MZ0705",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.47",
+      "lon": "38.095"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0706",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Larde",
+      "en": "Larde",
+      "slug": "larde-mz0706"
+    },
+    "code": {
+      "id": "MZ0706",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.364",
+      "lon": "39.465"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0209",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Limpopo",
+      "en": "Limpopo",
+      "slug": "limpopo-mz0209"
+    },
+    "code": {
+      "id": "MZ0209",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.028",
+      "lon": "33.384"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0707",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Liúpo",
+      "en": "Liúpo",
+      "slug": "lipo-mz0707"
+    },
+    "code": {
+      "id": "MZ0707",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.694",
+      "lon": "40.038"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1109",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Luabo",
+      "en": "Luabo",
+      "slug": "luabo-mz1109"
+    },
+    "code": {
+      "id": "MZ1109",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.323",
+      "lon": "36.132"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1110",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Lugela",
+      "en": "Lugela",
+      "slug": "lugela-mz1110"
+    },
+    "code": {
+      "id": "MZ1110",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.329",
+      "lon": "36.701"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0210",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mabalane",
+      "en": "Mabalane",
+      "slug": "mabalane-mz0210"
+    },
+    "code": {
+      "id": "MZ0210",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.58",
+      "lon": "32.741"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0308",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mabote",
+      "en": "Mabote",
+      "slug": "mabote-mz0308"
+    },
+    "code": {
+      "id": "MZ0308",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.103",
+      "lon": "33.99"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1008",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Macanga",
+      "en": "Macanga",
+      "slug": "macanga-mz1008"
+    },
+    "code": {
+      "id": "MZ1008",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.715",
+      "lon": "33.538"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0405",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Macate",
+      "en": "Macate",
+      "slug": "macate-mz0405"
+    },
+    "code": {
+      "id": "MZ0405",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.369",
+      "lon": "33.531"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0909",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Machanga",
+      "en": "Machanga",
+      "slug": "machanga-mz0909"
+    },
+    "code": {
+      "id": "MZ0909",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-20.915",
+      "lon": "34.565"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0406",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Machaze",
+      "en": "Machaze",
+      "slug": "machaze-mz0406"
+    },
+    "code": {
+      "id": "MZ0406",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-20.927",
+      "lon": "33.207"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0106",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Macomia",
+      "en": "Macomia",
+      "slug": "macomia-mz0106"
+    },
+    "code": {
+      "id": "MZ0106",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.036",
+      "lon": "40.167"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0407",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Macossa",
+      "en": "Macossa",
+      "slug": "macossa-mz0407"
+    },
+    "code": {
+      "id": "MZ0407",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.03",
+      "lon": "33.852"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1111",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Maganja Da Costa",
+      "en": "Maganja Da Costa",
+      "slug": "maganja-da-costa-mz1111"
+    },
+    "code": {
+      "id": "MZ1111",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.344",
+      "lon": "37.433"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1009",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Magoe",
+      "en": "Magoe",
+      "slug": "magoe-mz1009"
+    },
+    "code": {
+      "id": "MZ1009",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.019",
+      "lon": "31.72"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0503",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Magude",
+      "en": "Magude",
+      "slug": "magude-mz0503"
+    },
+    "code": {
+      "id": "MZ0503",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.759",
+      "lon": "32.438"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0808",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Majune",
+      "en": "Majune",
+      "slug": "majune-mz0808"
+    },
+    "code": {
+      "id": "MZ0808",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.329",
+      "lon": "36.455"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0708",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Malema",
+      "en": "Malema",
+      "slug": "malema-mz0708"
+    },
+    "code": {
+      "id": "MZ0708",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.735",
+      "lon": "37.366"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0809",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mandimba",
+      "en": "Mandimba",
+      "slug": "mandimba-mz0809"
+    },
+    "code": {
+      "id": "MZ0809",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.23",
+      "lon": "35.881"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0211",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mandlakaze",
+      "en": "Mandlakaze",
+      "slug": "mandlakaze-mz0211"
+    },
+    "code": {
+      "id": "MZ0211",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.531",
+      "lon": "33.987"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0504",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Manhiça",
+      "en": "Manhiça",
+      "slug": "manhia-mz0504"
+    },
+    "code": {
+      "id": "MZ0504",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 6
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.289",
+      "lon": "32.883"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0408",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Manica",
+      "en": "Manica",
+      "slug": "manica-mz0408"
+    },
+    "code": {
+      "id": "MZ0408",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.781",
+      "lon": "33.016"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0212",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mapai",
+      "en": "Mapai",
+      "slug": "mapai-mz0212"
+    },
+    "code": {
+      "id": "MZ0212",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.625",
+      "lon": "32.486"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1112",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Maquival",
+      "en": "Maquival",
+      "slug": "maquival-mz1112"
+    },
+    "code": {
+      "id": "MZ1112",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.825",
+      "lon": "37.05"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1010",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Marara",
+      "en": "Marara",
+      "slug": "marara-mz1010"
+    },
+    "code": {
+      "id": "MZ1010",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.054",
+      "lon": "33.168"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1011",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Maravia",
+      "en": "Maravia",
+      "slug": "maravia-mz1011"
+    },
+    "code": {
+      "id": "MZ1011",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.023",
+      "lon": "32.04"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0910",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Maringue",
+      "en": "Maringue",
+      "slug": "maringue-mz0910"
+    },
+    "code": {
+      "id": "MZ0910",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.814",
+      "lon": "34.497"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0505",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Marracuene",
+      "en": "Marracuene",
+      "slug": "marracuene-mz0505"
+    },
+    "code": {
+      "id": "MZ0505",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.681",
+      "lon": "32.672"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0911",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Marromeu",
+      "en": "Marromeu",
+      "slug": "marromeu-mz0911"
+    },
+    "code": {
+      "id": "MZ0911",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.404",
+      "lon": "35.753"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0810",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Marrupa",
+      "en": "Marrupa",
+      "slug": "marrupa-mz0810"
+    },
+    "code": {
+      "id": "MZ0810",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.04",
+      "lon": "37.322"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0213",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Massangena",
+      "en": "Massangena",
+      "slug": "massangena-mz0213"
+    },
+    "code": {
+      "id": "MZ0213",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-21.751",
+      "lon": "32.59"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0309",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Massinga",
+      "en": "Massinga",
+      "slug": "massinga-mz0309"
+    },
+    "code": {
+      "id": "MZ0309",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.846",
+      "lon": "35.087"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0214",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Massingir",
+      "en": "Massingir",
+      "slug": "massingir-mz0214"
+    },
+    "code": {
+      "id": "MZ0214",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ02",
+      "level": 1,
+      "name": {
+        "local": "Gaza",
+        "en": "Gaza",
+        "slug": "gaza-mz02"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ02",
+        "level": 1,
+        "name": {
+          "local": "Gaza",
+          "en": "Gaza",
+          "slug": "gaza-mz02"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.787",
+      "lon": "32.062"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0506",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Matutuine",
+      "en": "Matutuine",
+      "slug": "matutuine-mz0506"
+    },
+    "code": {
+      "id": "MZ0506",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-26.451",
+      "lon": "32.588"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0811",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Maua",
+      "en": "Maua",
+      "slug": "maua-mz0811"
+    },
+    "code": {
+      "id": "MZ0811",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.9",
+      "lon": "36.852"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0812",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mavago",
+      "en": "Mavago",
+      "slug": "mavago-mz0812"
+    },
+    "code": {
+      "id": "MZ0812",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.167",
+      "lon": "36.308"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0310",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Maxixe",
+      "en": "Maxixe",
+      "slug": "maxixe-mz0310"
+    },
+    "code": {
+      "id": "MZ0310",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.871",
+      "lon": "35.303"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0813",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mecanhelas",
+      "en": "Mecanhelas",
+      "slug": "mecanhelas-mz0813"
+    },
+    "code": {
+      "id": "MZ0813",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.938",
+      "lon": "36.121"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0709",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Meconta",
+      "en": "Meconta",
+      "slug": "meconta-mz0709"
+    },
+    "code": {
+      "id": "MZ0709",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.252",
+      "lon": "39.659"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0710",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mecuburi",
+      "en": "Mecuburi",
+      "slug": "mecuburi-mz0710"
+    },
+    "code": {
+      "id": "MZ0710",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.451",
+      "lon": "38.911"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0107",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mecufi",
+      "en": "Mecufi",
+      "slug": "mecufi-mz0107"
+    },
+    "code": {
+      "id": "MZ0107",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.264",
+      "lon": "40.384"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0814",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mecula",
+      "en": "Mecula",
+      "slug": "mecula-mz0814"
+    },
+    "code": {
+      "id": "MZ0814",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-11.97",
+      "lon": "37.583"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0108",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Meluco",
+      "en": "Meluco",
+      "slug": "meluco-mz0108"
+    },
+    "code": {
+      "id": "MZ0108",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.461",
+      "lon": "39.701"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0711",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Memba",
+      "en": "Memba",
+      "slug": "memba-mz0711"
+    },
+    "code": {
+      "id": "MZ0711",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.966",
+      "lon": "40.323"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0815",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Metarica",
+      "en": "Metarica",
+      "slug": "metarica-mz0815"
+    },
+    "code": {
+      "id": "MZ0815",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.331",
+      "lon": "36.972"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0109",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Metuge",
+      "en": "Metuge",
+      "slug": "metuge-mz0109"
+    },
+    "code": {
+      "id": "MZ0109",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.923",
+      "lon": "40.251"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1113",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Milange",
+      "en": "Milange",
+      "slug": "milange-mz1113"
+    },
+    "code": {
+      "id": "MZ1113",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.231",
+      "lon": "35.754"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0507",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Moamba",
+      "en": "Moamba",
+      "slug": "moamba-mz0507"
+    },
+    "code": {
+      "id": "MZ0507",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.326",
+      "lon": "32.317"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1012",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Moatize",
+      "en": "Moatize",
+      "slug": "moatize-mz1012"
+    },
+    "code": {
+      "id": "MZ1012",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.014",
+      "lon": "33.915"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0110",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mocimboa Da Praia",
+      "en": "Mocimboa Da Praia",
+      "slug": "mocimboa-da-praia-mz0110"
+    },
+    "code": {
+      "id": "MZ0110",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-11.404",
+      "lon": "40.136"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1114",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mocuba",
+      "en": "Mocuba",
+      "slug": "mocuba-mz1114"
+    },
+    "code": {
+      "id": "MZ1114",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.852",
+      "lon": "36.878"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1115",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mocubela",
+      "en": "Mocubela",
+      "slug": "mocubela-mz1115"
+    },
+    "code": {
+      "id": "MZ1115",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.006",
+      "lon": "37.661"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0712",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mogincual",
+      "en": "Mogincual",
+      "slug": "mogincual-mz0712"
+    },
+    "code": {
+      "id": "MZ0712",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.431",
+      "lon": "40.069"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0713",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mogovolas",
+      "en": "Mogovolas",
+      "slug": "mogovolas-mz0713"
+    },
+    "code": {
+      "id": "MZ0713",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.724",
+      "lon": "39.301"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1116",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Molumbo",
+      "en": "Molumbo",
+      "slug": "molumbo-mz1116"
+    },
+    "code": {
+      "id": "MZ1116",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.683",
+      "lon": "36.195"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0714",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Moma",
+      "en": "Moma",
+      "slug": "moma-mz0714"
+    },
+    "code": {
+      "id": "MZ0714",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.397",
+      "lon": "39.169"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0715",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Monapo",
+      "en": "Monapo",
+      "slug": "monapo-mz0715"
+    },
+    "code": {
+      "id": "MZ0715",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.808",
+      "lon": "40.119"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0111",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Montepuez",
+      "en": "Montepuez",
+      "slug": "montepuez-mz0111"
+    },
+    "code": {
+      "id": "MZ0111",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.625",
+      "lon": "38.589"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1117",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mopeia",
+      "en": "Mopeia",
+      "slug": "mopeia-mz1117"
+    },
+    "code": {
+      "id": "MZ1117",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.868",
+      "lon": "36.053"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1118",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Morrumbala",
+      "en": "Morrumbala",
+      "slug": "morrumbala-mz1118"
+    },
+    "code": {
+      "id": "MZ1118",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.005",
+      "lon": "35.581"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0311",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Morrumbene",
+      "en": "Morrumbene",
+      "slug": "morrumbene-mz0311"
+    },
+    "code": {
+      "id": "MZ0311",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.422",
+      "lon": "34.934"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0716",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mossuril",
+      "en": "Mossuril",
+      "slug": "mossuril-mz0716"
+    },
+    "code": {
+      "id": "MZ0716",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.021",
+      "lon": "40.483"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0409",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mossurize",
+      "en": "Mossurize",
+      "slug": "mossurize-mz0409"
+    },
+    "code": {
+      "id": "MZ0409",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-20.472",
+      "lon": "32.953"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0912",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Muanza",
+      "en": "Muanza",
+      "slug": "muanza-mz0912"
+    },
+    "code": {
+      "id": "MZ0912",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.087",
+      "lon": "35.113"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0717",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Muecate",
+      "en": "Muecate",
+      "slug": "muecate-mz0717"
+    },
+    "code": {
+      "id": "MZ0717",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.66",
+      "lon": "39.503"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0112",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mueda",
+      "en": "Mueda",
+      "slug": "mueda-mz0112"
+    },
+    "code": {
+      "id": "MZ0112",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 5
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-11.564",
+      "lon": "39.142"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0816",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Muembe",
+      "en": "Muembe",
+      "slug": "muembe-mz0816"
+    },
+    "code": {
+      "id": "MZ0816",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.778",
+      "lon": "35.945"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0113",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Muidumbe",
+      "en": "Muidumbe",
+      "slug": "muidumbe-mz0113"
+    },
+    "code": {
+      "id": "MZ0113",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-11.853",
+      "lon": "39.828"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1119",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mulevala",
+      "en": "Mulevala",
+      "slug": "mulevala-mz1119"
+    },
+    "code": {
+      "id": "MZ1119",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.373",
+      "lon": "37.591"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0718",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Murrupula",
+      "en": "Murrupula",
+      "slug": "murrupula-mz0718"
+    },
+    "code": {
+      "id": "MZ0718",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.419",
+      "lon": "38.603"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1013",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Mutarara",
+      "en": "Mutarara",
+      "slug": "mutarara-mz1013"
+    },
+    "code": {
+      "id": "MZ1013",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.229",
+      "lon": "35.124"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0719",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nacala",
+      "en": "Nacala",
+      "slug": "nacala-mz0719"
+    },
+    "code": {
+      "id": "MZ0719",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.547",
+      "lon": "40.718"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0720",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nacala-A-Velha",
+      "en": "Nacala-A-Velha",
+      "slug": "nacala-a-velha-mz0720"
+    },
+    "code": {
+      "id": "MZ0720",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.556",
+      "lon": "40.484"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0721",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nacaroa",
+      "en": "Nacaroa",
+      "slug": "nacaroa-mz0721"
+    },
+    "code": {
+      "id": "MZ0721",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-14.362",
+      "lon": "39.918"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0508",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Namaacha",
+      "en": "Namaacha",
+      "slug": "namaacha-mz0508"
+    },
+    "code": {
+      "id": "MZ0508",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ05",
+      "level": 1,
+      "name": {
+        "local": "Maputo",
+        "en": "Maputo",
+        "slug": "maputo-mz05"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ05",
+        "level": 1,
+        "name": {
+          "local": "Maputo",
+          "en": "Maputo",
+          "slug": "maputo-mz05"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-26.074",
+      "lon": "32.176"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1120",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Namacurra",
+      "en": "Namacurra",
+      "slug": "namacurra-mz1120"
+    },
+    "code": {
+      "id": "MZ1120",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.473",
+      "lon": "37.043"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1121",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Namarroi",
+      "en": "Namarroi",
+      "slug": "namarroi-mz1121"
+    },
+    "code": {
+      "id": "MZ1121",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.869",
+      "lon": "36.766"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0114",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Namuno",
+      "en": "Namuno",
+      "slug": "namuno-mz0114"
+    },
+    "code": {
+      "id": "MZ0114",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 6
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.738",
+      "lon": "38.909"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0115",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nangade",
+      "en": "Nangade",
+      "slug": "nangade-mz0115"
+    },
+    "code": {
+      "id": "MZ0115",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-11.148",
+      "lon": "39.777"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0817",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ngauma",
+      "en": "Ngauma",
+      "slug": "ngauma-mz0817"
+    },
+    "code": {
+      "id": "MZ0817",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.833",
+      "lon": "35.514"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0913",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nhamatanda",
+      "en": "Nhamatanda",
+      "slug": "nhamatanda-mz0913"
+    },
+    "code": {
+      "id": "MZ0913",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ09",
+      "level": 1,
+      "name": {
+        "local": "Sofala",
+        "en": "Sofala",
+        "slug": "sofala-mz09"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ09",
+        "level": 1,
+        "name": {
+          "local": "Sofala",
+          "en": "Sofala",
+          "slug": "sofala-mz09"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.305",
+      "lon": "34.246"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1122",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nicoadala",
+      "en": "Nicoadala",
+      "slug": "nicoadala-mz1122"
+    },
+    "code": {
+      "id": "MZ1122",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-17.573",
+      "lon": "36.657"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0818",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Nipepe",
+      "en": "Nipepe",
+      "slug": "nipepe-mz0818"
+    },
+    "code": {
+      "id": "MZ0818",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.906",
+      "lon": "37.858"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0116",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Palma",
+      "en": "Palma",
+      "slug": "palma-mz0116"
+    },
+    "code": {
+      "id": "MZ0116",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-10.861",
+      "lon": "40.292"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0312",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Panda",
+      "en": "Panda",
+      "slug": "panda-mz0312"
+    },
+    "code": {
+      "id": "MZ0312",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.057",
+      "lon": "34.457"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1123",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Pebane",
+      "en": "Pebane",
+      "slug": "pebane-mz1123"
+    },
+    "code": {
+      "id": "MZ1123",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ11",
+      "level": 1,
+      "name": {
+        "local": "Zambezia",
+        "en": "Zambezia",
+        "slug": "zambezia-mz11"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ11",
+        "level": 1,
+        "name": {
+          "local": "Zambezia",
+          "en": "Zambezia",
+          "slug": "zambezia-mz11"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.709",
+      "lon": "38.518"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0118",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Quissanga",
+      "en": "Quissanga",
+      "slug": "quissanga-mz0118"
+    },
+    "code": {
+      "id": "MZ0118",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ01",
+      "level": 1,
+      "name": {
+        "local": "Cabo Delgado",
+        "en": "Cabo Delgado",
+        "slug": "cabo-delgado-mz01"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ01",
+        "level": 1,
+        "name": {
+          "local": "Cabo Delgado",
+          "en": "Cabo Delgado",
+          "slug": "cabo-delgado-mz01"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.576",
+      "lon": "40.34"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0722",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Rapale",
+      "en": "Rapale",
+      "slug": "rapale-mz0722"
+    },
+    "code": {
+      "id": "MZ0722",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.142",
+      "lon": "38.978"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0723",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Ribaue",
+      "en": "Ribaue",
+      "slug": "ribaue-mz0723"
+    },
+    "code": {
+      "id": "MZ0723",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ07",
+      "level": 1,
+      "name": {
+        "local": "Nampula",
+        "en": "Nampula",
+        "slug": "nampula-mz07"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ07",
+        "level": 1,
+        "name": {
+          "local": "Nampula",
+          "en": "Nampula",
+          "slug": "nampula-mz07"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.017",
+      "lon": "38.2"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0819",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Sanga",
+      "en": "Sanga",
+      "slug": "sanga-mz0819"
+    },
+    "code": {
+      "id": "MZ0819",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ08",
+      "level": 1,
+      "name": {
+        "local": "Niassa",
+        "en": "Niassa",
+        "slug": "niassa-mz08"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ08",
+        "level": 1,
+        "name": {
+          "local": "Niassa",
+          "en": "Niassa",
+          "slug": "niassa-mz08"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.288",
+      "lon": "35.476"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0410",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Sussundenga",
+      "en": "Sussundenga",
+      "slug": "sussundenga-mz0410"
+    },
+    "code": {
+      "id": "MZ0410",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 4
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.678",
+      "lon": "33.383"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0411",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Tambara",
+      "en": "Tambara",
+      "slug": "tambara-mz0411"
+    },
+    "code": {
+      "id": "MZ0411",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.975",
+      "lon": "34.151"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1014",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Tsangano",
+      "en": "Tsangano",
+      "slug": "tsangano-mz1014"
+    },
+    "code": {
+      "id": "MZ1014",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.088",
+      "lon": "34.369"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0412",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Vanduzi",
+      "en": "Vanduzi",
+      "slug": "vanduzi-mz0412"
+    },
+    "code": {
+      "id": "MZ0412",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ04",
+      "level": 1,
+      "name": {
+        "local": "Manica",
+        "en": "Manica",
+        "slug": "manica-mz04"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ04",
+        "level": 1,
+        "name": {
+          "local": "Manica",
+          "en": "Manica",
+          "slug": "manica-mz04"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.899",
+      "lon": "33.392"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0313",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Vilankulo",
+      "en": "Vilankulo",
+      "slug": "vilankulo-mz0313"
+    },
+    "code": {
+      "id": "MZ0313",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.299",
+      "lon": "35.038"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ0314",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Zavala",
+      "en": "Zavala",
+      "slug": "zavala-mz0314"
+    },
+    "code": {
+      "id": "MZ0314",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ03",
+      "level": 1,
+      "name": {
+        "local": "Inhambane",
+        "en": "Inhambane",
+        "slug": "inhambane-mz03"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ03",
+        "level": 1,
+        "name": {
+          "local": "Inhambane",
+          "en": "Inhambane",
+          "slug": "inhambane-mz03"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 2
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-24.659",
+      "lon": "34.711"
+    },
+    "metadata": {},
+    "source": {}
+  },
+  {
+    "id": "MZ1015",
+    "level": 2,
+    "level_name": {
+      "local": "Distrito",
+      "en": "District"
+    },
+    "name": {
+      "local": "Zumbu",
+      "en": "Zumbu",
+      "slug": "zumbu-mz1015"
+    },
+    "code": {
+      "id": "MZ1015",
+      "iso": null
+    },
+    "parent": {
+      "id": "MZ10",
+      "level": 1,
+      "name": {
+        "local": "Tete",
+        "en": "Tete",
+        "slug": "tete-mz10"
+      }
+    },
+    "ancestors": [
+      {
+        "id": "MZ10",
+        "level": 1,
+        "name": {
+          "local": "Tete",
+          "en": "Tete",
+          "slug": "tete-mz10"
+        }
+      }
+    ],
+    "children_count": {
+      "posto": 3
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.185",
+      "lon": "30.85"
+    },
+    "metadata": {},
+    "source": {}
+  }
+]
