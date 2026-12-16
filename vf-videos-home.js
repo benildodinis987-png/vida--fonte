@@ -9,12 +9,20 @@
     }
     return a;
   };
+  const HISTORY_KEY = "vf_home_videos_seen_v2";
+  const readSeen = () => { try { return new Set(JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]")); } catch (_) { return new Set(); } };
+  const saveSeen = ids => { try { localStorage.setItem(HISTORY_KEY, JSON.stringify([...ids])); } catch (_) {} };
   const safe = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   fetch("/videos.json", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("Catálogo indisponível"); return r.json(); })
     .then(videos => {
-      const allowed = videos.filter(v => v && v.id && v.title && v.category && v.description && (v.type === "local" || (v.type === "youtube" && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId))));
-      const selected = shuffle(allowed).slice(0, 3);
+      const allowed = videos.filter(v => v && v.id && v.title && v.category && v.description && (!v.language || ["pt","pt-pt","pt-br"].includes(String(v.language).toLowerCase())) && v.representation !== "white" && (v.type === "local" || (v.type === "youtube" && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId))));
+      const seen = readSeen();
+      let unseen = allowed.filter(v => !seen.has(v.id));
+      if (!unseen.length && allowed.length) { seen.clear(); unseen = [...allowed]; }
+      const selected = shuffle(unseen).slice(0, 3);
+      selected.forEach(v => seen.add(v.id));
+      saveSeen(seen);
       root.replaceChildren();
       if (!selected.length) { root.textContent = "Ainda não há conteúdos aprovados."; return; }
       selected.forEach(v => {
