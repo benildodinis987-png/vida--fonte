@@ -53,7 +53,7 @@
     }
    }
   }
-  const q=m.ageForm||{};
+  const q=m.ageForm||parseNotes(m.notes).age_specific_screening||{};
   if(q.feeding==="yes"||q.appetite==="yes"||q.illness==="yes"||q.complementary==="no"||q.diversity==="yes"||q.meals==="yes")alerts.push("Questionário: foram identificados factores de risco alimentar ou doença recente. Recomenda-se avaliação e acompanhamento por profissional de saúde.");
   const complete=months<=60&&["male","female","masculino","feminino","m","f"].includes(String(child.sex||"").toLowerCase());
   return {level:alerts.length?"warning":"",title:alerts.length?"Atenção: alteração face à medição anterior":"Registo recebido",detail:alerts.length?alerts.join(" "):"Não foram identificados alertas nos campos de rastreio preenchidos. Isto NÃO confirma estado nutricional saudável. É necessária a avaliação pelos padrões OMS de peso/idade, altura/idade e peso/altura ou IMC/idade.",alerts,months,complete};
