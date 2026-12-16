@@ -32,15 +32,17 @@ async function registrarResponsavel() {
     const {data,error}=await window.vf.client.auth.signUp({email,password:senha,options:{data:{full_name:nome,phone:telefone}}});
     if(error) {
       if(/already registered|user already exists|email address.*already/i.test(error.message||'')) {
-        msg.textContent='Este email já tem uma conta. A verificar se a senha introduzida permite entrar...';
-        const login=await window.vf.client.auth.signInWithPassword({email,password:senha});
-        if(login.error) {
-          msg.textContent='Este email já está registado, mas a senha introduzida não corresponde. Entre pela página de login ou recupere a senha.';
-          emailEl.classList.add('campo-invalido');emailEl.focus();
-          return;
-        }
-        const children=await window.vf.listChildren();
-        location.replace(children.length?'paginal.html':'adicionar-crianca.html');
+        emailEl.classList.remove('campo-valido');
+        emailEl.classList.add('campo-invalido');
+        msg.textContent='Este email já está associado a uma conta. Não é permitido criar outra conta com o mesmo email. Vá ao login para entrar ou recupere a senha.';
+        emailEl.focus();
+        return;
+      }
+      if(/duplicate key|unique constraint|already exists/i.test(error.message||'')) {
+        phoneEl.classList.remove('campo-valido');
+        phoneEl.classList.add('campo-invalido');
+        msg.textContent='Este telefone já está associado a outra conta. Utilize um número diferente.';
+        phoneEl.focus();
         return;
       }
       throw error;
