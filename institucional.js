@@ -86,5 +86,25 @@ $('login-form').addEventListener('submit',async e=>{e.preventDefault();const c=a
 $('apply-filter').onclick=()=>refresh().catch(e=>msg($('period-label'),e.message));$('refresh-btn').onclick=()=>refresh().catch(e=>msg($('period-label'),e.message));$('logout-btn').onclick=async()=>{const c=await ready();await c.auth.signOut();location.reload()};
 $('report-type').onchange=()=>{const annual=$('report-type').value==='annual';$('report-month').disabled=annual;$('report-year').disabled=!annual};
 $('save-report').onclick=async()=>{const type=$('report-type').value,year=Number($('report-year').value);let start,end;if(type==='annual'){if(year<2020||year>2100){alert('Indique um ano válido.');return}start=year+'-01-01';end=year+'-12-31'}else{if(!$('report-month').value){alert('Seleccione o mês.');return}const [y,m]=$('report-month').value.split('-').map(Number);start=y+'-'+String(m).padStart(2,'0')+'-01';end=new Date(y,m,0).toISOString().slice(0,10)}const b=$('save-report');b.disabled=true;b.textContent='A gerar…';try{const c=await ready(),{data,error}=await c.rpc('institutional_dashboard',{p_start:start,p_end:end});if(error)throw error;const payload={platform:'VidaFonte',generated_at:new Date().toISOString(),period_type:type,period_start:start,period_end:end,summary:data.summary,localities:data.localities,notes:['Indicadores agregados por localidade.','Alertas de redução de peso não constituem diagnóstico clínico.','Localidades sem coordenadas verificadas não são posicionadas no mapa.']};const saved=await c.rpc('institutional_save_report',{p_period_type:type,p_period_start:start,p_period_end:end,p_report_data:payload});if(saved.error)throw saved.error;await loadReports();alert('Relatório guardado. Já aparece na lista para descarregar.')}catch(e){alert('Falha ao guardar relatório: '+e.message)}finally{b.disabled=false;b.textContent='Gerar e guardar relatório'}};
+
+const shareUrl='https://vida-fontesite.vercel.app/institucional.html';
+const shareStatus=$('institutional-share-status');
+$('institutional-copy-link')?.addEventListener('click',async()=>{
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(shareUrl);}
+  else{const input=$('institutional-share-url');input.focus();input.select();input.setSelectionRange(0,input.value.length);if(!document.execCommand('copy'))throw new Error('Cópia não autorizada pelo navegador.');}
+  shareStatus.textContent='Ligação copiada. Pode colá-la no WhatsApp, email ou outra plataforma.';
+ }catch(e){shareStatus.textContent='Não foi possível copiar automaticamente. Seleccione e copie a ligação apresentada acima.';}
+});
+$('institutional-native-share')?.addEventListener('click',async()=>{
+ if(navigator.share){
+  try{await navigator.share({title:'Painel Institucional VidaFonte',text:'Aceda ao ecrã de entrada do Painel Institucional VidaFonte. É necessária uma conta autorizada.',url:shareUrl});shareStatus.textContent='Menu de partilha aberto.';}
+  catch(e){if(e.name!=='AbortError')shareStatus.textContent='Não foi possível abrir a partilha neste dispositivo.';}
+ }else{
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(shareUrl);shareStatus.textContent='Ligação copiada.';}else{shareStatus.textContent='Copie a ligação apresentada no campo acima.';}}
+  catch(e){shareStatus.textContent='Copie a ligação apresentada no campo acima.';}
+ }
+});
+
 enter().catch(e=>msg($('login-status'),'Falha de inicialização: '+e.message));
 })();
