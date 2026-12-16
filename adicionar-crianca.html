@@ -40,7 +40,7 @@ document.getElementById('guardar-crianca').addEventListener('click', async () =>
  const locality=document.getElementById('localidade-crianca').value.trim();
  if(!name||!dob||!province||!district||!post||!locality){msg.textContent='Preencha os dados da criança e seleccione província, distrito, posto administrativo e localidade.';return;}
  const age=(Date.now()-new Date(dob).getTime())/(365.2425*86400000);
- if(age<0||age>=10){msg.textContent='A VidaFonte destina-se a crianças com menos de 10 anos.';return;}
+ if(age<0||age>=10){const error='A VidaFonte destina-se a crianças com menos de 10 anos. Verifique a data de nascimento.';msg.textContent=error;window.vfSetFieldError?.(document.getElementById('nascimento'),error);return;}
  try {
   await window.vfReady;if(!window.vf)throw new Error('O sistema de dados não foi carregado. Actualize a página.');
   // Coordenadas de referência dos bairros de Pemba.
