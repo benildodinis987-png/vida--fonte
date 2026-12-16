@@ -5,8 +5,8 @@ async function registrarResponsavel() {
   const senha = document.getElementById('senha').value;
   const confirmar = document.getElementById('confirmar-senha').value;
   const msg = document.getElementById('mensagem-registo');
-  if (!nome || !email || senha.length < 8 || senha !== confirmar) {
-    msg.textContent = 'Preencha os campos e confirme uma senha com pelo menos 8 caracteres.';
+  if (!nome || !email || senha.length < 6 || senha !== confirmar) {
+    msg.textContent = 'Preencha os campos e confirme uma senha com pelo menos 6 caracteres.';
     return;
   }
   try {
