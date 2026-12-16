@@ -4,8 +4,22 @@
   const page = location.pathname.split("/").pop();
   const loginUrl = (target) => "login.html?return=" + encodeURIComponent(target || (location.pathname + location.search + location.hash));
   async function hasSession() {
-    try { await window.vfReady; if (!window.vf) return false; const { data, error } = await window.vf.client.auth.getSession(); return !error && !!data.session; }
-    catch (_) { return false; }
+    try {
+      await window.vfReady;
+      if (!window.vf) return false;
+      const { data, error } = await window.vf.client.auth.getSession();
+      if (data && data.session) return true;
+      if (!navigator.onLine) return false;
+      return false;
+    } catch (_) {
+      // Nunca expulsar o utilizador para o login apenas porque o servidor está offline.
+      // A sessão Supabase fica guardada localmente no dispositivo.
+      try {
+        const key = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k));
+        const saved = key ? JSON.parse(localStorage.getItem(key) || "null") : null;
+        return !!(saved && saved.access_token && saved.user);
+      } catch (_) { return false; }
+    }
   }
   if (!publicPages.has(page)) {
     hasSession().then(ok => { if (!ok) location.replace(loginUrl()); });
