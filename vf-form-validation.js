@@ -15,10 +15,12 @@
   if(e.required&&(e.type==='checkbox'||e.type==='radio')){if(e.type==='checkbox'&&!e.checked)return 'É necessário confirmar esta opção.';if(e.type==='radio'&&!document.querySelector('input[name="'+CSS.escape(e.name)+'"]:checked'))return 'Seleccione uma opção.';}
   if(!v)return '';
   if(e.type==='email'&&!e.validity.valid)return 'Introduza um endereço de email válido.';
-  if(e.type==='tel'){
+  if(e.type==='tel'||/(telefone|contacto|contato|phone|whatsapp)/i.test((e.id||'')+' '+(e.name||''))){
    const d=digits(v),local=d.startsWith('258')&&d.length===12?d.slice(3):d;
    if(local.length!==9)return 'O contacto moçambicano deve ter exactamente 9 dígitos (ex.: 84xxxxxxx).';
   }
+  if(/confirmar.*senha|confirm.*password/i.test(e.id||'')&&v!==document.querySelector('#senha, #nova-senha')?.value)return 'As senhas não coincidem.';
+  if(e.type==='date'&&v&&new Date(v+'T00:00:00')>new Date(new Date().toDateString()))return 'A data não pode estar no futuro.';
   if(e.type==='number'&&!e.validity.valid){
    if(e.validity.rangeUnderflow)return 'O valor mínimo permitido é '+e.min+'.';
    if(e.validity.rangeOverflow)return 'O valor máximo permitido é '+e.max+'.';
