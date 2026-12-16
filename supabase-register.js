@@ -5,9 +5,8 @@ async function registrarResponsavel() {
   const senha = document.getElementById('senha').value;
   const confirmar = document.getElementById('confirmar-senha').value;
   const msg = document.getElementById('mensagem-registo');
-  if (window.vfValidateAll && !window.vfValidateAll(document)) return;
-  if (!nome || !email || senha.length < 6 || senha !== confirmar) {
-    msg.textContent = 'Preencha os campos e confirme uma senha com pelo menos 6 caracteres.';
+  if (!nome || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (telefone && !/^\d{9}$/.test(telefone.replace(/\s+/g,''))) || senha.length < 6 || senha !== confirmar) {
+    msg.textContent = 'Corrija os campos assinalados antes de continuar.';
     return;
   }
   try {
@@ -18,9 +17,13 @@ async function registrarResponsavel() {
       options: { data: { full_name: nome, phone: telefone } }
     });
     if (error) throw error;
-    if (data.session) location.href = 'adicionar-crianca.html';
-    else msg.textContent = 'Conta criada. Confirme o seu email e depois entre para registar a criança.';
+    if (data.session) {
+      location.href = 'adicionar-crianca.html';
+    } else {
+      location.href = 'login.html?conta=criada';
+    }
   } catch (e) {
-    console.error(e); msg.textContent = e.message || 'Não foi possível criar a conta.'; if(window.vfSetFieldError){const target=/email/i.test(e.message||'')?document.getElementById('email'):/password|senha/i.test(e.message||'')?document.getElementById('senha'):document.getElementById('nome-responsavel');window.vfSetFieldError(target,e.message||'Verifique este campo.');}
+    console.error(e);
+    msg.textContent = e.message || 'Não foi possível criar a conta.';
   }
 }
