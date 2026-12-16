@@ -16,7 +16,9 @@
   fetch("/videos.json", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("Catálogo indisponível"); return r.json(); })
     .then(videos => {
-      const allowed = videos.filter(v => v && v.id && v.title && v.category && v.description && (!v.language || ["pt","pt-pt","pt-br"].includes(String(v.language).toLowerCase())) && v.representation !== "white" && (v.type === "local" || (v.type === "youtube" && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId))));
+      const allowedRaw = videos.filter(v => v && v.id && v.title && v.category && v.description && (!v.language || ["pt","pt-pt","pt-br"].includes(String(v.language).toLowerCase())) && v.representation !== "white" && (v.type === "local" || (v.type === "youtube" && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId))));
+      const seenKeys = new Set();
+      const allowed = allowedRaw.filter(v => { const key = String(v.title).trim().toLowerCase() + "|" + String(v.channel || "").trim().toLowerCase(); if (seenKeys.has(key)) return false; seenKeys.add(key); return true; });
       const seen = readSeen();
       let unseen = allowed.filter(v => !seen.has(v.id));
       if (!unseen.length && allowed.length) { seen.clear(); unseen = [...allowed]; }
