@@ -46,22 +46,22 @@
   window.vfActiveChild=child;
   $("child-name").innerHTML="<strong>Criança:</strong> "+escapeHTML(child.full_name);
   $("child-birth").textContent="Nascimento: "+new Date(child.date_of_birth+"T00:00:00").toLocaleDateString("pt-PT")+" · Sexo: "+(child.sex||"não informado")+" · Idade hoje: "+ageText(ageDays(child.date_of_birth,isoToday));
-  const monthsToday=ageMonths(child.date_of_birth,isoToday);
-  $("measurement-position").value=monthsToday<24?"lying":"standing";
-  $("measurement-position").addEventListener("change",()=>{const expected=ageMonths(child.date_of_birth,$("data").value)<24?"lying":"standing";if($("measurement-position").value!==expected)message("Segundo o protocolo OMS, use "+(expected==="lying"?"comprimento deitado para menores de 24 meses.":"altura de pé a partir dos 24 meses."),true);});
+  const daysToday=ageDays(child.date_of_birth,isoToday);
+  $("measurement-position").value=daysToday<731?"lying":"standing";
+  $("measurement-position").addEventListener("change",()=>{const expected=ageDays(child.date_of_birth,$("data").value)<731?"lying":"standing";if($("measurement-position").value!==expected)message("Segundo o protocolo OMS, use "+(expected==="lying"?"comprimento deitado para menores de 24 meses.":"altura de pé a partir dos 24 meses."),true);});
   measurements=await window.vf.listMeasurements(child.id);render();
   document.querySelectorAll('input[name="height-method"]').forEach(el=>el.addEventListener("change",()=>{const camera=document.querySelector('input[name="height-method"]:checked').value==="camera";$("vf-camera-panel").hidden=!camera;$("manual-height").hidden=camera;$("altura").required=!camera;if(!camera)window.vfCameraMeasurement=null;}));
   $("save-measurement").addEventListener("click",async()=>{
-   const data=$("data").value,peso=Number($("peso").value),altura=Number($("altura").value),braco=$("braco").value?Number($("braco").value):null,cranio=$("cranio").value?Number($("cranio").value):null,camera=document.querySelector('input[name="height-method"]:checked').value==="camera",months=ageMonths(child.date_of_birth,data),position=$("measurement-position").value;
+   const data=$("data").value,peso=Number($("peso").value),altura=Number($("altura").value),braco=$("braco").value?Number($("braco").value):null,cranio=$("cranio").value?Number($("cranio").value):null,camera=document.querySelector('input[name="height-method"]:checked').value==="camera",months=ageMonths(child.date_of_birth,data),days=ageDays(child.date_of_birth,data),position=$("measurement-position").value;
    if(!data||data>isoToday||data<child.date_of_birth){message("A data deve estar entre o nascimento e hoje.",true);return;}
    if(!Number.isFinite(peso)||peso<0.5||peso>100||!Number.isFinite(altura)||altura<30||altura>220){message("Indique peso e altura válidos. Confirme sempre a estimativa da câmara com instrumento adequado.",true);return;}
-   if((months<24&&position!=="lying")||(months>=24&&position!=="standing")){message("Posição incorrecta para a idade. Use "+(months<24?"comprimento deitado.":"altura de pé."),true);return;}
+   if((days<731&&position!=="lying")||(days>=731&&position!=="standing")){message("Posição incorrecta para a idade. Use "+(months<24?"comprimento deitado.":"altura de pé."),true);return;}
    if(braco!==null&&(braco<5||braco>40)){message("Verifique o perímetro braquial.",true);return;}if(cranio!==null&&(cranio<20||cranio>70)){message("Verifique o perímetro da cabeça.",true);return;}
    const btn=$("save-measurement");btn.disabled=true;message("A guardar consulta...");
    try{
-    const previous=measurements.length?measurements[measurements.length-1]:null,base={data,peso,altura,braco,cranio,method:camera?"camera_reference_2d":"manual",cameraEstimate:camera?window.vfCameraMeasurement?.estimate:null,referenceCm:camera?window.vfCameraMeasurement?.referenceCm:null};
+    const previous=measurements.length?measurements[measurements.length-1]:null,base={data,peso,altura,braco,cranio,method:"manual",cameraEstimate:null,referenceCm:null};
     const evaluation=classify(base,child,previous);
-    base.notes=JSON.stringify({source:"VidaFonte growth card",position,bilateral_edema:$("edema").checked,age_days:ageDays(child.date_of_birth,data),age_months:months,sex:child.sex||null,bmi:Number((peso/((altura/100)**2)).toFixed(2)),assessment_title:evaluation.title,assessment_detail:evaluation.detail,alerts:evaluation.alerts||[],who_z_scores:"not_calculated"});
+    base.notes=JSON.stringify({source:"VidaFonte growth card",position,bilateral_edema:$("edema").checked,age_days:ageDays(child.date_of_birth,data),age_months:months,sex:child.sex||null,bmi:Number((peso/((altura/100)**2)).toFixed(2)),assessment_title:evaluation.title,assessment_detail:evaluation.detail,alerts:evaluation.alerts||[],camera_used_for_visual_check:camera,who_z_scores:"not_calculated"});
     await window.vf.addMeasurement(child.id,base);
     measurements=await window.vf.listMeasurements(child.id);render();message("Consulta guardada. Todos os valores e os dados de avaliação foram associados à criança.");
     if(evaluation.alerts?.length&&"Notification"in window){try{let permission=Notification.permission;if(permission==="default")permission=await Notification.requestPermission();if(permission==="granted"){const body=evaluation.title+": "+evaluation.detail;if("serviceWorker"in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification("VidaFonte · Saúde infantil",{body,tag:"vidafonte-"+child.id+"-"+data});}else new Notification("VidaFonte · Saúde infantil",{body});}}catch(err){console.warn("Notificação não apresentada",err);}}
