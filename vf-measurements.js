@@ -17,9 +17,24 @@
    if(muac<11.5)return {level:"danger",title:"Possível desnutrição aguda grave",detail:"Perímetro braquial inferior a 11,5 cm. Encaminhar imediatamente para avaliação e tratamento numa unidade sanitária.",alerts:["MUAC abaixo de 11,5 cm"]};
    if(muac<12.5)return {level:"warning",title:"Possível desnutrição aguda moderada",detail:"Perímetro braquial entre 11,5 e 12,4 cm. A criança precisa de avaliação por profissional de saúde.",alerts:["MUAC entre 11,5 e 12,4 cm"]};
   }
-  if(previous&&m.peso<previous.peso){alerts.push("O peso está abaixo do registo anterior. Confirmar a medição e avaliar a tendência.");}
+  if(previous){
+   const changes=[
+    {key:"peso",label:"peso",unit:"kg",digits:2,threshold:0.05},
+    {key:"altura",label:"comprimento/altura",unit:"cm",digits:1,threshold:0.5},
+    {key:"braco",label:"perímetro braquial",unit:"cm",digits:1,threshold:0.3},
+    {key:"cranio",label:"perímetro craniano",unit:"cm",digits:1,threshold:0.5}
+   ];
+   for(const item of changes){
+    const current=Number(m[item.key]),prior=Number(previous[item.key]);
+    if(m[item.key]!==null&&m[item.key]!==undefined&&previous[item.key]!==null&&previous[item.key]!==undefined&&Number.isFinite(current)&&Number.isFinite(prior)&&current<prior){
+     const diff=prior-current,percent=prior>0?(diff/prior)*100:0;
+     const severity=item.key==="peso"&&percent>=5?"warning":"info";
+     alerts.push("REDUÇÃO DETECTADA: "+item.label+" passou de "+prior.toFixed(item.digits)+" "+item.unit+" para "+current.toFixed(item.digits)+" "+item.unit+" (−"+diff.toFixed(item.digits)+" "+item.unit+"). "+(diff>=item.threshold?"Confirme a medição e avalie a evolução com um profissional de saúde.":"A diferença é pequena e pode resultar de variação/erro de medição; confirme antes de concluir que houve perda."));
+    }
+   }
+  }
   const complete=months<=60&&["male","female","masculino","feminino","m","f"].includes(String(child.sex||"").toLowerCase());
-  return {level:alerts.length?"warning":"",title:alerts.length?"Atenção: acompanhar evolução":"Registo recebido",detail:alerts.length?alerts.join(" "):"Não foram identificados alertas nos campos de rastreio preenchidos. Isto NÃO confirma estado nutricional saudável. É necessária a avaliação pelos padrões OMS de peso/idade, altura/idade e peso/altura ou IMC/idade.",alerts,months,complete};
+  return {level:alerts.length?"warning":"",title:alerts.length?"Atenção: alteração face à medição anterior":"Registo recebido",detail:alerts.length?alerts.join(" "):"Não foram identificados alertas nos campos de rastreio preenchidos. Isto NÃO confirma estado nutricional saudável. É necessária a avaliação pelos padrões OMS de peso/idade, altura/idade e peso/altura ou IMC/idade.",alerts,months,complete};
  };
  function svgChart(rows,key,label,unit){
   if(!rows.length)return "<p class='muted'>Sem dados.</p>";
