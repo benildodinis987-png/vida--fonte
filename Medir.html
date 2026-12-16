@@ -16,7 +16,7 @@
 <section>
 <div class="section-title">Registo de medições</div>
 <div class="card">
-<p id="child-name"><strong>A carregar perfil da criança...</strong></p>
+<p id="child-name"><strong>A carregar perfil da criança...</strong></p><p id="child-birth" class="measure-note"></p>
 <label class="field-label">Data da medição<input id="data" type="date" required></label>
 <label class="field-label">Peso (kg)<input id="peso" type="number" min="0.5" max="100" step="0.01" inputmode="decimal" required></label>
 <div class="field-label">Como pretende medir a altura?</div>
@@ -34,15 +34,15 @@
 <p id="vf-camera-points" class="muted">Pontos: 0/4. Toque na imagem em: topo da cabeça, pés, topo da referência e base da referência.</p>
 <button type="button" class="secondary" id="vf-estimate" disabled>Calcular estimativa</button><p id="vf-camera-result" role="status"></p>
 </div>
-<label class="field-label">Perímetro do braço (cm), se disponível<input id="braco" type="number" min="5" max="40" step="0.1" inputmode="decimal"></label>
-<label class="field-label">Perímetro da cabeça (cm), se disponível<input id="cranio" type="number" min="20" max="70" step="0.1" inputmode="decimal"></label>
+<label class="field-label">Posição da medição da altura/comprimento<select id="measurement-position" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #d5dcd8;border-radius:9px"><option value="lying">Deitado (comprimento)</option><option value="standing">De pé (altura)</option></select></label><label class="field-label">Perímetro do braço (cm), se disponível<input id="braco" type="number" min="5" max="40" step="0.1" inputmode="decimal"></label>
+<label class="field-label">Perímetro da cabeça (cm), se disponível<input id="cranio" type="number" min="20" max="70" step="0.1" inputmode="decimal"></label><label class="field-label" style="display:flex;align-items:center;gap:9px"><input id="edema" type="checkbox" style="width:auto"> Inchaço bilateral dos dois pés (edema), observado por profissional de saúde</label>
 <p class="measure-note">Confirme as unidades e os valores antes de guardar. Não use estimativas da câmara para decisões clínicas.</p>
 <button class="btn-green" id="save-measurement" type="button">Guardar medição</button>
 <p id="measurement-message" role="status" aria-live="polite"></p>
 </div>
 </section>
 <section>
-<div class="card"><b>Evolução do peso e da altura</b><div id="grafico"><p class="muted">Ainda sem medições registadas.</p></div></div>
+<div class="card"><b>Cartão de evolução do crescimento</b><p class="measure-note">Cada ponto corresponde a uma consulta/registo. Seleccione os pontos ou consulte a tabela para ver a data e os valores.</p><div id="grafico"><p class="muted">Ainda sem medições registadas.</p></div></div>
 <div class="card" style="margin-top:14px"><b>Avaliação automática</b><div id="assessment" class="assessment"><p>Registe uma medição para obter a avaliação.</p></div></div>
 <div class="card" style="margin-top:14px"><b>Histórico de medições</b><div id="historico"><p class="muted">A carregar...</p></div></div>
 <button class="download" id="download-report" type="button">Descarregar relatório PDF</button>
