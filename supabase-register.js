@@ -5,6 +5,7 @@ async function registrarResponsavel() {
   msg.textContent='';
   const fail=(field,message)=>{field.classList.remove('campo-valido');field.classList.add('campo-invalido');field.dataset.vfTouched='1';let hint=field._vfHint;if(!hint){hint=document.createElement('small');hint.className='vf-field-hint';field.insertAdjacentElement('afterend',hint);field._vfHint=hint;}hint.textContent=message;hint.style.color='#dc3545';field.focus();msg.textContent=message;return false;};
   if(!nome) return fail(nomeEl,'Introduza o nome completo do encarregado.');
+  if(nome.split(/\\s+/).filter(Boolean).length<2) return fail(nomeEl,'Introduza pelo menos dois nomes, por exemplo: Ana Maria.');
   if(nome.length<5) return fail(nomeEl,'O nome parece incompleto. Introduza pelo menos 5 caracteres.');
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return fail(emailEl,'Email inválido. Corrija para o formato nome@exemplo.com.');
   if(!window.vfPhoneIsValid(telefone)) return fail(phoneEl,'Telefone inválido. Use 9 dígitos e um dos prefixos: 88, 86, 87, 82, 83, 85 ou 84.');
