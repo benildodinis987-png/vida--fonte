@@ -38,12 +38,49 @@
     const client = window.supabase.createClient(cfg.url, cfg.anonKey, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
+    const cacheKey = (kind, userId) => "vf_offline_" + kind + "_" + userId;
+    const readCache = (kind, userId, fallback = []) => {
+      try { return JSON.parse(localStorage.getItem(cacheKey(kind, userId)) || "null") ?? fallback; }
+      catch (_) { return fallback; }
+    };
+    const writeCache = (kind, userId, value) => {
+      try { localStorage.setItem(cacheKey(kind, userId), JSON.stringify(value)); }
+      catch (e) { console.warn("VidaFonte: não foi possível actualizar a cópia offline.", e); }
+    };
+    const pendingKey = userId => cacheKey("pending_measurements", userId);
+    async function syncPendingMeasurements() {
+      if (!navigator.onLine) return;
+      const { data } = await client.auth.getSession();
+      const user = data?.session?.user;
+      if (!user) return;
+      const pending = readCache("pending_measurements", user.id, []);
+      if (!pending.length) return;
+      const remaining = [];
+      for (const item of pending) {
+        try {
+          const { error } = await client.from("growth_measurements").insert({
+            child_id:item.child_id, measured_at:item.measured_at, weight_kg:item.weight_kg,
+            height_cm:item.height_cm, arm_circumference_cm:item.arm_circumference_cm,
+            head_circumference_cm:item.head_circumference_cm, recorded_by:user.id,
+            notes:item.notes, measurement_method:item.measurement_method || "manual"
+          });
+          if (error) remaining.push(item);
+        } catch (_) { remaining.push(item); }
+      }
+      writeCache("pending_measurements", user.id, remaining);
+    }
+    window.addEventListener("online", () => { syncPendingMeasurements().catch(console.warn); });
     window.vf = {
     client,
     async requireUser() {
-      const { data: { user }, error } = await client.auth.getUser();
-      if (error || !user) { const back = location.pathname + location.search + location.hash; location.href = 'login.html?return=' + encodeURIComponent(back); throw new Error('Sessão não iniciada.'); }
-      return user;
+      const { data, error } = await client.auth.getSession();
+      const sessionUser = data?.session?.user;
+      if (sessionUser && !navigator.onLine) return sessionUser;
+      if (sessionUser && !error) return sessionUser;
+      if (!navigator.onLine && sessionUser) return sessionUser;
+      const back = location.pathname + location.search + location.hash;
+      location.href = 'login.html?return=' + encodeURIComponent(back);
+      throw new Error(navigator.onLine ? 'Sessão não iniciada.' : 'Não existe uma sessão guardada neste dispositivo. Inicie sessão quando houver internet.');
     },
     async currentChild() {
       await this.requireUser();
@@ -82,10 +119,21 @@
     },
     async listChildren() {
       const user = await this.requireUser();
+      if (!navigator.onLine) {
+        const cached = readCache("children", user.id, null);
+        if (cached) return cached;
+        throw new Error("Ainda não existe uma cópia offline das crianças. Ligue a internet uma vez para preparar os dados neste dispositivo.");
+      }
       const { data, error } = await client.from('child_guardians')
         .select('child:children(*)').eq('user_id', user.id);
-      if (error) throw error;
-      return (data || []).map(x => x.child).filter(Boolean);
+      if (error) {
+        const cached = readCache("children", user.id, null);
+        if (cached) return cached;
+        throw error;
+      }
+      const children = (data || []).map(x => x.child).filter(Boolean);
+      writeCache("children", user.id, children);
+      return children;
     },
     async updateChild(childId, patch) {
       await this.requireUser();
@@ -100,8 +148,19 @@
     },
     async getProfile() {
       const user = await this.requireUser();
+      if (!navigator.onLine) {
+        const cached = readCache("profile", user.id, null);
+        if (cached) return { ...cached, email: user.email };
+        throw new Error("O perfil ainda não foi guardado neste dispositivo. Ligue a internet para preparar o modo offline.");
+      }
       const { data, error } = await client.from('profiles').select('*').eq('id', user.id).single();
-      if (error) throw error; return { ...data, email: user.email };
+      if (error) {
+        const cached = readCache("profile", user.id, null);
+        if (cached) return { ...cached, email: user.email };
+        throw error;
+      }
+      writeCache("profile", user.id, data);
+      return { ...data, email: user.email };
     },
     async updateProfile(patch) {
       const user = await this.requireUser();
@@ -122,15 +181,28 @@
       return {profile,profiles:profiles.data||[],children:children.data||[],measurements:measurements.data||[],reports:reports.data||[]};
     },
     async listMeasurements(childId) {
+      const user = await this.requireUser();
+      const pending = readCache("pending_measurements", user.id, []).filter(x => x.child_id === childId);
+      if (!navigator.onLine) {
+        const cached = readCache("measurements_" + childId, user.id, null);
+        if (!cached) throw new Error("As medições ainda não foram guardadas neste dispositivo. Ligue a internet para preparar o modo offline.");
+        return [...cached, ...pending.map((m,i)=>({id:"offline-"+i,data:m.measured_at,peso:Number(m.weight_kg),altura:Number(m.height_cm),braco:m.arm_circumference_cm,cranio:m.head_circumference_cm,notes:m.notes,method:m.measurement_method||"manual"}))].sort((a,b)=>a.data.localeCompare(b.data));
+      }
       const { data, error } = await client.from('growth_measurements')
         .select('*').eq('child_id', childId).order('measured_at', { ascending: true });
-      if (error) throw error;
-      return (data || []).map(m => ({
+      if (error) {
+        const cached = readCache("measurements_" + childId, user.id, null);
+        if (cached) return [...cached, ...pending.map((m,i)=>({id:"offline-"+i,data:m.measured_at,peso:Number(m.weight_kg),altura:Number(m.height_cm),braco:m.arm_circumference_cm,cranio:m.head_circumference_cm,notes:m.notes,method:m.measurement_method||"manual"}))];
+        throw error;
+      }
+      const mapped = (data || []).map(m => ({
         id: m.id, data: m.measured_at, peso: Number(m.weight_kg),
         altura: Number(m.height_cm), braco: m.arm_circumference_cm == null ? null : Number(m.arm_circumference_cm),
         cranio: m.head_circumference_cm == null ? null : Number(m.head_circumference_cm),
         notes: m.notes, method: m.measurement_method || 'manual', cameraEstimate: m.camera_estimate_cm == null ? null : Number(m.camera_estimate_cm), referenceCm: m.camera_reference_cm == null ? null : Number(m.camera_reference_cm)
       }));
+      writeCache("measurements_" + childId, user.id, mapped);
+      return [...mapped, ...pending.map((m,i)=>({id:"offline-"+i,data:m.measured_at,peso:Number(m.weight_kg),altura:Number(m.height_cm),braco:m.arm_circumference_cm,cranio:m.head_circumference_cm,notes:m.notes,method:m.measurement_method||"manual"}))];
     },
     async uploadMeasurementPhoto(childId, blob) {
       const user = await this.requireUser();
@@ -140,11 +212,21 @@
     },
     async addMeasurement(childId, m) {
       const user = await this.requireUser();
-      const { data, error } = await client.from('growth_measurements').insert({
+      const payload = {
         child_id: childId, measured_at: m.data, weight_kg: m.peso || null,
         height_cm: m.altura, arm_circumference_cm: m.braco || null,
-        head_circumference_cm: m.cranio || null, recorded_by: user.id,
-        notes: m.notes || null, measurement_method: m.method || 'manual', camera_estimate_cm: m.cameraEstimate || null, camera_reference_cm: m.referenceCm || null, camera_photo_path: m.cameraPhotoPath || null
+        head_circumference_cm: m.cranio || null, notes: m.notes || null,
+        measurement_method: m.method || 'manual', camera_estimate_cm: m.cameraEstimate || null,
+        camera_reference_cm: m.referenceCm || null
+      };
+      if (!navigator.onLine) {
+        const pending = readCache("pending_measurements", user.id, []);
+        pending.push(payload);
+        writeCache("pending_measurements", user.id, pending);
+        return { id:"offline-pending", ...payload, pending_sync:true };
+      }
+      const { data, error } = await client.from('growth_measurements').insert({
+        ...payload, recorded_by: user.id, camera_photo_path: m.cameraPhotoPath || null
       }).select().single();
       if (error) throw error;
       return data;
