@@ -32,8 +32,13 @@
 <video id="vf-camera-video" playsinline autoplay muted hidden></video><canvas id="vf-camera-canvas" hidden></canvas>
 <p id="vf-camera-result" role="status"></p>
 </div>
-<label class="field-label">Posição da medição da altura/comprimento<select id="measurement-position" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #d5dcd8;border-radius:9px"><option value="lying">Deitado (comprimento)</option><option value="standing">De pé (altura)</option></select></label><label class="field-label">Perímetro do braço (cm), se disponível<input id="braco" type="number" min="5" max="40" step="0.1" inputmode="decimal"></label>
-<label class="field-label">Perímetro da cabeça (cm), se disponível<input id="cranio" type="number" min="20" max="70" step="0.1" inputmode="decimal"></label><label class="field-label" style="display:flex;align-items:center;gap:9px"><input id="edema" type="checkbox" style="width:auto"> Inchaço bilateral dos dois pés (edema), observado por profissional de saúde</label>
+<label class="field-label">Posição da medição da altura/comprimento<select id="measurement-position" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #d5dcd8;border-radius:9px"><option value="lying">Deitado (comprimento)</option><option value="standing">De pé (altura)</option></select></label><div id="muac-field"><label class="field-label">Perímetro do braço (cm), se disponível<input id="braco" type="number" min="5" max="40" step="0.1" inputmode="decimal"></label></div>
+<div id="head-field"><label class="field-label">Perímetro da cabeça (cm), se disponível<input id="cranio" type="number" min="20" max="70" step="0.1" inputmode="decimal"></label></div><label class="field-label" style="display:flex;align-items:center;gap:9px"><input id="edema" type="checkbox" style="width:auto"> Inchaço bilateral dos dois pés (edema), observado por profissional de saúde</label>
+<div id="age-specific-form" class="camera-box" aria-live="polite">
+<strong id="age-form-title">Questionário conforme a idade</strong>
+<p id="age-form-help" class="measure-note"></p>
+<div id="age-form-fields"></div>
+</div>
 <p class="measure-note">Confirme as unidades e os valores antes de guardar. Não use estimativas da câmara para decisões clínicas.</p>
 <button class="btn-green" id="save-measurement" type="button">Guardar medição</button>
 <p id="measurement-message" role="status" aria-live="polite"></p>
