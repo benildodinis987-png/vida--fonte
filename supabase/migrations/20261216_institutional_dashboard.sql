@@ -42,6 +42,18 @@ create table if not exists public.institutional_locality_points (
   active boolean not null default true,
   unique(province,district,locality)
 );
+
+-- Coordenadas verificadas dos bairros de Pemba (OpenStreetMap).
+-- Os totais de crianças são calculados dinamicamente a partir de public.children.
+insert into public.institutional_locality_points
+  (province,district,locality,latitude,longitude,active)
+values
+  ('Cabo Delgado','Cidade de Pemba','Ingonane',-12.95544,40.50210,true),
+  ('Cabo Delgado','Cidade de Pemba','Natite',-12.95919,40.50761,true)
+on conflict (province,district,locality) do update set
+  latitude=excluded.latitude,
+  longitude=excluded.longitude,
+  active=true;
 alter table public.institutional_locality_points enable row level security;
 revoke all on public.institutional_locality_points from anon, authenticated;
 
