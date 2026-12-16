@@ -33,5 +33,5 @@ document.getElementById('btn-login').addEventListener('click', async () => {
     const requested = new URLSearchParams(location.search).get('return');
     const safeTarget = requested && requested.startsWith('/') && !requested.startsWith('//') ? requested : 'paginal.html';
     location.href = children.length ? safeTarget : 'adicionar-crianca.html';
-  } catch (e) { console.error(e); msg.textContent = e.message || 'Falha no login.'; }
+  } catch (e) { console.error(e); msg.textContent = e.message || 'Falha no login.'; if(window.vfSetFieldError){ const target=/email/i.test(e.message||'')?document.getElementById('email-login'):document.getElementById('senha'); window.vfSetFieldError(target, /invalid login credentials/i.test(e.message||'')?'Email ou senha incorrectos. Verifique os dados e tente novamente.':(e.message||'Não foi possível entrar.')); }}
 });
