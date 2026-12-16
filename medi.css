@@ -353,3 +353,89 @@ canvas {
         gap: 3px;
     }
 }
+
+
+/* VidaFonte Medições: manter todos os cartões e campos dentro do contentor */
+.grid,
+.grid > section,
+.grid .card,
+.card > * {
+    min-width: 0;
+    max-width: 100%;
+}
+.grid .card {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+.field-label,
+.field-label input,
+.field-label select,
+.field-label textarea,
+#age-form-fields,
+#age-specific-form,
+#vf-camera-panel,
+#historico,
+#grafico,
+#assessment {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+.field-label input,
+.field-label select,
+.field-label textarea,
+.method-options label {
+    box-sizing: border-box;
+}
+.method-options {
+    min-width: 0;
+}
+.method-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+.method-options input {
+    flex: 0 0 auto;
+    max-width: 100%;
+}
+#age-form-fields label {
+    display: block;
+    min-width: 0;
+}
+#age-form-fields input,
+#age-form-fields select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.history-item,
+.assessment,
+.measure-note {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .grid > section {
+        width: 100%;
+    }
+}
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+    }
+    .card {
+        padding: 14px;
+    }
+    .method-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
