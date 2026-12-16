@@ -620,10 +620,12 @@
       $("btnPartilhar").addEventListener("click",shareVideo);
       document.addEventListener("click",e=>{if(!$("campoPesquisa").contains(e.target)&&!$("caixaSugestoes").contains(e.target))$("caixaSugestoes").style.display="none";});
       fetch("/videos.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Catálogo indisponível");return r.json();}).then(list=>{
-        vfVideos=list.filter(v=>v&&v.id&&v.title&&v.description&&v.category&&isPortuguese(v)&&relevant(v)&&(
+        const approved=list.filter(v=>v&&v.id&&v.title&&v.description&&v.category&&isPortuguese(v)&&relevant(v)&&(
           (v.type==="local"&&typeof v.src==="string"&&v.src.startsWith("/")&&!v.src.startsWith("//"))||
           (v.type==="youtube"&&/^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId))
         ));
+        const uniqueKeys=new Set();
+        vfVideos=approved.filter(v=>{const key=normalize(v.title)+"|"+normalize(v.channel||"");if(uniqueKeys.has(key))return false;uniqueKeys.add(key);return true;});
         const params=new URLSearchParams(location.search);
         const chosen=vfVideos.find(v=>v.id===params.get("id"))||randomize(vfVideos.filter(v=>normalize(v.representation)!=="white").sort((a,b)=>Number(isAfricanRepresentation(b))-Number(isAfricanRepresentation(a))))[0];
         if(chosen)playVideo(chosen);else $("tituloVideo").textContent="Ainda não há conteúdos aprovados.";
