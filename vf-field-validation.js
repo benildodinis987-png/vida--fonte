@@ -19,12 +19,13 @@
     const error = messageFor(field);
     const touched = field.dataset.vfTouched === "1" || force;
     field.classList.remove("campo-valido", "campo-invalido");
-    let hint = field.parentElement?.querySelector('[data-vf-hint-for="' + field.id + '"]');
+    let hint = field._vfHint;
     if (!hint && field.id) {
       hint = document.createElement("small");
       hint.dataset.vfHintFor = field.id;
       hint.className = "vf-field-hint";
       field.insertAdjacentElement("afterend", hint);
+      field._vfHint = hint;
     }
     if (!touched) { if (hint) hint.textContent = ""; return !error; }
     if (error) {
