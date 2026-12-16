@@ -46,6 +46,7 @@
  }
  function fields(root=document){return [...root.querySelectorAll('input,select,textarea')].filter(e=>!ignored(e));}
  window.vfValidateField=validate;
+ window.vfSetFieldError=(e,msg)=>{if(!e)return; e.classList.add('vf-invalid');e.classList.remove('vf-valid');e.setAttribute('aria-invalid','true');let n=e.parentElement?.querySelector(':scope > .vf-validation-message');if(!n){n=document.createElement('small');n.className='vf-validation-message';e.insertAdjacentElement('afterend',n);}n.className='vf-validation-message vf-field-error';n.textContent=msg;};
  window.vfValidateAll=(root=document)=>{let ok=true;fields(root).forEach(e=>{if(!validate(e))ok=false;});const first=root.querySelector('.vf-invalid');if(first)first.focus();return ok;};
  document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea')&&!ignored(e.target))validate(e,false);});
  document.addEventListener('input',e=>{if(e.target.matches('input,textarea'))validate(e,true);});
