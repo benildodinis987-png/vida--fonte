@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>Perfil de Criança</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="putao.css">
+    <link rel="stylesheet" href="putao.css"><link rel="stylesheet" href="vf-health-dashboard.css">
 </head>
 
 <body>
@@ -122,43 +122,8 @@
             <!-- RIGHT -->
             <div id="rightSection">
 
-                <div class="section-title" id="vacinaTitle">Caderneta Vacinação</div>
-                <div class="card" id="vacinaCard">
+                <div class="section-title" id="vacinaTitle">Saúde e acompanhamento da criança</div><section id="vf-health-profile" class="vf-health-dashboard" aria-live="polite"><p>A carregar painel de saúde...</p></section>
 
-                    <div class="vaccine" id="vacina1">
-                        <div>Vacina 1, contra colera</div>
-                        <div class="status"><span class="ok" id="status1">✔</span></div>
-                    </div>
-
-                    <div class="vaccine" id="vacina2">
-                        <div>Vacina 2</div>
-                        <div class="status"><span class="alert" id="status2">!</span></div>
-                    </div>
-
-                    <div class="vaccine" id="vacina3">
-                        <div>Vacina 3</div>
-                        <div class="status"><span class="alert" id="status3">!</span></div>
-                    </div>
-
-                    <div class="vaccine" id="vacina4">
-                        <div>Vacina 4</div>
-                        <div class="status"><span class="ok" id="status4">✔</span></div>
-                    </div>
-
-                    <div class="vaccine" id="vacina5">
-                        <div>Vacina 5</div>
-                        <div class="status"><span class="alert" id="status5">!</span></div>
-                    </div>
-
-                </div>
-
-                <div class="section-title" id="conquistaTitle" style="margin-top:20px;">Conquistas</div>
-                <div class="card" id="conquistaCard">
-
-                    <div class="badge" id="badgeSaudavel">
-                        <span>🎖️ Bebé Saudável</span>
-                        <span>›</span>
-                    </div>
 
                     <div class="badge" id="badgeHistorico">
                         <span>🎡 Ver historico</span>
@@ -174,7 +139,7 @@
     </div>
 
     <link rel="stylesheet" href="vf-global.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script><script src="vf-profile.js"></script><script src="vf-auth-guard.js"></script>
-<script src="/vf-global.js" defer></script>
+<script src="/vf-global.js" defer></script><script src="/vf-health-dashboard.js" defer></script>
 </body>
 
 </html>
