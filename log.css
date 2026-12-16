@@ -444,3 +444,5 @@ body {
 .vf-field-hint{display:block;min-height:16px;margin:-7px 2px 5px;text-align:left;font-size:11px;line-height:1.3}.input.campo-valido{border:2px solid #198754!important}.input.campo-invalido{border:2px solid #dc3545!important}
 
 input.campo-valido,select.campo-valido,textarea.campo-valido{border:2px solid #198754!important;outline:none}input.campo-invalido,select.campo-invalido,textarea.campo-invalido{border:2px solid #dc3545!important;outline:none}.vf-field-hint{display:block;min-height:16px;margin:2px 0 6px;text-align:left;font-size:11px;line-height:1.3}
+
+.remember input{display:none}.remember{justify-content:flex-start}.remember span{flex:0 0 18px}.vf-field-hint{display:block;min-height:16px;margin:2px 0 6px;text-align:left;font-size:11px;line-height:1.35}.input.campo-valido,input.campo-valido,select.campo-valido,textarea.campo-valido{border:2px solid #198754!important}.input.campo-invalido,input.campo-invalido,select.campo-invalido,textarea.campo-invalido{border:2px solid #dc3545!important}
