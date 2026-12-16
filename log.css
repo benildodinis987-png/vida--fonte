@@ -440,3 +440,5 @@ body {
         width: 100%;
     }
 }
+
+.vf-field-hint{display:block;min-height:16px;margin:-7px 2px 5px;text-align:left;font-size:11px;line-height:1.3}.input.campo-valido{border:2px solid #198754!important}.input.campo-invalido{border:2px solid #dc3545!important}
