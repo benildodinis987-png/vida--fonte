@@ -8,7 +8,32 @@ async function session(){const c=await ready();const {data}=await c.auth.getSess
 async function load(){const c=await ready();const {data,error}=await c.rpc('institutional_dashboard',{p_start:$('date-from').value,p_end:$('date-to').value});if(error)throw error;return data}
 function stat(label,value,detail){const d=document.createElement('article');d.className='stat';const s=document.createElement('span');s.textContent=label;const b=document.createElement('strong');b.textContent=Number(value||0).toLocaleString('pt-PT');const small=document.createElement('span');small.textContent=detail||'';d.append(s,b,small);return d}
 function renderStats(d){const s=d.summary||{};$('stats').replaceChildren(stat('Crianças registadas',s.children_total,'Faixa etária: 0–9 anos'),stat('Novas crianças no período',s.children_new,'Cadastros dentro do período'),stat('Medições registadas',s.measurements_period,'Peso e crescimento'),stat('Actividades em atraso',s.tasks_overdue,'Consultas, vacinas e acompanhamento'),stat('Alertas de redução de peso',s.weight_drop_children,'Sinal para confirmação da medição'),stat('Actividades concluídas',s.tasks_completed,'Registos de conclusão'),stat('Famílias/encarregados',s.guardians_total,'Contas ligadas a crianças'),stat('Localidades identificadas',(d.localities||[]).length,'Com registos de crianças'))}
-function renderMap(localities){if(!window.L){$('map-note').textContent='Biblioteca do mapa indisponível.';return}if(!map){map=L.map('indicator-map').setView([-18.6,35.5],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map)}markers.forEach(m=>m.remove());markers=[];const valid=(localities||[]).filter(x=>Number.isFinite(Number(x.latitude))&&Number.isFinite(Number(x.longitude)));valid.forEach(x=>{const rate=Number(x.weight_drop_rate||0),color=rate>=20?'#d74a42':rate>=8?'#e6a52c':'#26945f',radius=Math.max(8,Math.min(23,8+Math.sqrt(Number(x.children_count||0))*2));const m=L.circleMarker([Number(x.latitude),Number(x.longitude)],{radius,fillColor:color,color:'#fff',weight:2,fillOpacity:.86}).addTo(map);m.bindPopup('<strong>'+esc(x.locality)+'</strong><br>Crianças: '+Number(x.children_count||0)+'<br>Alertas de redução de peso: '+rate.toFixed(1)+'%<br><small>Indicador de acompanhamento, não diagnóstico.</small>');markers.push(m)});$('map-note').textContent=valid.length?valid.length+' ponto(s) com coordenadas verificadas. Para adicionar localidades, preencha a tabela institutional_locality_points no Supabase. Localidades sem coordenadas não são colocadas no mapa.': 'Ainda não existem coordenadas geográficas registadas. Adicione província, distrito, localidade e coordenadas verificadas na tabela institutional_locality_points do Supabase. Não serão inventadas posições no mapa.';if(markers.length)map.fitBounds(L.featureGroup(markers).getBounds().pad(.18));setTimeout(()=>map.invalidateSize(),100)}
+function renderMap(localities){
+ if(!window.L){$('map-note').textContent='Biblioteca do mapa indisponível. Actualize a página.';return}
+ if(!map){
+  map=L.map('indicator-map',{scrollWheelZoom:true}).setView([-13.0,35.0],5);
+  const tiles=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+  tiles.addTo(map);
+  tiles.on('tileerror',()=>{$('map-note').textContent='Não foi possível carregar o mapa-base. Verifique a ligação à internet e tente actualizar.';});
+ }
+ markers.forEach(m=>m.remove());markers=[];
+ const valid=(localities||[]).filter(x=>{
+  if(x.latitude===null||x.latitude===undefined||x.latitude===''||x.longitude===null||x.longitude===undefined||x.longitude==='')return false;
+  const lat=Number(x.latitude),lng=Number(x.longitude);
+  return Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180&&(lat!==0||lng!==0);
+ });
+ valid.forEach(x=>{
+  const rate=Number(x.weight_drop_rate||0),color=rate>=20?'#d74a42':rate>=8?'#e6a52c':'#26945f',radius=Math.max(9,Math.min(25,9+Math.sqrt(Number(x.children_count||0))*2));
+  const m=L.circleMarker([Number(x.latitude),Number(x.longitude)],{radius,fillColor:color,color:'#ffffff',weight:2,opacity:1,fillOpacity:.9}).addTo(map);
+  m.bindPopup('<strong>'+esc(x.locality)+'</strong><br>'+esc(x.district||'')+(x.province?' · '+esc(x.province):'')+'<br>Crianças: '+Number(x.children_count||0)+'<br>Alertas de redução de peso: '+rate.toFixed(1)+'%<br><small>Indicador de acompanhamento, não diagnóstico.</small>');
+  markers.push(m);
+ });
+ if(markers.length===1){map.setView(markers[0].getLatLng(),9);}
+ else if(markers.length>1){map.fitBounds(L.featureGroup(markers).getBounds().pad(.2),{maxZoom:10});}
+ else{map.setView([-13.0,35.0],5);}
+ $('map-note').textContent=valid.length?valid.length+' ponto(s) com coordenadas válidas. Amplie ou seleccione um ponto para consultar os indicadores.': 'O mapa está centrado em Moçambique. Ainda não há coordenadas válidas para as localidades registadas. Insira coordenadas verificadas na tabela institutional_locality_points do Supabase para mostrar os pontos.';
+ setTimeout(()=>map.invalidateSize(true),250);
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function loadReports(){const c=await ready(),{data,error}=await c.from('institutional_reports').select('id,period_type,period_start,period_end,created_at').order('created_at',{ascending:false});if(error)throw error;const root=$('reports-list');root.replaceChildren();if(!data.length){root.textContent='Ainda não existem relatórios guardados.';return}data.forEach(r=>{const row=document.createElement('div');row.className='report-row';const info=document.createElement('div'),b=document.createElement('strong'),sm=document.createElement('small');b.textContent=(r.period_type==='annual'?'Relatório anual':'Relatório mensal')+' · '+r.period_start+' a '+r.period_end;sm.textContent='Guardado em '+new Date(r.created_at).toLocaleString('pt-PT');info.append(b,sm);const actions=document.createElement('div');actions.className='report-actions';const download=document.createElement('button');download.textContent='Descarregar JSON';download.onclick=()=>downloadReport(r.id);const csv=document.createElement('button');csv.className='secondary';csv.textContent='Descarregar CSV';csv.onclick=()=>downloadCsv(r.id);actions.append(download,csv);row.append(info,actions);root.append(row)})}
 async function getReport(id){const c=await ready(),{data,error}=await c.from('institutional_reports').select('*').eq('id',id).single();if(error)throw error;return data}
