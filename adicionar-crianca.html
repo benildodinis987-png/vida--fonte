@@ -43,13 +43,24 @@ document.getElementById('guardar-crianca').addEventListener('click', async () =>
  if(age<0||age>=10){msg.textContent='A VidaFonte destina-se a crianças com menos de 10 anos.';return;}
  try {
   await window.vfReady;if(!window.vf)throw new Error('O sistema de dados não foi carregado. Actualize a página.');
-  const selectedPost=posts.find(x=>x.id===postEl.value);
+  // Coordenadas de referência dos bairros de Pemba.
+  // Para bairros sem coordenadas verificadas, não usar o centro do posto como localização do bairro.
+  const pembaLocalities={
+   'ingonane':[-12.95544,40.50210],
+   'natite':[-12.95919,40.50761],
+   'paquitequete':[-12.96239,40.48407],
+   'paquite':[-12.96239,40.48407],
+   'alto gingone':[-12.98767,40.52917],
+   'alto jingone':[-12.98767,40.52917]
+  };
+  const key=locality.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  const localPoint=pembaLocalities[key]||null;
   await window.vf.addChild({
    full_name:name,date_of_birth:dob,sex:document.getElementById('sexo-crianca').value,
    province:province.name.local,district:district.name.local,administrative_post:post.name.local,
    locality,neighborhood:document.getElementById('bairro-crianca').value.trim(),
-   latitude:selectedPost?.geo?.lat?Number(selectedPost.geo.lat):null,
-   longitude:selectedPost?.geo?.lon?Number(selectedPost.geo.lon):null
+   latitude:localPoint?localPoint[0]:null,
+   longitude:localPoint?localPoint[1]:null
   });
   location.href='paginal.html';
  } catch(e){console.error(e);msg.textContent=e.message||'Erro ao guardar criança.';}
