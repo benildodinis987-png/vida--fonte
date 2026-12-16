@@ -64,6 +64,19 @@
       });
       if (error) throw error;
       const childId = data;
+      if (child.province || child.district || child.administrative_post || child.locality) {
+        const { error: geoError } = await client.rpc('save_child_geography', {
+          p_child_id: childId,
+          p_province: child.province || null,
+          p_district: child.district || null,
+          p_administrative_post: child.administrative_post || null,
+          p_locality: child.locality || null,
+          p_neighborhood: child.neighborhood || null,
+          p_latitude: child.latitude ?? null,
+          p_longitude: child.longitude ?? null
+        });
+        if (geoError) throw geoError;
+      }
       localStorage.setItem('vf_selected_child', childId);
       return { id: childId, ...child };
     },
@@ -77,7 +90,7 @@
     async updateChild(childId, patch) {
       await this.requireUser();
       const allowed = {};
-      ["full_name", "date_of_birth", "sex", "neighborhood"].forEach(k => {
+      ["full_name", "date_of_birth", "sex", "neighborhood", "province", "district", "administrative_post", "locality", "latitude", "longitude"].forEach(k => {
         if (patch[k] !== undefined) allowed[k] = patch[k];
       });
       const { data, error } = await client.from("children")
