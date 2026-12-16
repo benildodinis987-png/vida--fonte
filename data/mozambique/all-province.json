@@ -1,0 +1,376 @@
+[
+  {
+    "id": "MZ01",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Cabo Delgado",
+      "en": "Cabo Delgado",
+      "slug": "cabo-delgado-mz01"
+    },
+    "code": {
+      "id": "MZ01",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 17,
+      "posto": 57
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-12.32",
+      "lon": "39.357"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/cabo-delgado-mz01/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ02",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Gaza",
+      "en": "Gaza",
+      "slug": "gaza-mz02"
+    },
+    "code": {
+      "id": "MZ02",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 14,
+      "posto": 44
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-23.346",
+      "lon": "32.71"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/gaza-mz02/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ03",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Inhambane",
+      "en": "Inhambane",
+      "slug": "inhambane-mz03"
+    },
+    "code": {
+      "id": "MZ03",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 14,
+      "posto": 28
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-22.909",
+      "lon": "34.596"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/inhambane-mz03/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ04",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Manica",
+      "en": "Manica",
+      "slug": "manica-mz04"
+    },
+    "code": {
+      "id": "MZ04",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 12,
+      "posto": 35
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-18.984",
+      "lon": "33.373"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/manica-mz04/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ05",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Maputo",
+      "en": "Maputo",
+      "slug": "maputo-mz05"
+    },
+    "code": {
+      "id": "MZ05",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 8,
+      "posto": 27
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-25.533",
+      "lon": "32.444"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/maputo-mz05/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ06",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Maputo City",
+      "en": "Maputo City",
+      "slug": "maputo-city-mz06"
+    },
+    "code": {
+      "id": "MZ06",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 1,
+      "posto": 1
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-26.031",
+      "lon": "32.55"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/maputo-city-mz06/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ07",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Nampula",
+      "en": "Nampula",
+      "slug": "nampula-mz07"
+    },
+    "code": {
+      "id": "MZ07",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 23,
+      "posto": 65
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.175",
+      "lon": "39.037"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/nampula-mz07/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ08",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Niassa",
+      "en": "Niassa",
+      "slug": "niassa-mz08"
+    },
+    "code": {
+      "id": "MZ08",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 19,
+      "posto": 42
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-13.371",
+      "lon": "36.314"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/niassa-mz08/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ09",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Sofala",
+      "en": "Sofala",
+      "slug": "sofala-mz09"
+    },
+    "code": {
+      "id": "MZ09",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 13,
+      "posto": 31
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-19.058",
+      "lon": "34.886"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/sofala-mz09/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ10",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Tete",
+      "en": "Tete",
+      "slug": "tete-mz10"
+    },
+    "code": {
+      "id": "MZ10",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 15,
+      "posto": 35
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-15.851",
+      "lon": "32.336"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/tete-mz10/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  },
+  {
+    "id": "MZ11",
+    "level": 1,
+    "level_name": {
+      "local": "Província",
+      "en": "Province"
+    },
+    "name": {
+      "local": "Zambezia",
+      "en": "Zambezia",
+      "slug": "zambezia-mz11"
+    },
+    "code": {
+      "id": "MZ11",
+      "iso": null
+    },
+    "parent": null,
+    "ancestors": [],
+    "children_count": {
+      "district": 23,
+      "posto": 46
+    },
+    "zip_codes": [],
+    "geo": {
+      "lat": "-16.952",
+      "lon": "37.159"
+    },
+    "metadata": {},
+    "source": {
+      "name": "Open Admin Data",
+      "url": "https://openadmindata.org/mz/provinces/zambezia-mz11/",
+      "api": "https://openadmindata.org/api/mz/"
+    }
+  }
+]
