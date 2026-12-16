@@ -21,7 +21,9 @@
     "type": "local",
     "src": "/nut.mp4",
     "download": true,
-    "featured": true
+    "featured": true,
+    "language": "pt",
+    "representation": "unknown"
   },
   {
     "id": "unicef-feed-6-12",
@@ -48,7 +50,9 @@
     "youtubeId": "zZk9yQrWdAg",
     "download": false,
     "featured": true,
-    "source": "https://www.youtube.com/watch?v=zZk9yQrWdAg"
+    "source": "https://www.youtube.com/watch?v=zZk9yQrWdAg",
+    "language": "pt",
+    "representation": "unknown"
   },
   {
     "id": "unicef-feed-1-2",
@@ -74,7 +78,9 @@
     "youtubeId": "_gINrLqDTZQ",
     "download": false,
     "featured": true,
-    "source": "https://www.youtube.com/watch?v=_gINrLqDTZQ"
+    "source": "https://www.youtube.com/watch?v=_gINrLqDTZQ",
+    "language": "pt",
+    "representation": "unknown"
   },
   {
     "id": "unicef-handwashing",
@@ -97,7 +103,9 @@
     "youtubeId": "w-65J-wrPwo",
     "download": false,
     "featured": true,
-    "source": "https://www.youtube.com/watch?v=w-65J-wrPwo"
+    "source": "https://www.youtube.com/watch?v=w-65J-wrPwo",
+    "language": "pt",
+    "representation": "unknown"
   },
   {
     "id": "wiggles-handwashing-song",
@@ -122,6 +130,8 @@
     "youtubeId": "X1yJbVkTHwg",
     "download": false,
     "featured": true,
-    "source": "https://www.youtube.com/watch?v=X1yJbVkTHwg"
+    "source": "https://www.youtube.com/watch?v=X1yJbVkTHwg",
+    "language": "pt",
+    "representation": "unknown"
   }
 ]
