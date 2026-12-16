@@ -22,17 +22,15 @@
 <div class="field-label">Como pretende medir a altura?</div>
 <div class="method-options">
 <label><input type="radio" name="height-method" value="manual" checked> Preencher manualmente</label>
-<label><input type="radio" name="height-method" value="camera"> Usar câmara (estimativa)</label>
+<label><input type="radio" name="height-method" value="camera"> Usar câmara (apoio visual)</label>
 </div>
-<div id="manual-height"><label class="field-label">Altura / comprimento (cm)<input id="altura" type="number" min="30" max="220" step="0.1" inputmode="decimal" required></label></div>
+<div id="manual-height"><label class="field-label">Altura / comprimento medido (cm)<input id="altura" type="number" min="30" max="220" step="0.1" inputmode="decimal" required></label></div>
 <div id="vf-camera-panel" class="camera-box" hidden>
-<strong>Estimativa visual por referência</strong>
-<p class="measure-note">A câmara não mede a altura clinicamente. A criança e a referência devem estar no mesmo plano, na vertical e sem inclinação. O resultado é apenas uma estimativa e deve ser confirmado com fita ou infantómetro.</p>
-<label class="field-label">Comprimento conhecido da referência (cm)<input id="vf-reference-cm" type="number" min="1" step="0.1" value="29.7"></label>
-<button type="button" class="secondary" id="vf-start-camera">Abrir câmara</button><button type="button" class="secondary" id="vf-capture" disabled>Capturar</button>
+<strong>Apoio visual com câmara</strong>
+<p class="measure-note">A câmara de um telemóvel não determina a altura real de forma fiável a partir de uma fotografia comum. Use um infantómetro para bebés ou um estadiómetro/fita métrica fixada verticalmente para crianças maiores. Depois introduza a medida real no campo acima.</p>
+<button type="button" class="secondary" id="vf-start-camera">Abrir câmara</button><button type="button" class="secondary" id="vf-capture" disabled>Capturar imagem</button>
 <video id="vf-camera-video" playsinline autoplay muted hidden></video><canvas id="vf-camera-canvas" hidden></canvas>
-<p id="vf-camera-points" class="muted">Pontos: 0/4. Toque na imagem em: topo da cabeça, pés, topo da referência e base da referência.</p>
-<button type="button" class="secondary" id="vf-estimate" disabled>Calcular estimativa</button><p id="vf-camera-result" role="status"></p>
+<p id="vf-camera-result" role="status"></p>
 </div>
 <label class="field-label">Posição da medição da altura/comprimento<select id="measurement-position" style="display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #d5dcd8;border-radius:9px"><option value="lying">Deitado (comprimento)</option><option value="standing">De pé (altura)</option></select></label><label class="field-label">Perímetro do braço (cm), se disponível<input id="braco" type="number" min="5" max="40" step="0.1" inputmode="decimal"></label>
 <label class="field-label">Perímetro da cabeça (cm), se disponível<input id="cranio" type="number" min="20" max="70" step="0.1" inputmode="decimal"></label><label class="field-label" style="display:flex;align-items:center;gap:9px"><input id="edema" type="checkbox" style="width:auto"> Inchaço bilateral dos dois pés (edema), observado por profissional de saúde</label>
