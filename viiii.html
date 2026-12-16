@@ -587,7 +587,7 @@
         if(!term){renderList(randomize(vfVideos));return;}
         const whiteSearch = asksForWhitePeople(term);
         const topicalTerm = normalize(term).replace(/pessoas?\s+branc[oa]s?|branc[oa]s?|white/g, " ").trim();
-        if(!permittedSearch(topicalTerm || term)){
+        if(topicalTerm && !permittedSearch(topicalTerm)){
           $("caixaSugestoes").style.display="none";
           renderList([]);
           $("tituloVideo").textContent="Pesquisa fora dos temas da VidaFonte";
@@ -628,7 +628,7 @@
         const chosen=vfVideos.find(v=>v.id===params.get("id"))||randomize(vfVideos.filter(v=>normalize(v.representation)!=="white").sort((a,b)=>Number(isAfricanRepresentation(b))-Number(isAfricanRepresentation(a))))[0];
         if(chosen)playVideo(chosen);else $("tituloVideo").textContent="Ainda não há conteúdos aprovados.";
       }).catch(err=>{$("tituloVideo").textContent="Não foi possível carregar os conteúdos.";console.error(err);});
-    </script>ipt>
+    </script>
 
 <script src="/vf-global.js" defer></script>
 </body>
