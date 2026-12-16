@@ -1,6 +1,6 @@
 /* VidaFonte PWA: cache offline das páginas e recursos essenciais.
    Vídeos e conteúdo audiovisual externo permanecem dependentes da internet. */
-const CACHE_NAME = "vidafonte-offline-v16";
+const CACHE_NAME = "vidafonte-offline-v17";
 const APP_SHELL = [
   "/",
   "/offline.html",
@@ -89,6 +89,7 @@ const APP_SHELL = [
   "/vf-camera.js",
   "/vf-global.css",
   "/vf-global.js",
+  "/vf-form-validation.js",
   "/vf-health-dashboard.css",
   "/vf-health-dashboard.js",
   "/vf-home-alerts.js",
