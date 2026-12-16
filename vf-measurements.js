@@ -104,8 +104,9 @@
     base.ageForm=collectAgeForm();
     const evaluation=classify(base,child,previous);
     base.notes=JSON.stringify({source:"VidaFonte growth card",position,bilateral_edema:$("edema").checked,age_days:ageDays(child.date_of_birth,data),age_months:months,sex:child.sex||null,bmi:Number((peso/((altura/100)**2)).toFixed(2)),assessment_title:evaluation.title,assessment_detail:evaluation.detail,alerts:evaluation.alerts||[],camera_used_for_visual_check:camera,age_specific_screening:base.ageForm,who_z_scores:"not_calculated"});
-    await window.vf.addMeasurement(child.id,base);
-    measurements=await window.vf.listMeasurements(child.id);render();message("Consulta guardada. Todos os valores e os dados de avaliação foram associados à criança.");
+    const saved=await window.vf.addMeasurement(child.id,base);
+    measurements=await window.vf.listMeasurements(child.id);render();
+    message(saved?.pending_sync?"Consulta guardada neste dispositivo. Será enviada automaticamente quando a internet regressar.":"Consulta guardada. Todos os valores e os dados de avaliação foram associados à criança.");
     if(evaluation.alerts?.length&&"Notification"in window){try{let permission=Notification.permission;if(permission==="default")permission=await Notification.requestPermission();if(permission==="granted"){const body=evaluation.title+": "+evaluation.detail;if("serviceWorker"in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification("VidaFonte · Saúde infantil",{body,tag:"vidafonte-"+child.id+"-"+data});}else new Notification("VidaFonte · Saúde infantil",{body});}}catch(err){console.warn("Notificação não apresentada",err);}}
     ["peso","altura","braco","cranio"].forEach(id=>$(id).value="");$("edema").checked=false;window.vfCameraMeasurement=null;
    }catch(e){console.error(e);message("Falha ao guardar no Supabase: "+(e.message||"verifique a ligação/permissões."),true);}finally{btn.disabled=false;}
