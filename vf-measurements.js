@@ -50,7 +50,7 @@
   $("measurement-position").value=daysToday<731?"lying":"standing";
   $("measurement-position").addEventListener("change",()=>{const expected=ageDays(child.date_of_birth,$("data").value)<731?"lying":"standing";if($("measurement-position").value!==expected)message("Segundo o protocolo OMS, use "+(expected==="lying"?"comprimento deitado para menores de 24 meses.":"altura de pé a partir dos 24 meses."),true);});
   measurements=await window.vf.listMeasurements(child.id);render();
-  document.querySelectorAll('input[name="height-method"]').forEach(el=>el.addEventListener("change",()=>{const camera=document.querySelector('input[name="height-method"]:checked').value==="camera";$("vf-camera-panel").hidden=!camera;$("manual-height").hidden=camera;$("altura").required=!camera;if(!camera)window.vfCameraMeasurement=null;}));
+  document.querySelectorAll('input[name="height-method"]').forEach(el=>el.addEventListener("change",()=>{const camera=document.querySelector('input[name="height-method"]:checked').value==="camera";$("vf-camera-panel").hidden=!camera;$("manual-height").hidden=false;$("altura").required=true;window.vfCameraMeasurement=null;}));
   $("save-measurement").addEventListener("click",async()=>{
    const data=$("data").value,peso=Number($("peso").value),altura=Number($("altura").value),braco=$("braco").value?Number($("braco").value):null,cranio=$("cranio").value?Number($("cranio").value):null,camera=document.querySelector('input[name="height-method"]:checked').value==="camera",months=ageMonths(child.date_of_birth,data),days=ageDays(child.date_of_birth,data),position=$("measurement-position").value;
    if(!data||data>isoToday||data<child.date_of_birth){message("A data deve estar entre o nascimento e hoje.",true);return;}
