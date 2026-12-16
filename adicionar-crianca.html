@@ -8,12 +8,12 @@
 <img src="conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif" width="90" height="90" alt="VidaFonte">
 <h2>REGISTAR CRIANÇA</h2>
 <p>Primeiro foi criada a conta do encarregado. Agora pode adicionar uma ou mais crianças.</p>
-<input id="nome-crianca" class="input" placeholder="Nome completo da criança" required minlength="2">
+<input id="nome-crianca" class="input" placeholder="Nome completo da criança" required>
 <label for="nascimento">Data de nascimento</label><input id="nascimento" type="date" class="input" required>
 <label for="provincia-crianca">Província</label><select id="provincia-crianca" class="input" required><option value="">A carregar províncias...</option></select>
 <label for="distrito-crianca">Distrito</label><select id="distrito-crianca" class="input" required disabled><option value="">Seleccione a província primeiro</option></select>
 <label for="posto-crianca">Posto administrativo</label><select id="posto-crianca" class="input" required disabled><option value="">Seleccione o distrito primeiro</option></select>
-<label for="localidade-crianca">Localidade / bairro</label><input id="localidade-crianca" class="input" placeholder="Nome da localidade ou bairro" required minlength="2">
+<label for="localidade-crianca">Localidade / bairro</label><input id="localidade-crianca" class="input" placeholder="Nome da localidade ou bairro" required>
 <input id="bairro-crianca" class="input" placeholder="Bairro / referência adicional (opcional)">
 <p id="geo-status" class="hint">A localização será associada à província, distrito e posto administrativo seleccionados.</p>
 <select id="sexo-crianca" class="input"><option value="not_specified">Não especificado</option><option value="male">Masculino</option><option value="female">Feminino</option></select>
@@ -40,7 +40,7 @@ document.getElementById('guardar-crianca').addEventListener('click', async () =>
  const locality=document.getElementById('localidade-crianca').value.trim();
  if(!name||!dob||!province||!district||!post||!locality){msg.textContent='Preencha os dados da criança e seleccione província, distrito, posto administrativo e localidade.';return;}
  const age=(Date.now()-new Date(dob).getTime())/(365.2425*86400000);
- if(age<0||age>=10){const error='A VidaFonte destina-se a crianças com menos de 10 anos. Verifique a data de nascimento.';msg.textContent=error;window.vfSetFieldError?.(document.getElementById('nascimento'),error);return;}
+ if(age<0||age>=10){msg.textContent='A VidaFonte destina-se a crianças com menos de 10 anos.';return;}
  try {
   await window.vfReady;if(!window.vf)throw new Error('O sistema de dados não foi carregado. Actualize a página.');
   // Coordenadas de referência dos bairros de Pemba.
