@@ -487,9 +487,12 @@
       ];
       const normalize = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
       const safe = s => String(s || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      function isPortuguese(v) { return ["pt","pt-pt","pt-br"].includes(normalize(v.language || "pt")); }
+      function isAfricanRepresentation(v) { return ["african","black","african-diaspora"].includes(normalize(v.representation)); }
+      function asksForWhitePeople(query) { return /branc[oa]s?|pessoas brancas|white/i.test(query); }
       function relevant(v) {
         const text = normalize([v.title,v.category,v.description,v.format,...(v.tags||[])].join(" "));
-        return allowedTopics.some(term => text.includes(normalize(term)));
+        return isPortuguese(v) && allowedTopics.some(term => text.includes(normalize(term)));
       }
       function permittedSearch(query) {
         const q = normalize(query);
@@ -519,7 +522,8 @@
       function renderList(list) {
         const container=$("listaVideosLaterais");
         container.replaceChildren();
-        list.forEach(v=>container.appendChild(makeCard(v)));
+        const ordered=[...list].sort((a,b)=>Number(isAfricanRepresentation(b))-Number(isAfricanRepresentation(a)));
+        ordered.forEach(v=>container.appendChild(makeCard(v)));
         if(!list.length) container.textContent="Não foram encontrados conteúdos aprovados para esta pesquisa.";
       }
       function playVideo(v) {
@@ -558,10 +562,13 @@
       }
       function downloadLocal(v) {
         if(!v || v.type!=="local" || v.download!==true || !v.src) return;
-        const link=document.createElement("a");
-        link.href=v.src;
-        link.download=(v.title||"vidafonte-video").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".mp4";
-        document.body.appendChild(link);link.click();link.remove();
+        const button=$("btnDownload");
+        button.disabled=true;button.textContent="A preparar download...";
+        fetch(v.src,{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("Vídeo indisponível");return response.blob();}).then(blob=>{
+          const objectUrl=URL.createObjectURL(blob),link=document.createElement("a");
+          link.href=objectUrl;link.download=(v.title||"vidafonte-video").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".mp4";
+          document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
+        }).catch(error=>{console.error(error);alert("Não foi possível descarregar este ficheiro. Verifique a ligação.");}).finally(()=>{button.disabled=false;button.textContent="📥 Baixar Vídeo";});
       }
       async function copyVideoLink() {
         if(!vfCurrent)return;
@@ -578,16 +585,19 @@
       function realizarPesquisa() {
         const term=$("campoPesquisa").value.trim();
         if(!term){renderList(randomize(vfVideos));return;}
-        if(!permittedSearch(term)){
+        const whiteSearch = asksForWhitePeople(term);
+        const topicalTerm = normalize(term).replace(/pessoas?\s+branc[oa]s?|branc[oa]s?|white/g, " ").trim();
+        if(!permittedSearch(topicalTerm || term)){
           $("caixaSugestoes").style.display="none";
           renderList([]);
           $("tituloVideo").textContent="Pesquisa fora dos temas da VidaFonte";
           $("descricaoVideo").textContent="Esta biblioteca apresenta apenas conteúdos relacionados com saúde, nutrição, desenvolvimento e educação infantil.";
           return;
         }
-        const words=normalize(term).split(/\s+/).filter(Boolean);
+        const words=normalize(topicalTerm || term).split(/\s+/).filter(Boolean);
         const matches=vfVideos.filter(v=>{
           if(!relevant(v))return false;
+          if(whiteSearch ? normalize(v.representation)!=="white" : normalize(v.representation)==="white")return false;
           const hay=normalize([v.title,v.category,v.description,...(v.tags||[])].join(" "));
           return words.every(w=>hay.includes(w));
         });
@@ -610,12 +620,12 @@
       $("btnPartilhar").addEventListener("click",shareVideo);
       document.addEventListener("click",e=>{if(!$("campoPesquisa").contains(e.target)&&!$("caixaSugestoes").contains(e.target))$("caixaSugestoes").style.display="none";});
       fetch("/videos.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Catálogo indisponível");return r.json();}).then(list=>{
-        vfVideos=list.filter(v=>v&&v.id&&v.title&&v.description&&v.category&&relevant(v)&&(
+        vfVideos=list.filter(v=>v&&v.id&&v.title&&v.description&&v.category&&isPortuguese(v)&&relevant(v)&&(
           (v.type==="local"&&typeof v.src==="string"&&v.src.startsWith("/")&&!v.src.startsWith("//"))||
           (v.type==="youtube"&&/^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId))
         ));
         const params=new URLSearchParams(location.search);
-        const chosen=vfVideos.find(v=>v.id===params.get("id"))||randomize(vfVideos)[0];
+        const chosen=vfVideos.find(v=>v.id===params.get("id"))||randomize(vfVideos.filter(v=>normalize(v.representation)!=="white").sort((a,b)=>Number(isAfricanRepresentation(b))-Number(isAfricanRepresentation(a))))[0];
         if(chosen)playVideo(chosen);else $("tituloVideo").textContent="Ainda não há conteúdos aprovados.";
       }).catch(err=>{$("tituloVideo").textContent="Não foi possível carregar os conteúdos.";console.error(err);});
     </script>ipt>
