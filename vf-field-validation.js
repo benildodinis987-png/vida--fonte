@@ -1,5 +1,5 @@
 (() => {
-  const fields = [...document.querySelectorAll(".input")];
+  const fields = [...document.querySelectorAll("input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), select, textarea")];
   if (!fields.length) return;
   const messageFor = (field) => {
     const value = field.value.trim();
@@ -10,6 +10,8 @@
     if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Introduza um email válido.";
     if (field.type === "tel" && value && !/^\d{9}$/.test(value.replace(/\s+/g, ""))) return "O número deve ter 9 dígitos.";
     if (field.minLength > 0 && value.length && value.length < field.minLength) return "Mínimo de " + field.minLength + " caracteres.";
+    if (field.type === "number" && value && field.min !== "" && Number(value) < Number(field.min)) return "O valor mínimo é " + field.min + ".";
+    if (field.type === "number" && value && field.max !== "" && Number(value) > Number(field.max)) return "O valor máximo é " + field.max + ".";
     if (field.required && !value) return "Este campo é obrigatório.";
     return "";
   };
@@ -44,7 +46,7 @@
     field.addEventListener("change", () => { field.dataset.vfTouched = "1"; paint(field); });
     field.addEventListener("blur", () => { field.dataset.vfTouched = "1"; paint(field); });
   });
-  document.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll("button[type=submit], #btn-registar, #btn-login, #guardar-crianca").forEach(button => button.addEventListener("click", () => {
     fields.forEach(field => { field.dataset.vfTouched = "1"; paint(field, true); });
   }, true));
 })();
