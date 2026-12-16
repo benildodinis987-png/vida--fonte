@@ -25,7 +25,7 @@
   if(!rows.length)return "<p class='muted'>Sem dados.</p>";
   const vals=rows.map(x=>Number(x[key])).filter(Number.isFinite);if(!vals.length)return "<p class='muted'>Sem valores de "+label+".</p>";
   const lo=Math.min(...vals),hi=Math.max(...vals),range=Math.max(hi-lo,Math.abs(hi)*.08,0.5),n=rows.length;
-  const x=i=>42+(i/Math.max(n-1,1))*310,y=v=>140-((v-(lo-range*.12))/(range*1.24))*105;
+  const x=i=>42+i*76,y=v=>140-((v-(lo-range*.12))/(range*1.24))*105;
   return "<div style='overflow-x:auto'><svg viewBox='0 0 "+Math.max(380,42+(n-1)*76+30)+" 190' style='width:100%;min-width:340px;height:auto' role='img' aria-label='Gráfico de "+label+" por data'><line x1='35' y1='145' x2='"+Math.max(370,42+(n-1)*76+20)+"' y2='145' stroke='#aab6ae'/><polyline points='"+rows.map((r,i)=>x(i)+","+y(Number(r[key]))).join(" ")+"' fill='none' stroke='#16834a' stroke-width='3'/>"+rows.map((r,i)=>"<circle cx='"+x(i)+"' cy='"+y(Number(r[key]))+"' r='5' fill='#16834a'><title>"+escapeHTML(r.data)+" · "+Number(r[key]).toFixed(1)+" "+unit+"</title></circle><text x='"+x(i)+"' y='165' text-anchor='middle' font-size='9' fill='#526057'>"+escapeHTML(r.data.slice(5))+"</text><text x='"+x(i)+"' y='"+(y(Number(r[key]))-10)+"' text-anchor='middle' font-size='10' fill='#26352b'>"+Number(r[key]).toFixed(1)+"</text>").join("")+"</svg></div><p class='muted'>"+label+" ("+unit+"). Datas no eixo horizontal; valores indicados junto a cada ponto.</p>";
  }
  function render(){
