@@ -1,5 +1,11 @@
 -- Corrigir coordenadas de bairros de Pemba: usar pontos dos bairros, não o centro do posto.
 -- Coordenadas de referência baseadas em OpenStreetMap/Mapcarta.
+-- Remover pontos anteriores com diferenças de maiúsculas/minúsculas para evitar duplicados no JOIN.
+delete from public.institutional_locality_points
+where lower(trim(province))='cabo delgado'
+  and lower(trim(district))='cidade de pemba'
+  and lower(trim(locality)) in ('ingonane','natite','paquite','paquitequete','alto gingone','alto jingone');
+
 insert into public.institutional_locality_points
   (province,district,locality,latitude,longitude,active)
 values
