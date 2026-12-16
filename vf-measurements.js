@@ -7,7 +7,27 @@
  const ageMonths=(dob,date)=>{const a=new Date(dob+"T00:00:00"),b=new Date(date+"T00:00:00");let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return m;};
  const ageText=(days)=>{const months=Math.floor(days/30.4375);return months<24?months+" meses":Math.floor(months/12)+" anos e "+(months%12)+" meses";};
  const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
  const parseNotes=s=>{try{return JSON.parse(s||"{}")}catch(_){return {legacy_notes:s||""}}};
+ const ageBand=(dob,date)=>{const m=ageMonths(dob,date);return m<6?"0-5":m<60?"6-59":"60-119";};
+ const renderAgeForm=()=>{
+  const date=$("data").value||isoToday,days=ageDays(child.date_of_birth,date),months=ageMonths(child.date_of_birth,date),band=ageBand(child.date_of_birth,date);
+  $("muac-field").hidden=band!=="6-59";$("head-field").hidden=months>=60;
+  $("age-form-title").textContent=band==="0-5"?"Questionário nutricional · 0 a 5 meses":band==="6-59"?"Questionário nutricional · 6 a 59 meses":"Questionário nutricional · 5 a 9 anos";
+  const common='<label class="field-label">A criança teve dificuldade para se alimentar nos últimos 7 dias?<select id="q-feeding" style="display:block;width:100%;padding:10px"><option value="no">Não</option><option value="yes">Sim</option><option value="unknown">Não sei</option></select></label><label class="field-label">A criança teve pouco apetite ou recusou alimentos nos últimos 7 dias?<select id="q-appetite" style="display:block;width:100%;padding:10px"><option value="no">Não</option><option value="yes">Sim</option><option value="unknown">Não sei</option></select></label><label class="field-label">Teve diarreia, vómitos ou febre nos últimos 14 dias?<select id="q-illness" style="display:block;width:100%;padding:10px"><option value="no">Não</option><option value="yes">Sim</option><option value="unknown">Não sei</option></select></label>';
+  let specific="";
+  if(band==="0-5")specific='<label class="field-label">Alimentação actual<select id="q-feeding-type" style="display:block;width:100%;padding:10px"><option value="exclusive_breastfeeding">Aleitamento materno exclusivo</option><option value="mixed">Aleitamento misto</option><option value="formula">Fórmula infantil</option><option value="other">Outra situação</option><option value="unknown">Não sei</option></select></label><p class="measure-note">Para bebés nesta idade, registe também o peso, o comprimento deitado e, quando possível, o perímetro da cabeça.</p>';
+  else if(band==="6-59")specific='<label class="field-label">A criança recebeu alimentação complementar adequada à idade?<select id="q-complementary" style="display:block;width:100%;padding:10px"><option value="yes">Sim</option><option value="no">Não</option><option value="unknown">Não sei</option></select></label><label class="field-label">A criança tem diversidade alimentar limitada (come poucos grupos de alimentos)?<select id="q-diversity" style="display:block;width:100%;padding:10px"><option value="no">Não</option><option value="yes">Sim</option><option value="unknown">Não sei</option></select></label><p class="measure-note">Dos 6 aos 59 meses, o perímetro braquial pode apoiar o rastreio de desnutrição aguda.</p>';
+  else specific='<label class="field-label">A criança costuma fazer menos de 3 refeições por dia?<select id="q-meals" style="display:block;width:100%;padding:10px"><option value="no">Não</option><option value="yes">Sim</option><option value="unknown">Não sei</option></select></label><label class="field-label">A alimentação é pouco variada ou falta frequentemente comida em casa?<select id="q-diversity" style="display:block;width:100%;padding:10px"><option value="no">Não</option><option value="yes">Sim</option><option value="unknown">Não sei</option></select></label><p class="measure-note">Dos 5 aos 9 anos, a avaliação antropométrica usa IMC para idade e altura para idade. O perímetro braquial não será classificado pelos limites destinados a menores de 5 anos.</p>';
+  $("age-form-help").textContent="Formulário seleccionado automaticamente pela idade na data da medição ("+ageText(days)+"). As respostas ajudam a identificar sinais de risco e não substituem avaliação clínica.";
+  $("age-form-fields").innerHTML=specific+common;
+ };
+ const collectAgeForm=()=>{
+  const ids=["q-feeding","q-appetite","q-illness","q-feeding-type","q-complementary","q-diversity","q-meals"];
+  const out={age_band:ageBand(child.date_of_birth,$("data").value)};
+  ids.forEach(id=>{const e=$(id);if(e)out[id.replace("q-","")]=e.value;});
+  return out;
+ };
  const classify=(m,child,previous)=>{
   const days=ageDays(child.date_of_birth,m.data),months=ageMonths(child.date_of_birth,m.data),meta=parseNotes(m.notes),muac=Number(m.braco||0);
   const alerts=[];
@@ -33,6 +53,8 @@
     }
    }
   }
+  const q=m.ageForm||{};
+  if(q.feeding==="yes"||q.appetite==="yes"||q.illness==="yes"||q.complementary==="no"||q.diversity==="yes"||q.meals==="yes")alerts.push("Questionário: foram identificados factores de risco alimentar ou doença recente. Recomenda-se avaliação e acompanhamento por profissional de saúde.");
   const complete=months<=60&&["male","female","masculino","feminino","m","f"].includes(String(child.sex||"").toLowerCase());
   return {level:alerts.length?"warning":"",title:alerts.length?"Atenção: alteração face à medição anterior":"Registo recebido",detail:alerts.length?alerts.join(" "):"Não foram identificados alertas nos campos de rastreio preenchidos. Isto NÃO confirma estado nutricional saudável. É necessária a avaliação pelos padrões OMS de peso/idade, altura/idade e peso/altura ou IMC/idade.",alerts,months,complete};
  };
@@ -61,22 +83,22 @@
   window.vfActiveChild=child;
   $("child-name").innerHTML="<strong>Criança:</strong> "+escapeHTML(child.full_name);
   $("child-birth").textContent="Nascimento: "+new Date(child.date_of_birth+"T00:00:00").toLocaleDateString("pt-PT")+" · Sexo: "+(child.sex||"não informado")+" · Idade hoje: "+ageText(ageDays(child.date_of_birth,isoToday));
-  const daysToday=ageDays(child.date_of_birth,isoToday);
+  const daysToday=ageDays(child.date_of_birth,isoToday);\n  renderAgeForm();\n  $("data").addEventListener("change",renderAgeForm);
   $("measurement-position").value=daysToday<731?"lying":"standing";
   $("measurement-position").addEventListener("change",()=>{const expected=ageDays(child.date_of_birth,$("data").value)<731?"lying":"standing";if($("measurement-position").value!==expected)message("Segundo o protocolo OMS, use "+(expected==="lying"?"comprimento deitado para menores de 24 meses.":"altura de pé a partir dos 24 meses."),true);});
   measurements=await window.vf.listMeasurements(child.id);render();
   document.querySelectorAll('input[name="height-method"]').forEach(el=>el.addEventListener("change",()=>{const camera=document.querySelector('input[name="height-method"]:checked').value==="camera";$("vf-camera-panel").hidden=!camera;$("manual-height").hidden=false;$("altura").required=true;window.vfCameraMeasurement=null;}));
   $("save-measurement").addEventListener("click",async()=>{
    const data=$("data").value,peso=Number($("peso").value),altura=Number($("altura").value),braco=$("braco").value?Number($("braco").value):null,cranio=$("cranio").value?Number($("cranio").value):null,camera=document.querySelector('input[name="height-method"]:checked').value==="camera",months=ageMonths(child.date_of_birth,data),days=ageDays(child.date_of_birth,data),position=$("measurement-position").value;
-   if(!data||data>isoToday||data<child.date_of_birth){message("A data deve estar entre o nascimento e hoje.",true);return;}
+   if(!data||data>isoToday||data<child.date_of_birth){message("A data deve estar entre o nascimento e hoje.",true);return;}\n   const tenthBirthday=new Date(child.date_of_birth+"T00:00:00");tenthBirthday.setFullYear(tenthBirthday.getFullYear()+10);if(new Date(data+"T00:00:00")>=tenthBirthday){message("A VidaFonte acompanha crianças dos 0 aos 9 anos. Esta data já corresponde a 10 anos ou mais.",true);return;}
    if(!Number.isFinite(peso)||peso<0.5||peso>100||!Number.isFinite(altura)||altura<30||altura>220){message("Indique peso e altura válidos. Confirme sempre a estimativa da câmara com instrumento adequado.",true);return;}
    if((days<731&&position!=="lying")||(days>=731&&position!=="standing")){message("Posição incorrecta para a idade. Use "+(months<24?"comprimento deitado.":"altura de pé."),true);return;}
-   if(braco!==null&&(braco<5||braco>40)){message("Verifique o perímetro braquial.",true);return;}if(cranio!==null&&(cranio<20||cranio>70)){message("Verifique o perímetro da cabeça.",true);return;}
+   const band=ageBand(child.date_of_birth,data);if(band!=="6-59"&&braco!==null){message("O perímetro braquial só será usado no rastreio padrão da VidaFonte dos 6 aos 59 meses.",true);return;}if(ageMonths(child.date_of_birth,data)>=60&&cranio!==null){message("O perímetro da cabeça não será usado na avaliação padrão após os 5 anos.",true);return;}\n   if(braco!==null&&(braco<5||braco>40)){message("Verifique o perímetro braquial.",true);return;}if(cranio!==null&&(cranio<20||cranio>70)){message("Verifique o perímetro da cabeça.",true);return;}
    const btn=$("save-measurement");btn.disabled=true;message("A guardar consulta...");
    try{
     const previous=measurements.length?measurements[measurements.length-1]:null,base={data,peso,altura,braco,cranio,method:"manual",cameraEstimate:null,referenceCm:null};
-    const evaluation=classify(base,child,previous);
-    base.notes=JSON.stringify({source:"VidaFonte growth card",position,bilateral_edema:$("edema").checked,age_days:ageDays(child.date_of_birth,data),age_months:months,sex:child.sex||null,bmi:Number((peso/((altura/100)**2)).toFixed(2)),assessment_title:evaluation.title,assessment_detail:evaluation.detail,alerts:evaluation.alerts||[],camera_used_for_visual_check:camera,who_z_scores:"not_calculated"});
+    base.ageForm=collectAgeForm();\n    const evaluation=classify(base,child,previous);
+    base.notes=JSON.stringify({source:"VidaFonte growth card",position,bilateral_edema:$("edema").checked,age_days:ageDays(child.date_of_birth,data),age_months:months,sex:child.sex||null,bmi:Number((peso/((altura/100)**2)).toFixed(2)),assessment_title:evaluation.title,assessment_detail:evaluation.detail,alerts:evaluation.alerts||[],camera_used_for_visual_check:camera,age_specific_screening:base.ageForm,who_z_scores:"not_calculated"});
     await window.vf.addMeasurement(child.id,base);
     measurements=await window.vf.listMeasurements(child.id);render();message("Consulta guardada. Todos os valores e os dados de avaliação foram associados à criança.");
     if(evaluation.alerts?.length&&"Notification"in window){try{let permission=Notification.permission;if(permission==="default")permission=await Notification.requestPermission();if(permission==="granted"){const body=evaluation.title+": "+evaluation.detail;if("serviceWorker"in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification("VidaFonte · Saúde infantil",{body,tag:"vidafonte-"+child.id+"-"+data});}else new Notification("VidaFonte · Saúde infantil",{body});}}catch(err){console.warn("Notificação não apresentada",err);}}
