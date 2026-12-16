@@ -1,0 +1,5 @@
+create table if not exists public.child_health_tasks (id uuid primary key default gen_random_uuid(),child_id uuid not null references public.children(id) on delete cascade,task_key text not null,task_type text not null check(task_type in ('vacina','consulta','crescimento','suplemento')),title text not null,due_date date not null,completed_at date,status text not null default 'pending' check(status in ('pending','completed')),notes text,created_at timestamptz not null default now(),updated_at timestamptz not null default now(),unique(child_id,task_key));
+alter table public.child_health_tasks enable row level security;
+drop policy if exists "Guardians manage own child health tasks" on public.child_health_tasks;
+create policy "Guardians manage own child health tasks" on public.child_health_tasks for all to authenticated using(exists(select 1 from public.child_guardians cg where cg.child_id=child_health_tasks.child_id and cg.user_id=auth.uid())) with check(exists(select 1 from public.child_guardians cg where cg.child_id=child_health_tasks.child_id and cg.user_id=auth.uid()));
+grant select,insert,update,delete on public.child_health_tasks to authenticated;
