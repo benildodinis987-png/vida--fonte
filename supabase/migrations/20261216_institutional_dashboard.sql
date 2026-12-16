@@ -73,8 +73,6 @@ begin
    order by gm.child_id,gm.measured_at desc,gm.created_at desc
  ), drops as (
    select l.child_id from latest l join previous p using(child_id) where l.weight_kg < p.weight_kg
- ), tasks as (
-   select t.* from public.child_health_tasks t join eligible e on e.id=t.child_id
  ), locality_stats as (
    select coalesce(nullif(trim(e.neighborhood),''),'Localidade não indicada') locality,
           count(*)::int children_count,
@@ -95,8 +93,9 @@ begin
      'guardians_total',(select count(distinct cg.user_id) from public.child_guardians cg join eligible e on e.id=cg.child_id),
      'measurements_period',(select count(*) from public.growth_measurements gm join eligible e on e.id=gm.child_id where gm.measured_at between p_start and p_end),
      'weight_drop_children',(select count(*) from drops),
-     'tasks_overdue',(select count(*) from tasks where due_date < current_date and status <> 'completed'),
-     'tasks_completed',(select count(*) from tasks where status='completed' and completed_at between p_start and p_end)
+     -- Ainda não existe tabela de tarefas de saúde no esquema atual.
+     'tasks_overdue',0,
+     'tasks_completed',0
    ),
    'localities',(select coalesce(jsonb_agg(jsonb_build_object('locality',locality,'province',province,'district',district,'latitude',latitude,'longitude',longitude,'children_count',children_count,'weight_drop_count',weight_drop_count,'weight_drop_rate',weight_drop_rate) order by children_count desc),'[]'::jsonb) from mapped)
  ) into result;
