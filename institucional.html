@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Painel Institucional | VidaFonte</title>
+<link rel="stylesheet" href="institucional.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div><span class="eyebrow">VIDAFONTE · ACESSO RESTRITO</span><h1>Painel institucional</h1><p>Indicadores agregados de saúde e desenvolvimento infantil</p></div><span class="secure">● Área protegida</span></header>
+<section id="login-view" class="panel login">
+<h2>Entrar no painel</h2><p>O acesso é criado previamente pelo administrador da VidaFonte. Não existe registo público nesta página.</p>
+<form id="login-form"><label>Email institucional<input id="email" type="email" autocomplete="username" required></label><label>Palavra-passe<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Entrar com segurança</button></form><p id="login-status" class="status" role="status"></p>
+</section>
+<section id="dashboard-view" hidden>
+<div class="toolbar panel"><div><strong id="institution-name">Instituição autorizada</strong><small id="period-label">Indicadores actualizados a partir dos registos disponíveis</small></div><div class="toolbar-actions"><button id="refresh-btn" class="secondary">Actualizar</button><button id="logout-btn" class="danger">Terminar sessão</button></div></div>
+<section class="filters panel"><label>Data inicial<input type="date" id="date-from"></label><label>Data final<input type="date" id="date-to"></label><button id="apply-filter">Aplicar período</button></section>
+<div id="stats" class="stats"></div>
+<section class="panel"><div class="section-head"><div><h2>Mapa de indicadores</h2><p>Os pontos são apresentados apenas para localidades com coordenadas geográficas verificadas.</p></div><div class="legend"><span><i class="green"></i> Menor proporção de alertas</span><span><i class="yellow"></i> Atenção</span><span><i class="red"></i> Maior proporção de alertas</span></div></div><div id="indicator-map"></div><div id="map-note" class="hint"></div></section>
+<section class="panel"><div class="section-head"><div><h2>Relatórios guardados</h2><p>Gere relatórios mensais ou anuais, guarde-os na lista e descarregue-os quando necessário.</p></div></div>
+<div class="report-create"><label>Tipo<select id="report-type"><option value="monthly">Mensal</option><option value="annual">Anual</option></select></label><label>Mês / ano<input type="month" id="report-month"></label><label>Ano<input type="number" id="report-year" min="2020" max="2100"></label><button id="save-report">Gerar e guardar relatório</button></div>
+<div id="reports-list"><p class="hint">A carregar relatórios...</p></div></section>
+<p class="disclaimer">Os indicadores são agregados e dependem dos dados registados pelas famílias e serviços. Alertas de evolução não equivalem a diagnóstico clínico. Não são exibidos nomes, contactos ou registos individuais das crianças.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="vf-supabase.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="institucional.js"></script>
+</body></html>
