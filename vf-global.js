@@ -1,6 +1,6 @@
 (() => {
   const page = location.pathname.split("/").pop().toLowerCase();
-  if (["paginal.html","index.html","login.html","login-vidafonte.html","esqueceu.html","redefinir-senha.html","adicionar-crianca.html","dentro.html"].includes(page) || document.getElementById("vf-shared-menu")) return;
+  if (["paginal.html","index.html","login.html","login-vidafonte.html","esqueceu.html","redefinir-senha.html","adicionar-crianca.html","dentro.html","admin.html","institucional.html","offline.html"].includes(page) || document.getElementById("vf-shared-menu")) return;
 
   const logo = "conceito-de-design-do-logotipo-da-super-nutricao_761413-6186.avif";
   const links = [
@@ -10,15 +10,26 @@
     ["Feedback","feedback.html"],["Denúncia","Denuncia.html"],["Sobre","sobree.html"]
   ];
 
-  let header = document.querySelector(".container > .header, .container > header, body > header, #container > .header");
-  const container = document.querySelector(".container, #container") || document.body;
+  const container = document.querySelector(".container, #container, main") || document.body;
+  const candidates = [...document.querySelectorAll("header")];
+  let header = candidates.find(el =>
+    el.classList.contains("vf-created-original-header") ||
+    el.querySelector(".logo") ||
+    el.textContent.includes("VIDAFONTE")
+  );
 
-  // Só cria a estrutura original de marca quando a página ainda não tem cabeçalho.
+  const brandMarkup = '<div class="logo"><img src="'+logo+'" alt="VidaFonte"><div><strong>VIDAFONTE</strong><br><small>A vida e a fonte de tudo que alimenta</small></div></div>';
+
   if (!header) {
-    header = document.createElement("div");
+    header = document.createElement("header");
     header.className = "header vf-created-original-header";
-    header.innerHTML = '<div class="logo"><img src="'+logo+'" alt="VidaFonte"><div><strong>VIDAFONTE</strong><br><small>A vida e a fonte de tudo que alimenta</small></div></div>';
-    container.prepend(header);
+    header.innerHTML = brandMarkup;
+    const pageHeader = container.querySelector("header");
+    if (pageHeader) pageHeader.insertAdjacentElement("beforebegin", header);
+    else container.prepend(header);
+  } else {
+    header.classList.add("vf-created-original-header");
+    if (!header.querySelector(".logo")) header.innerHTML = brandMarkup;
   }
 
   // Preserva o cabeçalho existente. Apenas acrescenta o menu e o botão voltar no mesmo conjunto.
