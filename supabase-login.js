@@ -22,7 +22,7 @@ document.getElementById('btn-login').addEventListener('click',async()=>{
   const email=document.getElementById('email-login').value.trim().toLowerCase(),password=document.getElementById('senha').value,msg=document.getElementById('mensagem'),remember=document.getElementById('lembrar-mim');
   msg.textContent='';
   if(!email){msg.textContent='Introduza o email da sua conta.';document.getElementById('email-login').focus();return;}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent='Email inválido. Corrija para o formato nome@exemplo.com.';document.getElementById('email-login').focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Email inválido. Corrija para o formato nome@exemplo.com.';document.getElementById('email-login').focus();return;}
   if(!password){msg.textContent='Introduza a sua senha.';document.getElementById('senha').focus();return;}
   try{
     await window.vfReady;if(!window.vf)throw new Error('O serviço de autenticação não carregou. Actualize a página e tente novamente.');
