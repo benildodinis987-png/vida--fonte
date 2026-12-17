@@ -40,6 +40,7 @@
     menuWrap.innerHTML = '<button type="button" class="vf-shared-menu-btn" aria-expanded="false" aria-controls="vf-shared-menu">☰ Menu</button><nav id="vf-shared-menu" class="vf-shared-menu" hidden aria-label="Menu VidaFonte"></nav>';
     header.appendChild(menuWrap);
   }
+  header.querySelectorAll(".top-info, a[href*=\"puto.html\"]").forEach(el => el.remove());
   header.classList.add("vf-has-shared-menu");
   const nav = menuWrap.querySelector("nav");
   nav.innerHTML = links.map(([label,url])=>'<a href="/'+url+'">'+label+'</a>').join("")
