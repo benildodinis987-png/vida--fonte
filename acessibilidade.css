@@ -25,20 +25,41 @@ body {
 
 /* CONTAINER PRINCIPAL */
 .acessibilidade-container {
+    width: 100%;
     max-width: 1100px;
     margin: 40px auto;
     background: var(--card-bg);
-    padding: 40px;
+    padding: 36px;
     border-radius: var(--border-radius);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
 }
 
 /* CABEÇALHO */
 .acessibilidade-header {
-    text-align: center;
-    border-bottom: 2px solid var(--accent-color);
-    padding-bottom: 25px;
-    margin-bottom: 40px;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+    background: #f4faf5;
+    border: 1px solid #e1eee3;
+    border-left: 5px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 0 0 30px;
+}
+.acessibilidade-header h1 {
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    line-height: 1.2;
+    color: var(--primary-color);
+    margin: 0 0 8px;
+}
+.acessibilidade-header .subtitle {
+    max-width: 760px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #59665d;
+    margin: 0;
 }
 
 .acessibilidade-header h1 {
@@ -230,8 +251,18 @@ body.fonte-dislexia * {
 
 /* RESPONSIVIDADE */
 @media (max-width: 768px) {
+    body { padding: 12px; }
+    .acessibilidade-container {
+        margin: 12px auto;
+        padding: 20px 16px;
+    }
+    .acessibilidade-header {
+        padding: 18px 16px;
+        margin-bottom: 24px;
+    }
     .acessibilidade-grid {
         grid-template-columns: 1fr;
+        gap: 22px;
     }
     .btn-flex {
         flex-direction: column;
