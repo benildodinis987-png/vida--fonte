@@ -165,3 +165,26 @@ img{max-width:100%;height:auto}
  .input{font-size:16px}
  .confirm{padding:13px}
 }
+
+
+/* Formulário de solicitação de consulta */
+label{display:block;font-weight:600;margin-top:10px;color:#263746}
+.form-message{min-height:1.3em;margin:10px 0;font-size:14px}
+.form-message.error{color:#b42318}
+.form-message.success{color:#167044}
+.form-note{font-size:13px;color:#626f7b;line-height:1.5}
+.Pagamento button.selected{outline:3px solid #172b4d;outline-offset:2px;filter:brightness(.92)}
+.Pagamento button:focus-visible,.confirm:focus-visible,.input:focus-visible{outline:3px solid #2366a8;outline-offset:2px}
+.input{display:block;min-height:44px}
+.confirm:disabled{opacity:.65;cursor:wait}
+.senha-result{margin-top:18px;padding:20px;border:1px solid #d6e2eb;border-radius:12px;background:#f7fbff;overflow-wrap:anywhere}
+.senha-result h3{margin-top:0;color:#17613e}
+.senha-result p{margin:9px 0}
+.print-button{margin-top:12px}
+@media print{
+ body{padding:0;background:#fff}
+ .container{box-shadow:none;max-width:none}
+ .top-voltar,header,.container>section:not(:last-child),.container>h1,.container>p,.container>section:last-child>h2,.container>section:last-child>.Pagamento,.container>section:last-child>#metodoSelecionado,.container>section:last-child>#btnConfirmar,.container>section:last-child>#mensagemCompra{display:none!important}
+ .senha-result{border:1px solid #999;background:#fff}
+ .print-button{display:none}
+}
