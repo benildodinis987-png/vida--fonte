@@ -10,7 +10,7 @@
     ["Feedback","feedback.html"],["Denúncia","Denuncia.html"],["Sobre","sobree.html"]
   ];
 
-  const container = document.querySelector(".container, #container, main") || document.body;
+  const container = document.querySelector(".chat-container, .container, #container, main") || document.body;
   const candidates = [...document.querySelectorAll("header")];
   let header = candidates.find(el =>
     el.classList.contains("vf-created-original-header") ||
@@ -57,7 +57,8 @@
   if (page === "cooonver.html") {
     const actions = document.querySelector(".chat-header .header-actions");
     if (actions) {
-      backButton = actions.querySelector(".vf-chat-back");
+      backButton = actions.querySelector(".vf-chat-back, #chatBackBtn, .chat-back-btn");
+      if (backButton) backButton.classList.add("vf-chat-back");
       if (!backButton) {
         backButton = document.createElement("button");
         backButton.type = "button";
