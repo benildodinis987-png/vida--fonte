@@ -14,7 +14,7 @@
   const candidates = [...document.querySelectorAll("header")];
   let header = candidates.find(el =>
     el.classList.contains("vf-created-original-header") ||
-    el.querySelector(".logo") ||
+    el.querySelector(".logo, .brand") ||
     el.textContent.includes("VIDAFONTE")
   );
 
