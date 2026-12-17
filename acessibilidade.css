@@ -35,7 +35,44 @@ body {
     overflow: hidden;
 }
 
-/* CABEÇALHO */
+/* CABEÇALHO COMUM DA VIDAFONTE */
+.acessibilidade-container > .vf-created-original-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    margin: 0 0 28px;
+    background: #ffffff;
+    border: 1px solid #e1e9e3;
+    border-radius: 12px;
+}
+.acessibilidade-container > .vf-created-original-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.acessibilidade-container > .vf-created-original-header .logo img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+.acessibilidade-container > .vf-created-original-header .logo strong {
+    color: #176b42;
+    font-size: 1.15rem;
+    letter-spacing: .04em;
+}
+.acessibilidade-container > .vf-created-original-header .logo small {
+    color: #62736a;
+    font-size: .78rem;
+}
+.acessibilidade-container > .vf-created-original-header .vf-shared-menu-wrap {
+    margin-left: auto;
+}
+/* CABEÇALHO DO CONTEÚDO */
 .acessibilidade-header {
     display: block;
     width: 100%;
@@ -62,16 +99,6 @@ body {
     margin: 0;
 }
 
-.acessibilidade-header h1 {
-    font-size: 2.3rem;
-    color: var(--primary-color);
-    margin-bottom: 10px;
-}
-
-.acessibilidade-header .subtitle {
-    font-size: 1.1rem;
-    color: #666;
-}
 
 /* GRID LAYOUT */
 .acessibilidade-grid {
@@ -256,6 +283,8 @@ body.fonte-dislexia * {
         margin: 12px auto;
         padding: 20px 16px;
     }
+    .acessibilidade-container > .vf-created-original-header { padding: 13px 14px; }
+    .acessibilidade-container > .vf-created-original-header .logo img { width: 44px; height: 44px; }
     .acessibilidade-header {
         padding: 18px 16px;
         margin-bottom: 24px;
