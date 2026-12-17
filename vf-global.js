@@ -34,6 +34,7 @@
 
   // Preserva o cabeçalho existente. Apenas acrescenta o menu e o botão voltar no mesmo conjunto.
   let menuWrap = header.querySelector(".vf-shared-menu-wrap");
+  header.querySelectorAll(".vf-shared-menu-wrap").forEach(el => { if (el !== menuWrap) el.remove(); });
   if (!menuWrap) {
     menuWrap = document.createElement("div");
     menuWrap.className = "vf-shared-menu-wrap";
