@@ -19,6 +19,54 @@ body.vf-dyslexia,body.vf-dyslexia *{font-family:Arial,sans-serif!important;lette
 
 
 
+/* Cabeçalho comum da VidaFonte: identidade visual unificada */
+.vf-created-original-header.vf-has-shared-menu {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:16px 20px;
+  margin:0 0 24px;
+  background:#fff;
+  border:1px solid #e1e9e3;
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(25,52,42,.06);
+  text-align:left;
+}
+.vf-created-original-header.vf-has-shared-menu .logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:1 1 220px;
+  min-width:0;
+}
+.vf-created-original-header.vf-has-shared-menu .logo img {
+  display:block;
+  width:54px;
+  height:54px;
+  max-width:54px;
+  object-fit:contain;
+  flex:0 0 54px;
+}
+.vf-created-original-header.vf-has-shared-menu .logo strong {
+  display:inline-block;
+  color:#176b42;
+  font-size:1.15rem;
+  line-height:1.2;
+  letter-spacing:.04em;
+}
+.vf-created-original-header.vf-has-shared-menu .logo small {
+  color:#62736a;
+  font-size:.78rem;
+  line-height:1.35;
+}
+.vf-created-original-header.vf-has-shared-menu .vf-shared-menu-wrap {margin-left:auto}
+
 /* Navegação comum: não altera tipografia, grelhas nem contentores das páginas originais */
 .vf-has-shared-menu{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-width:0}
 .vf-has-shared-menu .logo{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
@@ -41,6 +89,8 @@ body.vf-dyslexia,body.vf-dyslexia *{font-family:Arial,sans-serif!important;lette
 #vf-qrcode{display:flex;justify-content:center;margin:14px auto;min-height:190px}
 #vf-qrcode img,#vf-qrcode canvas{max-width:100%;height:auto!important}
 @media(max-width:600px){
+ .vf-created-original-header.vf-has-shared-menu{padding:13px 14px;margin-bottom:18px}
+ .vf-created-original-header.vf-has-shared-menu .logo img{width:44px;height:44px;max-width:44px;flex-basis:44px}
  .vf-has-shared-menu{gap:8px}
  .vf-has-shared-menu .logo{flex:1 1 170px;gap:8px}
  .vf-has-shared-menu .logo strong{font-size:clamp(15px,4vw,19px)}
