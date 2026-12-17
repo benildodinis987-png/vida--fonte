@@ -47,7 +47,8 @@
     + '<button type="button" class="vf-logout">Sair da conta</button>';
 
   // Remove os antigos ícones/botões de voltar para não duplicar a mesma função.
-  document.querySelectorAll(".top-voltar, .back").forEach(el => el.remove());
+  document.querySelectorAll(".top-voltar, .vf-original-back-row").forEach(el => el.remove());
+  document.querySelectorAll(".vf-created-original-header").forEach(el => { if (el !== header) el.remove(); });
 
   // No chat, o botão Voltar fica dentro do cabeçalho do próprio chat.
   // Nas restantes páginas, fica uma única linha de navegação abaixo do cabeçalho comum.
